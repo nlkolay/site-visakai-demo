@@ -1,0 +1,60 @@
+/* v7: the brochure's light blue as a second accent: circuit lines with 45 degree kinks, chamfered tabs, blue frames and labels */
+:root{--cy:#1593c6;--cy-t:#0b74a1}
+:root[data-eff=dark]{--cy:#6ccaec;--cy-t:#6ccaec}
+@media(prefers-color-scheme:dark){:root:not([data-eff]){--cy:#6ccaec;--cy-t:#6ccaec}}
+
+/* circuit lines */
+.circ{position:absolute;width:min(640px,62vw);height:auto;pointer-events:none;color:var(--cy);z-index:0;overflow:visible}
+.circ path{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linejoin:round;opacity:.42}
+.circ circle{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.7}
+.circ .sig{opacity:1;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:70 930;stroke-dashoffset:1000;animation:sig 6.5s linear infinite}
+.circ .sig.s2{animation-duration:9s;animation-delay:-3s}
+@keyframes sig{to{stroke-dashoffset:0}}
+.circ-br{bottom:0;right:0;transform:scaleY(-1)}
+.circ-bl{bottom:0;left:0;transform:scale(-1,-1)}
+.hero2>.circ{z-index:-2;bottom:clamp(96px,11vh,120px)}
+.cta>.circ{z-index:-1;width:min(460px,50vw)}
+.ft>.circ{opacity:.9;width:min(640px,70vw)}
+:root[data-eff=light] .ft>.circ{color:#6ccaec}
+@media(prefers-color-scheme:light){:root:not([data-eff]) .ft>.circ{color:#6ccaec}}
+
+/* chamfered tabs, like the corner shapes of the brochure */
+.hero2 .hero-nav::after,.band::before,.ft::after,.cta::after{content:"";position:absolute;left:0;top:0;width:clamp(120px,15vw,240px);height:6px;background:var(--cy);clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,0 100%);z-index:2;pointer-events:none}
+.hero2 .hero-nav::after{left:max(var(--g),calc((100% - 1320px)/2));top:-2px}
+.ft::after{background:#6ccaec}
+.cta::after{left:auto;right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%,6px 100%)}
+/* labels, ticks, check marks, section bar */
+.eyebrow,.case .tag,.rel .tag{color:var(--cy-t)}
+.oki{color:var(--cy)}
+.stage li::before,.ticks li::before{background:var(--cy)}
+.subnav button::after{background:var(--cy)}
+.lay-list em{color:var(--cy-t)}
+.lay-list button::before{background:var(--cy)}
+.tl li::before{border-color:var(--cy)}
+.hero-meta b{color:var(--cy-t)}
+.who.w-j{background:color-mix(in srgb,var(--cy) 16%,transparent);color:var(--cy-t)}
+.spot::after{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--cy) 13%,transparent),transparent 62%)}
+
+/* figures: a short blue tab on the rule above each number */
+.nums>div::after{content:"";position:absolute;left:0;top:-1px;width:44px;height:3px;background:var(--cy);clip-path:polygon(0 0,100% 0,calc(100% - 3px) 100%,0 100%)}
+/* cards: blue frame like the spec cards in the brochure */
+.bc,.pdc,.umc article,.sysg article,.prod{border-color:color-mix(in srgb,var(--cy) 26%,var(--line))}:root[data-eff=dark] .bc,:root[data-eff=dark] .pdc,:root[data-eff=dark] .umc article,:root[data-eff=dark] .sysg article,:root[data-eff=dark] .prod{border-color:color-mix(in srgb,var(--cy) 34%,var(--line))}
+.bc:hover,.pdc:hover,.sysg article:hover,.prod:hover{border-color:var(--cy)}
+.umc article{background:none;border:1px solid color-mix(in srgb,var(--cy) 26%,var(--line));background-color:var(--bg)}
+.umc article:hover{background:none;background-color:var(--bg);border-color:var(--cy)}.bc,.pdc,.umc article,.sysg article{border-radius:14px}
+.bc.spot::after{border-radius:14px}
+.pdc-vis{border-bottom-color:color-mix(in srgb,var(--cy) 22%,var(--line))}
+.bc:hover .go,.bc:focus-visible .go{background:var(--cy);border-color:var(--cy);color:#07090e}
+
+/* IT products: taller home card for the rack */
+.bento{grid-auto-rows:minmax(clamp(240px,21vw,300px),auto)}
+.b-it{min-height:380px}
+@media(max-width:640px){.bento{grid-auto-rows:minmax(300px,auto)}.b-it{min-height:470px}.b-it::before{background:linear-gradient(0deg,var(--bg) 0,color-mix(in srgb,var(--bg) 88%,transparent) 24%,transparent 38%)}}
+@media(max-width:900px){.hero2>.circ{display:none}}
+@media(prefers-reduced-motion:reduce){.circ .sig{animation:none;stroke-dashoffset:930}}
+.sec.alt{position:relative;overflow:hidden}
+.sec>.circ{width:min(420px,38vw);opacity:.8}
+.sec>.wrap{position:relative;z-index:1}
+@media(max-width:760px){.sec>.circ{display:none}}
+/* IT stack figure: Center above, five products wired to it, as in the presentation */
+

@@ -1,0 +1,14 @@
+{
+  "name": "visakai-site",
+  "version": "3.1.0",
+  "private": true,
+  "description": "VISAKAI corporate site visak.ai: static build in two languages (en, vi)",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "python3 -m http.server 8080 --directory dist"
+  }
+}

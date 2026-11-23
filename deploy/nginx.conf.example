@@ -1,0 +1,94 @@
+# VISAKAI static site (Enterprise Linux: Debian 12 / Ubuntu 24.04 LTS / RHEL 9).
+# Put the contents of dist/ into /var/www/visak.ai
+# Optional rate limit zone (place in http {} block of /etc/nginx/nginx.conf):
+#   limit_req_zone $binary_remote_addr zone=visakai_form:10m rate=5r/m;
+
+server {
+  listen 80;
+  listen [::]:80;
+  server_name visak.ai www.visak.ai;
+  server_tokens off;
+  return 301 https://visak.ai$request_uri;
+}
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  # Nginx >= 1.25.1 uses "http2 on;". For Nginx 1.18-1.24 use "listen 443 ssl http2;" instead.
+  http2 on;
+  server_name www.visak.ai;
+  server_tokens off;
+  # ssl_certificate /etc/letsencrypt/live/visak.ai/fullchain.pem;
+  # ssl_certificate_key /etc/letsencrypt/live/visak.ai/privkey.pem;
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+  return 301 https://visak.ai$request_uri;
+}
+
+server {
+  listen 443 ssl;
+  listen [::]:443 ssl;
+  # Nginx >= 1.25.1 uses "http2 on;". For Nginx 1.18-1.24 use "listen 443 ssl http2;" instead.
+  http2 on;
+  server_name visak.ai;
+  server_tokens off;
+  # ssl_certificate /etc/letsencrypt/live/visak.ai/fullchain.pem;
+  # ssl_certificate_key /etc/letsencrypt/live/visak.ai/privkey.pem;
+  # ssl_protocols TLSv1.2 TLSv1.3;
+  # ssl_prefer_server_ciphers off;
+
+  root /var/www/visak.ai;
+  index index.html;
+  charset utf-8;
+
+  gzip on;
+  gzip_vary on;
+  gzip_min_length 1024;
+  gzip_types text/css application/javascript image/svg+xml application/json application/xml text/plain;
+
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-LNojS6bahxzy7R+b6BaJSqLCYgPRHEyOrvqWvfzZ4QI=' 'sha256-j5LXpctAmlrYiCNGcX/8i0cbZTrYcVvG0Dnt0VvFcik='; style-src 'self' 'sha256-tQk4y55zkO+52fdBl+XDD8PT1jKJzkm/bq1ukpuV4mw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests" always;
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+  add_header X-Content-Type-Options "nosniff" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+  add_header Cross-Origin-Opener-Policy "same-origin" always;
+  add_header X-Frame-Options "DENY" always;
+  add_header Cache-Control "public, max-age=300, must-revalidate" always;
+
+  location /assets/ {
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-LNojS6bahxzy7R+b6BaJSqLCYgPRHEyOrvqWvfzZ4QI=' 'sha256-j5LXpctAmlrYiCNGcX/8i0cbZTrYcVvG0Dnt0VvFcik='; style-src 'self' 'sha256-tQk4y55zkO+52fdBl+XDD8PT1jKJzkm/bq1ukpuV4mw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Cache-Control "public, max-age=31536000, immutable" always;
+    try_files $uri =404;
+  }
+
+  # Uncomment when deploy/form-handler is running on 127.0.0.1:8787 and FORM_ENDPOINT="/api/contact"
+  # location = /api/contact {
+  #   limit_req zone=visakai_form burst=3 nodelay;
+  #   client_max_body_size 32k;
+  #   proxy_pass http://127.0.0.1:8787/api/contact;
+  #   proxy_http_version 1.1;
+  #   proxy_set_header Host $host;
+  #   proxy_set_header X-Real-IP $remote_addr;
+  #   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  #   proxy_set_header X-Forwarded-Proto $scheme;
+  #   proxy_connect_timeout 5s;
+  #   proxy_read_timeout 10s;
+  # }
+
+  location ~ ^/ru(?:/(?<rest>.*))?$ {
+    return 301 /en/$rest$is_args$args;
+  }
+  location ~ ^/(?<lg>vi|en)/ {
+    try_files $uri $uri/ =404;
+    error_page 404 /$lg/404.html;
+  }
+  location / {
+    try_files $uri $uri/ =404;
+  }
+  error_page 404 /404.html;
+}
