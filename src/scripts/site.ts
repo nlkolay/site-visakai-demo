@@ -1,9 +1,81 @@
-// VISAKAI minimal client script (< 4 KB minified).
-// Handles: mobile nav toggle, IT product quote calculator, PDPL contact form submission/fallback.
+// VISAKAI minimal client script (< 5 KB minified).
+// Handles: Light/Dark/Auto theme toggle, mobile nav, HCMC GMT+7 clock,
+// project sector filter, IT product quote calculator, PDPL contact form.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const DARK_MQ = window.matchMedia('(prefers-color-scheme: dark)');
 
-// 1. Mobile navigation toggle
+// 1. Light / Dark / Auto theme management
+const getSavedTheme = (): 'light' | 'dark' | 'auto' => {
+  try {
+    const v = window.localStorage.getItem('vk-theme');
+    return v === 'light' || v === 'dark' ? v : 'auto';
+  } catch {
+    return 'auto';
+  }
+};
+
+const applyTheme = (mode: 'light' | 'dark' | 'auto') => {
+  const root = document.documentElement;
+  if (mode === 'auto') {
+    root.removeAttribute('data-theme');
+  } else {
+    root.setAttribute('data-theme', mode);
+  }
+  const effDark = mode === 'dark' || (mode === 'auto' && DARK_MQ.matches);
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(effDark));
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-set]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.themeSet === mode));
+  });
+};
+
+const setTheme = (mode: 'light' | 'dark' | 'auto') => {
+  try {
+    if (mode === 'auto') window.localStorage.removeItem('vk-theme');
+    else window.localStorage.setItem('vk-theme', mode);
+  } catch { /* ignore private mode */ }
+  applyTheme(mode);
+};
+
+applyTheme(getSavedTheme());
+DARK_MQ.addEventListener?.('change', () => {
+  if (getSavedTheme() === 'auto') applyTheme('auto');
+});
+
+document.addEventListener('click', (e) => {
+  const target = e.target as HTMLElement | null;
+  if (!target) return;
+  const toggleBtn = target.closest<HTMLButtonElement>('[data-theme-toggle]');
+  if (toggleBtn) {
+    const cur = getSavedTheme();
+    const isDarkNow = cur === 'dark' || (cur === 'auto' && DARK_MQ.matches);
+    setTheme(isDarkNow ? 'light' : 'dark');
+    return;
+  }
+  const setBtn = target.closest<HTMLButtonElement>('[data-theme-set]');
+  if (setBtn) {
+    const m = setBtn.dataset.themeSet;
+    if (m === 'light' || m === 'dark' || m === 'auto') setTheme(m);
+    return;
+  }
+  const filterBtn = target.closest<HTMLButtonElement>('[data-case-filter]');
+  if (filterBtn) {
+    const sec = filterBtn.dataset.caseFilter || 'all';
+    const root = filterBtn.closest('[data-cases-root]');
+    if (!root) return;
+    root.querySelectorAll<HTMLButtonElement>('[data-case-filter]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === filterBtn));
+    });
+    root.querySelectorAll<HTMLElement>('[data-case-sector]').forEach((card) => {
+      const match = sec === 'all' || card.dataset.caseSector === sec;
+      card.classList.toggle('is-hidden', !match);
+    });
+  }
+});
+
+// 2. Mobile navigation toggle
 const navBtn = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
 const navMenu = document.getElementById('primary-nav');
 if (navBtn && navMenu) {
@@ -13,7 +85,26 @@ if (navBtn && navMenu) {
   });
 }
 
-// 2. Indicative IT product quote calculator
+// 3. Ho Chi Minh City local clock (GMT+7)
+const clockNodes = document.querySelectorAll<HTMLElement>('[data-vn-clock]');
+if (clockNodes.length > 0) {
+  try {
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+      timeZone: 'Asia/Ho_Chi_Minh'
+    });
+    const tick = () => {
+      const s = fmt.format(new Date());
+      clockNodes.forEach((n) => { n.textContent = s; });
+    };
+    tick();
+    window.setInterval(tick, 30000);
+  } catch { /* ignore */ }
+}
+
+// 4. Indicative IT product quote calculator
 const calcRoot = document.querySelector<HTMLElement>('[data-quote-calc]');
 if (calcRoot) {
   const loc = calcRoot.dataset.locale || 'en-US';
@@ -36,7 +127,7 @@ if (calcRoot) {
   recalc();
 }
 
-// 3. Contact form (PDPL 2026 unbundled consent + API POST with timeout + mailto fallback)
+// 5. Contact form (PDPL 2026 unbundled consent + API POST with timeout + mailto fallback)
 const form = document.getElementById('contact-form') as HTMLFormElement | null;
 if (form) {
   const statusEl = document.getElementById('cf-status') as HTMLElement | null;
@@ -55,7 +146,7 @@ if (form) {
     const h = document.createElement('strong');
     h.textContent = title;
     const p = document.createElement('p');
-    p.style.margin = '6px 0 0';
+    p.className = 'mt-12 mb-0';
     p.textContent = body;
     statusEl.append(h, p);
 
@@ -63,8 +154,7 @@ if (form) {
       const pre = document.createElement('pre');
       pre.textContent = fallbackText;
       const acts = document.createElement('div');
-      acts.className = 'actions';
-      acts.style.marginTop = '12px';
+      acts.className = 'actions mt-12';
 
       const mail = document.createElement('a');
       mail.className = 'btn sm';

@@ -16,9 +16,8 @@ const link = (l: 'en' | 'vi', s: string) => `${base}${l}/${s === 'home' ? '' : `
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a class="brand" href={link(locale, 'home')}>
-          <span class="brand-mark" aria-hidden="true"></span>
-          <span>VISAKAI</span>
+        <a class="brand" href={link(locale, 'home')} aria-label="VISAKAI">
+          <svg viewBox="0 0 845.82 169.3" aria-hidden="true"><use href="#vk-logo" /></svg>
         </a>
         <p class="mt-12 fs-13">
           {site.legalName}<br />
@@ -27,6 +26,9 @@ const link = (l: 'en' | 'vi', s: string) => `${base}${l}/${s === 'home' ? '' : `
         <p class="fs-13">
           <a href={`mailto:${site.emailGeneral}`}>{site.emailGeneral}</a><br />
           <a href={`mailto:${site.emailLegal}`}>{site.emailLegal}</a>
+        </p>
+        <p class="mono fs-12">
+          Ho Chi Minh City (GMT+7): <span data-vn-clock>--:--</span>
         </p>
         {locale === 'vi' && siteVi.zaloUrl && (
           <p class="mt-12">
@@ -53,11 +55,20 @@ const link = (l: 'en' | 'vi', s: string) => `${base}${l}/${s === 'home' ? '' : `
       <div>
         <strong>{site.legalName}</strong> &middot; <span lang="vi">{site.hcmcRegistered}</span>
       </div>
+      <div class="theme-pills" role="group" aria-label={locale === 'vi' ? 'Chế độ hiển thị' : 'Color theme'}>
+        <button type="button" class="theme-pill" data-theme-set="auto" aria-pressed="true">{locale === 'vi' ? 'Tự động' : 'Auto'}</button>
+        <button type="button" class="theme-pill" data-theme-set="light" aria-pressed="false">{locale === 'vi' ? 'Sáng' : 'Light'}</button>
+        <button type="button" class="theme-pill" data-theme-set="dark" aria-pressed="false">{locale === 'vi' ? 'Tối' : 'Dark'}</button>
+      </div>
       <div class="mono">
         <a href={link(locale, 'legal')}>{locale === 'vi' ? 'Chính sách bảo mật (PDPL 2026)' : 'Privacy & PDPL 2026'}</a>
         &nbsp;&middot;&nbsp;
         <a href={`${base}.well-known/security.txt`}>security.txt</a>
       </div>
+    </div>
+
+    <div class="footer-watermark" aria-hidden="true">
+      <svg viewBox="0 0 845.82 169.3"><use href="#vk-logo" /></svg>
     </div>
   </div>
 </footer>

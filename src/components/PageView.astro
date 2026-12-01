@@ -37,6 +37,7 @@ const hrefOf = (s: string) => {
       </nav>
     )}
 
+    <svg class="brand-bar-short" viewBox="0 0 128 3" aria-hidden="true"><rect width="128" height="3" fill="url(#vk-brand-grad)" /></svg>
     <h1>{d.h1}</h1>
     <p class="lead">{d.lead}</p>
 
@@ -111,16 +112,29 @@ const hrefOf = (s: string) => {
             )}
 
             {(sec.layout === 'grid2' || sec.layout === 'cases') && sec.items && (
-              <div class="grid-2 mt-24">
-                {sec.items.map((it) => (
-                  <article class="entry-item">
-                    {it.tag && <span class="tag">{it.tag}</span>}
-                    <h3>{it.title}</h3>
-                    <p>{it.body}</p>
-                    {it.meta && <p class="mono fs-12">{it.meta}</p>}
-                    {it.href && <a href={hrefOf(it.href)}>{it.linkLabel || (d.locale === 'vi' ? 'Xem chi tiết' : 'View details')}</a>}
-                  </article>
-                ))}
+              <div data-cases-root={sec.layout === 'cases' ? '' : undefined}>
+                {sec.layout === 'cases' && (
+                  <div class="filter-bar" role="group" aria-label={d.locale === 'vi' ? 'Lọc theo lĩnh vực' : 'Filter by sector'}>
+                    <button type="button" class="chip-btn" data-case-filter="all" aria-pressed="true">{d.locale === 'vi' ? 'Tất cả' : 'All'}</button>
+                    <button type="button" class="chip-btn" data-case-filter="bank" aria-pressed="false">{d.locale === 'vi' ? 'Ngân hàng' : 'Banking'}</button>
+                    <button type="button" class="chip-btn" data-case-filter="tel" aria-pressed="false">{d.locale === 'vi' ? 'Viễn thông' : 'Telecom'}</button>
+                  </div>
+                )}
+                <div class="grid-2 mt-24">
+                  {sec.items.map((it) => {
+                    const tagUp = (it.tag || '').toUpperCase();
+                    const sector = tagUp.includes('TELECOM') || tagUp.includes('VIỄN THÔNG') ? 'tel' : 'bank';
+                    return (
+                      <article class="entry-item panel-item" data-case-sector={sec.layout === 'cases' ? sector : undefined}>
+                        {it.tag && <span class="tag">{it.tag}</span>}
+                        <h3>{it.title}</h3>
+                        <p>{it.body}</p>
+                        {it.meta && <p class="mono fs-12">{it.meta}</p>}
+                        {it.href && <a href={hrefOf(it.href)}>{it.linkLabel || (d.locale === 'vi' ? 'Xem chi tiết' : 'View details')}</a>}
+                      </article>
+                    );
+                  })}
+                </div>
               </div>
             )}
 

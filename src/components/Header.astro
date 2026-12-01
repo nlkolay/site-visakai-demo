@@ -15,10 +15,12 @@ const switchSlug = currentSlug === '404' ? 'home' : currentSlug;
 ---
 
 <header class="site-header">
+  <svg class="brand-rule" viewBox="0 0 1200 2" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="1200" height="2" fill="url(#vk-brand-grad)" />
+  </svg>
   <div class="wrap header-inner">
     <a class="brand" href={link(locale, 'home')} aria-label="VISAKAI">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>VISAKAI</span>
+      <svg viewBox="0 0 845.82 169.3" aria-hidden="true"><use href="#vk-logo" /></svg>
     </a>
 
     <nav class="main-nav" id="primary-nav" aria-label={locale === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}>
@@ -37,6 +39,22 @@ const switchSlug = currentSlug === '404' ? 'home' : currentSlug;
         <a href={link('vi', switchSlug)} hreflang="vi" lang="vi" aria-current={locale === 'vi' ? 'true' : undefined}>VI</a>
         <a href={link('en', switchSlug)} hreflang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
       </div>
+      <button
+        type="button"
+        class="icon-btn"
+        data-theme-toggle
+        aria-pressed="false"
+        aria-label={locale === 'vi' ? 'Đổi giao diện sáng tối' : 'Toggle light and dark theme'}
+        title={locale === 'vi' ? 'Đổi giao diện sáng / tối' : 'Switch light / dark theme'}
+      >
+        <svg class="icon-sun" viewBox="0 0 20 20" aria-hidden="true">
+          <circle cx="10" cy="10" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6" />
+          <path d="M10 1.5v2.4M10 16.1v2.4M1.5 10h2.4M16.1 10h2.4M4 4l1.7 1.7M14.3 14.3L16 16M4 16l1.7-1.7M14.3 5.7L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M16.5 12A7 7 0 0 1 8 3.5a7 7 0 1 0 8.5 8.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+      </button>
       <a class="btn sm" href={link(locale, 'contact')}>{site.contactBtn}</a>
       <button
         type="button"
