@@ -139,12 +139,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .icon-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
 .icon-btn svg { width: 18px; height: 18px; display: block; }
-.icon-moon { display: none; }
-:root[data-theme="dark"] .icon-sun { display: none; }
-:root[data-theme="dark"] .icon-moon { display: block; }
+.icon-btn .icon-moon { display: none; }
+:root[data-theme="dark"] .icon-btn .icon-sun { display: none; }
+:root[data-theme="dark"] .icon-btn .icon-moon { display: block; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .icon-sun { display: none; }
-  :root:not([data-theme]) .icon-moon { display: block; }
+  :root:not([data-theme]) .icon-btn .icon-sun { display: none; }
+  :root:not([data-theme]) .icon-btn .icon-moon { display: block; }
 }
 .mobile-nav-toggle {
   display: none;
@@ -543,7 +543,24 @@ figure.schematic figcaption { margin-top: 10px; font-family: var(--font-mono); f
 .flex-1 { flex: 1; }
 .qty-box { width: 110px; }
 .qty-input { width: 100%; padding: 8px; border: 1px solid var(--border-strong); border-radius: 4px; font-family: var(--font-mono); background: var(--bg-elevated); color: var(--text-primary); }
-.kv-single { grid-template-columns: 1fr; }
+dl.kv.kv-single { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+dl.kv.kv-single dd { border-top: 0; padding-top: 0; padding-bottom: 12px; overflow-wrap: anywhere; }
+
+/* Exploded isometric UAV blueprint styling (static vector SVG) */
+.dx-blueprint { max-width: 760px; margin-inline: auto; }
+.dx-ax path { fill: none; stroke: #334155; stroke-width: 1; stroke-dasharray: 3 4; }
+.dx-fl { fill: #162447; stroke: #6CCAEC; stroke-width: 0.9; stroke-linejoin: round; }
+.dx-fr { fill: #0F1A3C; stroke: #6CCAEC; stroke-width: 0.9; stroke-linejoin: round; }
+.dx-ft { fill: #1E3366; stroke: #6CCAEC; stroke-width: 1; stroke-linejoin: round; }
+.dx-bl { fill: #2849C4; fill-opacity: 0.55; stroke: #6CCAEC; stroke-width: 0.9; }
+.dx-disk { fill: none; stroke: #354A75; stroke-width: 1; stroke-dasharray: 4 4; }
+.dx-lens { fill: #091229; stroke: #6CCAEC; stroke-width: 1.4; }
+.dx-ant { fill: none; stroke: #6CCAEC; stroke-width: 1.5; }
+.dx-ld { fill: none; stroke: #475569; stroke-width: 1; }
+.dx-dot { fill: #6CCAEC; }
+.dx-nc { fill: #101D3D; stroke: #6CCAEC; stroke-width: 1.2; }
+.dx-nt { fill: #F8FAFC; font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 600; }
+.dx-tx { fill: #E2E8F0; font-family: "IBM Plex Sans", sans-serif; font-size: 12px; }
 
 @media (max-width: 960px) {
   .split, .grid-4, .footer-grid { grid-template-columns: 1fr; }

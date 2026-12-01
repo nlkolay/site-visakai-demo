@@ -7,170 +7,227 @@ interface Props {
 
 const { kind, locale, caption } = Astro.props;
 const vi = locale === 'vi';
+
+// --- 1. Exploded isometric UAV blueprint (ported from v15 droneX, 100% static SVG, zero inline styles) ---
+const buildDroneSvg = () => {
+  const W = 680, H = 456, cx = 340, OY = 374, k = 0.866, Z0 = 120;
+  const r1 = (n: number) => Math.round(n * 10) / 10;
+  const P = (x: number, y: number, z: number): [number, number] => [r1(cx + (x - y) * k), r1(OY + (x + y) * 0.5 - z)];
+  const pts = (a: [number, number][]) => a.map((q) => q.join(',')).join(' ');
+  const poly = (a: [number, number][], c: string) => `<polygon class="${c}" points="${pts(a)}"/>`;
+  const box = (x: number, y: number, z: number, dx: number, dy: number, dz: number) =>
+    poly([P(x, y + dy, z), P(x + dx, y + dy, z), P(x + dx, y + dy, z + dz), P(x, y + dy, z + dz)], 'dx-fl') +
+    poly([P(x + dx, y, z), P(x + dx, y + dy, z), P(x + dx, y + dy, z + dz), P(x + dx, y, z + dz)], 'dx-fr') +
+    poly([P(x, y, z + dz), P(x + dx, y, z + dz), P(x + dx, y + dy, z + dz), P(x, y + dy, z + dz)], 'dx-ft');
+  const cyl = (x: number, y: number, z: number, r: number, h: number) => {
+    const [sx, sy] = P(x, y, z), rx = r1(r * 1.2247), ry = r1(r * 0.7071), top = r1(sy - h);
+    return `<path class="dx-fl" d="M${r1(sx - rx)} ${top}V${sy}A${rx} ${ry} 0 0 0 ${r1(sx + rx)} ${sy}V${top}Z"/><ellipse class="dx-ft" cx="${sx}" cy="${top}" rx="${rx}" ry="${ry}"/>`;
+  };
+  const leaf = (x: number, y: number, z: number, th: number, L: number, w: number) => {
+    const c = Math.cos(th), sn = Math.sin(th);
+    const q = (a: number, b: number) => P(x + a * c - b * sn, y + a * sn + b * c, z);
+    return poly([q(0, -1.6), q(L * 0.42, -w), q(L, -0.6), q(L, 0.6), q(L * 0.5, w * 0.45), q(0, 1.6)], 'dx-bl');
+  };
+  const TIPS: [number, number][] = [[-78, 0], [0, -78], [78, 0], [0, 78]];
+  let num = 0;
+  const lab = (text: string, ax: number, ay: number, side: number) => {
+    num++;
+    const ex = side < 0 ? 182 : W - 182;
+    const tx = side < 0 ? 168 : W - 168;
+    return `<g class="dx-lb"><path class="dx-ld" d="M${ax} ${ay}H${ex}"/><circle class="dx-dot" cx="${ax}" cy="${ay}" r="2.6"/><circle class="dx-nc" cx="${ex}" cy="${ay}" r="9"/><text class="dx-nt" x="${ex}" y="${r1(ay + 4)}" text-anchor="middle">${num}</text><text class="dx-tx" x="${tx}" y="${r1(ay + 4)}" text-anchor="${side < 0 ? 'end' : 'start'}">${text}</text></g>`;
+  };
+
+  let ax = `<path d="M${P(0, 0, -34).join(' ')}V${P(0, 0, 226)[1]}"/>`;
+  TIPS.forEach((tp) => {
+    const a = P(tp[0], tp[1], 137), b = P(tp[0], tp[1], 300);
+    ax += `<path d="M${a.join(' ')}V${b[1]}"/>`;
+  });
+
+  const L = {
+    prop: lab(vi ? 'Cánh quạt đẩy' : 'Propellers', r1(P(0, -78, 300)[0] + 41.6), P(0, -78, 300)[1], 1),
+    gnss: lab(vi ? 'Mô-đun định vị GNSS' : 'GNSS navigation', r1(cx - 18.4), r1(P(0, 0, 228)[1] - 3.5), -1),
+    fc: lab(vi ? 'Bộ điều khiển bay AI' : 'AI flight controller', P(-24, 24, 188)[0], r1(P(-24, 24, 188)[1] - 1.5), -1),
+    radio: lab(vi ? 'Liên kết vô tuyến mã hóa' : 'Encrypted C2 radio', P(44, -44, 194)[0], r1(P(44, -44, 194)[1] - 4.5), 1),
+    frame: lab(vi ? 'Khung carbon tự chủ' : 'Composite airframe', P(-26, 26, 124)[0], r1(P(-26, 26, 124)[1]), -1),
+    motor: lab(vi ? 'Động cơ không chổi than' : 'Brushless motors', r1(P(78, 0, 125)[0] + 12.2), r1(P(78, 0, 125)[1] - 6), 1),
+    bat: lab(vi ? 'Khối pin nguồn' : 'Battery module', P(22, 0, 66)[0], P(22, 0, 66)[1], 1),
+    rng: lab(vi ? 'Cảm biến độ cao hạ cánh' : 'Landing rangefinder', P(-7, 7, 20)[0], r1(P(-7, 7, 20)[1] - 0.5), -1),
+    cam: lab(vi ? 'Camera quang-nhiệt gimbal' : 'Optical / thermal gimbal', P(9, -4, -39)[0], P(9, -4, -39)[1], 1)
+  };
+
+  const parts: string[] = [];
+  const lens = P(9, 0, -39);
+  parts.push(box(-6, -6, -10, 12, 12, 3) + box(-2, -2, -26, 4, 4, 16) + box(-2, -13, -30, 4, 26, 4) + box(-2, -13, -44, 4, 3, 14) + box(-9, -9, -46, 18, 18, 14) + box(-2, 10, -44, 4, 3, 14) + `<circle class="dx-lens" r="5.2" transform="matrix(-0.866 0.5 0 -1 ${lens[0]} ${lens[1]})"/>` + L.cam);
+  parts.push(box(-7, -7, 18, 14, 14, 5) + L.rng);
+  parts.push(box(-22, -14, 62, 44, 28, 16) + box(-14, -6, 78, 5, 5, 3) + box(9, -6, 78, 5, 5, 3) + L.bat);
+  const arm = (d: [number, number]) => d[0] ? box(d[0] < 0 ? -78 : 20, -4, Z0, 58, 8, 5) : box(-4, d[1] < 0 ? -78 : 20, Z0, 8, 58, 5);
+  parts.push(arm([-1, 0]) + arm([0, -1]) + box(-26, -26, Z0 - 2, 52, 52, 9) + arm([1, 0]) + arm([0, 1]) + L.frame);
+  parts.push(TIPS.map((tp) => cyl(tp[0], tp[1], Z0 + 5, 10, 12)).join('') + L.motor);
+  parts.push(box(-24, -24, 188, 48, 48, 3) + box(-9, -9, 191, 18, 18, 3) + L.fc);
+  const at = P(37, -34, 203), atop = P(37, -34, 228);
+  parts.push(box(30, -44, 194, 14, 20, 9) + `<path class="dx-ant" d="M${at.join(' ')}V${atop[1]}"/><circle class="dx-dot" cx="${atop[0]}" cy="${atop[1]}" r="2.4"/>` + L.radio);
+  const gq = P(0, 0, 235);
+  parts.push(cyl(0, 0, 228, 15, 7) + `<ellipse class="dx-ft" cx="${gq[0]}" cy="${r1(gq[1] - 2)}" rx="${r1(9 * 1.2247)}" ry="${r1(9 * 0.7071)}"/>` + L.gnss);
+  parts.push(TIPS.map((tp, j) => {
+    const c = P(tp[0], tp[1], 300), th = [0.35, 1.15, 2.05, 2.75][j];
+    return `<ellipse class="dx-disk" cx="${c[0]}" cy="${c[1]}" rx="41.6" ry="24"/>${leaf(tp[0], tp[1], 300, th, 32, 5)}${leaf(tp[0], tp[1], 300, th + Math.PI, 32, 5)}<ellipse class="dx-ft" cx="${c[0]}" cy="${c[1]}" rx="4.9" ry="2.8"/>`;
+  }).join('') + L.prop);
+
+  return `<g class="dx-ax">${ax}</g>${parts.join('')}`;
+};
+
+// --- 2. Radial National SOC topology (ported from v15 natd, static engineering blueprint) ---
+const buildNationalSocSvg = () => {
+  const cx = 340, cy = 220;
+  const groups: [number, number, string][] = [[-150, -30, '#6CCAEC'], [-30, 90, '#60A5FA'], [90, 210, '#F472B6']];
+  let lines = '', nodes = '', sens = '';
+  groups.forEach(([a0, _a1, color]) => {
+    for (let k = 0; k < 4; k++) {
+      const a = (a0 + 15 + k * 30) * Math.PI / 180;
+      const x = (cx + 132 * Math.cos(a)).toFixed(1);
+      const y = (cy + 132 * Math.sin(a)).toFixed(1);
+      lines += `<line x1="${x}" y1="${y}" x2="${cx}" y2="${cy}" stroke="${color}" stroke-opacity="0.45" stroke-width="1.4"/>`;
+      nodes += `<circle cx="${x}" cy="${y}" r="10" fill="#0B1328" stroke="${color}" stroke-width="2"/>`;
+    }
+  });
+  for (let k = 0; k < 36; k++) {
+    const a = k * 10 * Math.PI / 180;
+    sens += `<circle cx="${(cx + 188 * Math.cos(a)).toFixed(1)}" cy="${(cy + 188 * Math.sin(a)).toFixed(1)}" r="2.6" fill="#64748B"/>`;
+  }
+  const legendX = 600;
+  const leg = [
+    ['#6CCAEC', vi ? 'SOC các Bộ, ngành' : 'Ministry SOCs'],
+    ['#60A5FA', vi ? 'SOC các Tỉnh, thành phố' : 'Provincial SOCs'],
+    ['#F472B6', vi ? 'SOC doanh nghiệp nhà nước' : 'State Enterprise SOCs'],
+    ['#64748B', vi ? 'Cảm biến & nguồn sự kiện' : 'Connected event sensors']
+  ].map(([c, txt], i) => `<circle cx="${legendX}" cy="${120 + i * 44}" r="6" fill="${c}"/><text x="${legendX + 18}" y="${124 + i * 44}" fill="#E2E8F0" font-family="IBM Plex Sans, sans-serif" font-size="14">${txt}</text>`).join('');
+
+  return `<circle cx="${cx}" cy="${cy}" r="188" fill="none" stroke="#1E2C4D" stroke-width="1" stroke-dasharray="4 4"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="132" fill="none" stroke="#1E2C4D" stroke-width="1"/>` +
+    lines + sens + nodes +
+    `<circle cx="${cx}" cy="${cy}" r="60" fill="#101D3D" stroke="#6CCAEC" stroke-width="2"/>` +
+    `<text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">${vi ? 'SOC Quốc gia' : 'National SOC'}</text>` +
+    `<text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="11">1875/QĐ-TTg</text>` +
+    `<text x="${legendX - 6}" y="82" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">FEDERATED TOPOLOGY</text>` +
+    leg;
+};
 ---
 
 <figure class="schematic">
   {kind === 'soc-pipeline' && (
     <svg viewBox="0 0 960 220" role="img" aria-label={vi ? 'Sơ đồ luồng dữ liệu SOC: cảm biến mạng, bus sự kiện, phân tích và ứng phó SOAR' : 'SOC telemetry pipeline: network taps, event bus, analytics core, and SOAR response'}>
-      <rect x="24" y="48" width="160" height="120" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="40" y="76" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">01 / INGEST</text>
-      <text x="40" y="102" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">TAP / NPB</text>
-      <text x="40" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">Suricata, Zeek</text>
-      <text x="40" y="144" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">EDR, NGFW, Syslog</text>
+      <rect x="20" y="46" width="166" height="124" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="36" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">01 / INGEST</text>
+      <text x="36" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">TAP / NPB</text>
+      <text x="36" y="122" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">Suricata, Zeek</text>
+      <text x="36" y="142" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">EDR, NGFW, Syslog</text>
 
-      <line x1="184" y1="108" x2="218" y2="108" stroke="#64748B" stroke-width="1.5" />
-      <polygon points="218,103 226,108 218,113" fill="#64748B" />
+      <line x1="186" y1="108" x2="212" y2="108" stroke="#64748B" stroke-width="1.5" />
+      <polygon points="212,103 220,108 212,113" fill="#64748B" />
 
-      <rect x="228" y="48" width="160" height="120" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="244" y="76" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">02 / BUS</text>
-      <text x="244" y="102" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Vector + Kafka</text>
-      <text x="244" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Chuẩn hóa sự kiện' : 'Normalization'}</text>
-      <text x="244" y="144" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Đệm chống mất gói' : 'Lossless buffering'}</text>
+      <rect x="222" y="46" width="164" height="124" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="238" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">02 / BUS</text>
+      <text x="238" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Vector + Kafka</text>
+      <text x="238" y="122" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Chuẩn hóa sự kiện' : 'Normalization'}</text>
+      <text x="238" y="142" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Đệm chống mất gói' : 'Lossless buffering'}</text>
 
-      <line x1="388" y1="108" x2="422" y2="108" stroke="#64748B" stroke-width="1.5" />
-      <polygon points="422,103 430,108 422,113" fill="#64748B" />
+      <line x1="386" y1="108" x2="412" y2="108" stroke="#64748B" stroke-width="1.5" />
+      <polygon points="412,103 420,108 412,113" fill="#64748B" />
 
-      <rect x="432" y="48" width="176" height="120" rx="4" fill="#111C33" stroke="#0B4F9C" stroke-width="2" />
-      <text x="448" y="76" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">03 / CORE</text>
-      <text x="448" y="102" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">SIEM + Analytics</text>
-      <text x="448" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">ClickHouse / OpenSearch</text>
-      <text x="448" y="144" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">ILM Hot / Warm / Cold</text>
+      <rect x="422" y="46" width="186" height="124" rx="4" fill="#111C33" stroke="#6CCAEC" stroke-width="1.8" />
+      <text x="438" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">03 / CORE</text>
+      <text x="438" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">SIEM + Analytics</text>
+      <text x="438" y="122" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">ClickHouse / OpenSearch</text>
+      <text x="438" y="142" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">ILM Hot / Warm / Cold</text>
 
-      <line x1="608" y1="108" x2="642" y2="108" stroke="#64748B" stroke-width="1.5" />
-      <polygon points="642,103 650,108 642,113" fill="#64748B" />
+      <line x1="608" y1="108" x2="634" y2="108" stroke="#64748B" stroke-width="1.5" />
+      <polygon points="634,103 642,108 634,113" fill="#64748B" />
 
-      <rect x="652" y="48" width="132" height="120" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="668" y="76" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">04 / SOAR</text>
-      <text x="668" y="102" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Playbooks</text>
-      <text x="668" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Cô lập máy' : 'Isolate host'}</text>
-      <text x="668" y="144" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Chặn IP / IOC' : 'Block IP / IOC'}</text>
+      <rect x="644" y="46" width="140" height="124" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="660" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">04 / SOAR</text>
+      <text x="660" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">Playbooks</text>
+      <text x="660" y="122" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Cô lập máy' : 'Isolate host'}</text>
+      <text x="660" y="142" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Chặn IP / IOC' : 'Block IP / IOC'}</text>
 
-      <line x1="784" y1="108" x2="810" y2="108" stroke="#64748B" stroke-width="1.5" />
-      <polygon points="810,103 818,108 810,113" fill="#64748B" />
+      <line x1="784" y1="108" x2="808" y2="108" stroke="#64748B" stroke-width="1.5" />
+      <polygon points="808,103 816,108 808,113" fill="#64748B" />
 
-      <rect x="820" y="48" width="116" height="120" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="832" y="76" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">05 / OPS</text>
-      <text x="832" y="102" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">24/7 SOC</text>
-      <text x="832" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">L1 / L2 / L3</text>
-      <text x="832" y="144" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Báo cáo' : 'Compliance'}</text>
+      <rect x="818" y="46" width="122" height="124" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="832" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">05 / OPS</text>
+      <text x="832" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">24/7 SOC</text>
+      <text x="832" y="122" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">L1 / L2 / L3</text>
+      <text x="832" y="142" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Báo cáo' : 'Compliance'}</text>
     </svg>
   )}
 
   {kind === 'pqc-hybrid' && (
     <svg viewBox="0 0 960 220" role="img" aria-label={vi ? 'Trao đổi khóa lai cổ điển và ML-KEM hậu lượng tử' : 'Hybrid classical and ML-KEM post-quantum key exchange'}>
-      <rect x="28" y="64" width="150" height="92" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="48" y="104" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">{vi ? 'Máy khách' : 'Client'}</text>
-      <text x="48" y="128" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="12">TLS 1.3 / VPN</text>
+      <rect x="20" y="64" width="144" height="92" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="36" y="104" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">{vi ? 'Máy khách' : 'Client'}</text>
+      <text x="36" y="128" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="12">TLS 1.3 / VPN</text>
 
-      <rect x="236" y="30" width="230" height="66" rx="4" fill="#111C33" stroke="#475569" stroke-width="1.5" />
-      <text x="252" y="56" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="12">CLASSICAL: X25519 / ECDHE</text>
-      <text x="252" y="78" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Tương thích chuẩn hiện tại' : 'Current interoperability layer'}</text>
+      <rect x="216" y="28" width="256" height="68" rx="4" fill="#111C33" stroke="#475569" stroke-width="1.5" />
+      <text x="234" y="54" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="12">CLASSICAL: X25519 / ECDHE</text>
+      <text x="234" y="76" fill="#94A3B8" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Tương thích chuẩn hiện tại' : 'Current interoperability layer'}</text>
 
-      <rect x="236" y="122" width="230" height="66" rx="4" fill="#111C33" stroke="#0B4F9C" stroke-width="2" />
-      <text x="252" y="148" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">POST-QUANTUM: ML-KEM (FIPS 203)</text>
-      <text x="252" y="170" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Kháng giải mã lượng tử' : 'Quantum-resistant encapsulation'}</text>
+      <rect x="216" y="120" width="256" height="68" rx="4" fill="#111C33" stroke="#6CCAEC" stroke-width="1.8" />
+      <text x="234" y="146" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="12">PQC: ML-KEM (FIPS 203)</text>
+      <text x="234" y="168" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Kháng giải mã lượng tử' : 'Quantum-resistant encapsulation'}</text>
 
-      <rect x="524" y="64" width="190" height="92" rx="4" fill="#111C33" stroke="#0B4F9C" stroke-width="2" />
-      <text x="540" y="96" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">HKDF COMBINER</text>
-      <text x="540" y="120" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="13">{vi ? 'Khóa phiên chung an toàn' : 'Shared session key stays safe'}</text>
-      <text x="540" y="140" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">AES-256-GCM / SHA-3</text>
+      <rect x="524" y="64" width="204" height="92" rx="4" fill="#111C33" stroke="#6CCAEC" stroke-width="1.8" />
+      <text x="542" y="94" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="12">HKDF COMBINER</text>
+      <text x="542" y="118" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="13">{vi ? 'Khóa phiên chung an toàn' : 'Shared session key safe'}</text>
+      <text x="542" y="138" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="11">AES-256-GCM / SHA-3</text>
 
-      <rect x="772" y="64" width="160" height="92" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="792" y="104" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">{vi ? 'Máy chủ / HSM' : 'Server / HSM'}</text>
-      <text x="792" y="128" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="12">ML-DSA / PKI</text>
+      <rect x="780" y="64" width="160" height="92" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="798" y="104" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">{vi ? 'Máy chủ / HSM' : 'Server / HSM'}</text>
+      <text x="798" y="128" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="12">ML-DSA / PKI</text>
 
-      <line x1="178" y1="95" x2="234" y2="63" stroke="#64748B" stroke-width="1.5" />
-      <line x1="178" y1="125" x2="234" y2="155" stroke="#93C5FD" stroke-width="1.5" />
-      <line x1="466" y1="63" x2="522" y2="95" stroke="#64748B" stroke-width="1.5" />
-      <line x1="466" y1="155" x2="522" y2="125" stroke="#93C5FD" stroke-width="1.5" />
-      <line x1="714" y1="110" x2="770" y2="110" stroke="#93C5FD" stroke-width="1.5" />
+      <line x1="164" y1="96" x2="214" y2="62" stroke="#64748B" stroke-width="1.5" />
+      <line x1="164" y1="124" x2="214" y2="154" stroke="#6CCAEC" stroke-width="1.5" />
+      <line x1="472" y1="62" x2="522" y2="96" stroke="#64748B" stroke-width="1.5" />
+      <line x1="472" y1="154" x2="522" y2="124" stroke="#6CCAEC" stroke-width="1.5" />
+      <line x1="728" y1="110" x2="778" y2="110" stroke="#6CCAEC" stroke-width="1.5" />
     </svg>
   )}
 
   {kind === 'uav-loop' && (
-    <svg viewBox="0 0 960 220" role="img" aria-label={vi ? 'Chu trình vận hành hệ thống UAV VISAKAI X1, X2, X3' : 'VISAKAI UAV X1, X2, X3 mission control loop'}>
-      <rect x="28" y="52" width="196" height="116" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="44" y="80" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">01 / SENSING</text>
-      <text x="44" y="106" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Phát hiện mục tiêu' : 'Site Detection'}</text>
-      <text x="44" y="130" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">RF, Optical, Telemetry</text>
-
-      <line x1="224" y1="110" x2="262" y2="110" stroke="#64748B" stroke-width="1.5" />
-      <rect x="264" y="52" width="204" height="116" rx="4" fill="#111C33" stroke="#0B4F9C" stroke-width="2" />
-      <text x="280" y="80" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">02 / ONBOARD AI</text>
-      <text x="280" y="106" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">X1 / X2 / X3 Guidance</text>
-      <text x="280" y="130" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Thử nghiệm cùng VASA (07/2026)' : 'Field drills with VASA (Jul 2026)'}</text>
-
-      <line x1="468" y1="110" x2="506" y2="110" stroke="#64748B" stroke-width="1.5" />
-      <rect x="508" y="52" width="196" height="116" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="524" y="80" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">03 / GROUND</text>
-      <text x="524" y="106" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Trạm điều khiển' : 'Ground Station'}</text>
-      <text x="524" y="130" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Kênh mã hóa hai chiều' : 'Encrypted C2 link'}</text>
-
-      <line x1="704" y1="110" x2="742" y2="110" stroke="#64748B" stroke-width="1.5" />
-      <rect x="744" y="52" width="188" height="116" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="760" y="80" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">04 / COMPLIANCE</text>
-      <text x="760" y="106" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Cấp phép bay VN' : 'Vietnam Flight Permits'}</text>
-      <text x="760" y="130" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Sản xuất tại Việt Nam' : 'Local assembly lines'}</text>
-    </svg>
+    <svg class="dx-blueprint" viewBox="0 0 680 456" role="img" aria-label={vi ? 'Bản vẽ tách lớp hệ thống UAV VISAKAI X1, X2, X3' : 'Exploded isometric blueprint of VISAKAI X1, X2, X3 UAV architecture'} set:html={buildDroneSvg()} />
   )}
 
   {kind === 'dc-tiers' && (
     <svg viewBox="0 0 960 220" role="img" aria-label={vi ? 'Kiến trúc dự phòng trung tâm dữ liệu 2N và giám sát DCIM' : 'Data center 2N redundancy and DCIM architecture'}>
-      <rect x="28" y="44" width="200" height="132" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="44" y="74" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">POWER 2N / N+1</text>
-      <text x="44" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Nguồn điện kép' : 'Dual Utility + UPS'}</text>
-      <text x="44" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Máy phát dự phòng' : 'Diesel backup generators'}</text>
-      <text x="44" y="146" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="12">1.5 MW+ designs</text>
+      <rect x="24" y="44" width="204" height="132" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="40" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">POWER 2N / N+1</text>
+      <text x="40" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Nguồn điện kép' : 'Dual Utility + UPS'}</text>
+      <text x="40" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Máy phát dự phòng' : 'Diesel backup generators'}</text>
+      <text x="40" y="146" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="12">1.5 MW+ designs</text>
 
-      <line x1="228" y1="110" x2="262" y2="110" stroke="#64748B" stroke-width="1.5" />
-      <rect x="264" y="44" width="200" height="132" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="280" y="74" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">COOLING</text>
-      <text x="280" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Làm mát chính xác' : 'Precision Cooling'}</text>
-      <text x="280" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Hành lang lạnh/nóng' : 'Hot/cold aisle containment'}</text>
-      <text x="280" y="146" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Chữa cháy khí sạch' : 'Clean-agent fire suppression'}</text>
+      <line x1="228" y1="110" x2="260" y2="110" stroke="#64748B" stroke-width="1.5" />
+      <rect x="262" y="44" width="204" height="132" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="278" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">COOLING</text>
+      <text x="278" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Làm mát chính xác' : 'Precision Cooling'}</text>
+      <text x="278" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Hành lang lạnh/nóng' : 'Hot/cold aisle containment'}</text>
+      <text x="278" y="146" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Chữa cháy khí sạch' : 'Clean-agent fire suppression'}</text>
 
-      <line x1="464" y1="110" x2="498" y2="110" stroke="#64748B" stroke-width="1.5" />
-      <rect x="500" y="44" width="200" height="132" rx="4" fill="#111C33" stroke="#0B4F9C" stroke-width="2" />
-      <text x="516" y="74" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">IT HALLS</text>
+      <line x1="466" y1="110" x2="498" y2="110" stroke="#64748B" stroke-width="1.5" />
+      <rect x="500" y="44" width="204" height="132" rx="4" fill="#111C33" stroke="#6CCAEC" stroke-width="1.8" />
+      <text x="516" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">IT HALLS</text>
       <text x="516" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Hạ tầng máy chủ' : 'Compute & Storage'}</text>
       <text x="516" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">VISAKAI Virt / Storage</text>
       <text x="516" y="146" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Cáp quang dự phòng' : 'Dual-path fiber'}</text>
 
-      <line x1="700" y1="110" x2="734" y2="110" stroke="#64748B" stroke-width="1.5" />
-      <rect x="736" y="44" width="196" height="132" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="752" y="74" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">DCIM + SOC</text>
-      <text x="752" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Giám sát tập trung' : 'Unified Operations'}</text>
-      <text x="752" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Cảm biến PUE & nhiệt' : 'PUE & thermal telemetry'}</text>
-      <text x="752" y="146" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Kết nối SOC 24/7' : '24/7 SOC telemetry'}</text>
+      <line x1="704" y1="110" x2="736" y2="110" stroke="#64748B" stroke-width="1.5" />
+      <rect x="738" y="44" width="198" height="132" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
+      <text x="754" y="74" fill="#6CCAEC" font-family="IBM Plex Mono, monospace" font-size="11">DCIM + SOC</text>
+      <text x="754" y="100" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Giám sát tập trung' : 'Unified Operations'}</text>
+      <text x="754" y="124" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Cảm biến PUE & nhiệt' : 'PUE & thermal telemetry'}</text>
+      <text x="754" y="146" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Kết nối SOC 24/7' : '24/7 SOC telemetry'}</text>
     </svg>
   )}
 
   {kind === 'national-soc' && (
-    <svg viewBox="0 0 960 220" role="img" aria-label={vi ? 'Kiến trúc SOC quốc gia theo Quyết định 1875/QĐ-TTg' : 'National SOC federated architecture under Decision 1875/QD-TTg'}>
-      <rect x="28" y="24" width="220" height="48" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="44" y="53" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="13">{vi ? 'SOC các Bộ, ngành' : 'Ministry SOCs'}</text>
-
-      <rect x="28" y="86" width="220" height="48" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="44" y="115" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="13">{vi ? 'SOC các Tỉnh, thành phố' : 'Provincial SOCs'}</text>
-
-      <rect x="28" y="148" width="220" height="48" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="44" y="177" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="13">{vi ? 'SOC doanh nghiệp nhà nước' : 'State Enterprise SOCs'}</text>
-
-      <line x1="248" y1="48" x2="328" y2="110" stroke="#64748B" stroke-width="1.5" />
-      <line x1="248" y1="110" x2="328" y2="110" stroke="#64748B" stroke-width="1.5" />
-      <line x1="248" y1="172" x2="328" y2="110" stroke="#64748B" stroke-width="1.5" />
-
-      <rect x="330" y="52" width="280" height="116" rx="4" fill="#111C33" stroke="#0B4F9C" stroke-width="2" />
-      <text x="348" y="82" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">DECISION 1875/QĐ-TTg</text>
-      <text x="348" y="108" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="15" font-weight="600">{vi ? 'Nền tảng điều hành SOC Quốc gia' : 'National SOC Operations Platform'}</text>
-      <text x="348" y="132" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Tương quan chiến dịch đa cơ quan' : 'Cross-agency campaign correlation'}</text>
-
-      <line x1="610" y1="110" x2="660" y2="110" stroke="#93C5FD" stroke-width="1.5" />
-      <rect x="662" y="52" width="270" height="116" rx="4" fill="#111C33" stroke="#334155" stroke-width="1.5" />
-      <text x="680" y="82" fill="#93C5FD" font-family="IBM Plex Mono, monospace" font-size="12">COORDINATED RESPONSE</text>
-      <text x="680" y="108" fill="#F8FAFC" font-family="IBM Plex Sans, sans-serif" font-size="14" font-weight="600">{vi ? 'Cảnh báo & Điều phối 24/7' : 'Early Warning & Playbooks'}</text>
-      <text x="680" y="132" fill="#CBD5E1" font-family="IBM Plex Sans, sans-serif" font-size="12">{vi ? 'Chia sẻ IOC và báo cáo điều hành' : 'Shared IOC feeds & executive view'}</text>
-    </svg>
+    <svg viewBox="0 0 960 440" role="img" aria-label={vi ? 'Kiến trúc mạng SOC quốc gia theo Quyết định 1875/QĐ-TTg' : 'National SOC radial federated topology under Decision 1875/QD-TTg'} set:html={buildNationalSocSvg()} />
   )}
 
   {caption && <figcaption>{caption}</figcaption>}

@@ -406,6 +406,7 @@ else:
     sec = open(sec_p, encoding='utf-8').read()
     for fld in ['Contact: mailto:', 'Expires:', 'Canonical:', 'Preferred-Languages:', 'Policy:']:
         if fld not in sec: m7_fail.append(f"security.txt missing {fld}")
+    if re.search(r'^Preferred-Languages:.*\bru\b', sec, re.I | re.M): m7_fail.append('security.txt must not advertise ru locale')
     m = re.search(r'^Expires:\s*(.+)$', sec, re.M)
     if m:
         exp = datetime.fromisoformat(m.group(1).strip().replace('Z', '+00:00'))

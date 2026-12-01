@@ -67,6 +67,7 @@ else {
   const sec = fs.readFileSync(secPath, 'utf8');
   for (const req of ['Contact: mailto:', 'Expires:', 'Canonical:', 'Preferred-Languages:', 'Policy:']) {
     if (!sec.includes(req)) fail(`security.txt missing RFC 9116 field: ${req}`);
+  if (/^Preferred-Languages:.*\bru\b/im.test(sec)) fail('security.txt must not advertise ru locale');
   }
   const m = sec.match(/^Expires:\s*(.+)$/m);
   if (m) {
