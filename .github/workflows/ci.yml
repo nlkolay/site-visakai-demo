@@ -1,0 +1,32 @@
+name: CI Quality Gate
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Astro & TypeScript schema check
+        run: npx astro check
+
+      - name: Production static build
+        run: npm run build
+
+      - name: SEO, Security, Anti-Slop & Budget Gate
+        run: npm run audit:seo

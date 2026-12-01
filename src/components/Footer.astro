@@ -1,0 +1,63 @@
+---
+import siteEn from '../data/site.en.json';
+import siteVi from '../data/site.vi.json';
+
+interface Props {
+  locale: 'en' | 'vi';
+}
+
+const { locale } = Astro.props;
+const site = locale === 'vi' ? siteVi : siteEn;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const link = (l: 'en' | 'vi', s: string) => `${base}${l}/${s === 'home' ? '' : `${s}/`}`;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href={link(locale, 'home')}>
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>VISAKAI</span>
+        </a>
+        <p class="mt-12 fs-13">
+          {site.legalName}<br />
+          <span class="mono">MST {site.taxId}</span>
+        </p>
+        <p class="fs-13">
+          <a href={`mailto:${site.emailGeneral}`}>{site.emailGeneral}</a><br />
+          <a href={`mailto:${site.emailLegal}`}>{site.emailLegal}</a>
+        </p>
+        {locale === 'vi' && siteVi.zaloUrl && (
+          <p class="mt-12">
+            <a class="btn secondary sm" href={siteVi.zaloUrl} rel="noopener noreferrer" target="_blank">
+              {siteVi.zaloLabel}
+            </a>
+          </p>
+        )}
+      </div>
+
+      {site.footerCols.map((col) => (
+        <div>
+          <h2>{col.heading}</h2>
+          <ul>
+            {col.links.map((item) => (
+              <li><a href={link(locale, item.slug)}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="footer-legal">
+      <div>
+        <strong>{site.legalName}</strong> &middot; <span lang="vi">{site.hcmcRegistered}</span>
+      </div>
+      <div class="mono">
+        <a href={link(locale, 'legal')}>{locale === 'vi' ? 'Chính sách bảo mật (PDPL 2026)' : 'Privacy & PDPL 2026'}</a>
+        &nbsp;&middot;&nbsp;
+        <a href={`${base}.well-known/security.txt`}>security.txt</a>
+      </div>
+    </div>
+  </div>
+</footer>

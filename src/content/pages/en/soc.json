@@ -1,0 +1,102 @@
+{
+  "locale": "en",
+  "slug": "soc",
+  "title": "Building an Enterprise SOC in Vietnam | VISAKAI",
+  "description": "End-to-end Security Operations Center design, on-premises deployment, playbook automation, and 24/7 operational handover in Vietnam.",
+  "h1": "Building an enterprise Security Operations Center",
+  "lead": "A SOC aggregates security telemetry across your infrastructure and executes approved playbooks 24/7. VISAKAI deploys the center on-premises with full data residency in Vietnam.",
+  "breadcrumbLabel": "Building a SOC",
+  "parentSlug": "cybersecurity",
+  "parentLabel": "Cybersecurity",
+  "schemaType": "Service",
+  "author": "VISAKAI SOC Architecture Group",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Plan your SOC",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "models",
+      "heading": "Deployment and operating models",
+      "surface": "surface",
+      "layout": "table",
+      "table": {
+        "headers": [
+          "Model",
+          "Infrastructure",
+          "Operations Team",
+          "Best Fit"
+        ],
+        "rows": [
+          [
+            "Turnkey In-House SOC",
+            "Client on-premises",
+            "Client analysts trained by VISAKAI",
+            "Banks, telecoms, large enterprises"
+          ],
+          [
+            "Hybrid Co-Managed SOC",
+            "Client on-premises",
+            "Client L1 + VISAKAI L2/L3 escalation",
+            "Mid-to-large enterprises scaling 24/7"
+          ],
+          [
+            "Dedicated Managed SOC",
+            "Vietnam sovereign DC",
+            "VISAKAI 24/7 analysts under SLA",
+            "Organizations without dedicated L1–L3 staff"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stages",
+      "heading": "Implementation sequence",
+      "surface": "canvas",
+      "layout": "grid2",
+      "items": [
+        {
+          "tag": "STAGE 1",
+          "title": "Architecture & source inventory",
+          "body": "Audit critical assets, log volumes (EPS), network segments, and regulatory obligations."
+        },
+        {
+          "tag": "STAGE 2",
+          "title": "Core deployment & connectors",
+          "body": "Deploy collector bus, SIEM/analytics storage with ILM tiers, and SOAR platform."
+        },
+        {
+          "tag": "STAGE 3",
+          "title": "Use-case & playbook tuning",
+          "body": "Author detection rules mapped to MITRE ATT&CK and test automated containment playbooks."
+        },
+        {
+          "tag": "STAGE 4",
+          "title": "Tabletop drills & handover",
+          "body": "Run live adversary simulation, verify escalation SLAs, and transition to 24/7 operations."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Common engineering questions",
+      "surface": "surface",
+      "layout": "faq",
+      "items": [
+        {
+          "title": "Does telemetry leave Vietnam?",
+          "body": "No. All collectors, storage clusters, and SOAR playbooks operate on your premises or in a designated Vietnamese data center."
+        },
+        {
+          "title": "Can we keep our existing SIEM or firewalls?",
+          "body": "Yes. The VISAKAI SOAR layer integrates with 12 classes of existing security tools via API and syslog connectors without forcing rip-and-replace."
+        },
+        {
+          "title": "How are false positives controlled?",
+          "body": "Detection rules are tuned against baseline traffic during the pilot phase and enriched automatically via threat intelligence before alerting analysts."
+        }
+      ]
+    }
+  ]
+}

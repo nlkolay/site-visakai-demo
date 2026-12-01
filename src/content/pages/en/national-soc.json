@@ -1,0 +1,57 @@
+{
+  "locale": "en",
+  "slug": "national-soc",
+  "title": "National SOC Operations Architecture | VISAKAI",
+  "description": "Federated national cybersecurity monitoring platform aligned with Vietnam Decision No. 1875/QĐ-TTg for ministries, provinces, and SOEs.",
+  "h1": "National SOC architecture under Decision 1875/QĐ-TTg",
+  "lead": "A federated operations platform that aggregates telemetry from ministerial, provincial, and state-owned enterprise SOCs to detect multi-agency campaigns and coordinate response.",
+  "breadcrumbLabel": "National SOC",
+  "parentSlug": "soc",
+  "parentLabel": "Building a SOC",
+  "schemaType": "TechArticle",
+  "author": "VISAKAI SOC Architecture Group",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Discuss architecture",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "federation",
+      "heading": "Federated national operations model",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "Local SOCs retain operational autonomy and raw log custody while exchanging structured alerts, IOCs, and incident status with the national coordination tier.",
+      "diagram": "national-soc",
+      "diagramCaption": "Figure 4. Hierarchical telemetry and coordinated response under Decision No. 1875/QĐ-TTg."
+    },
+    {
+      "id": "capabilities",
+      "heading": "Core technical requirements",
+      "surface": "surface",
+      "layout": "grid2",
+      "items": [
+        {
+          "tag": "MULTI-TENANCY",
+          "title": "Strict tenant isolation",
+          "body": "Role-based separation between ministries, provinces, and state enterprises with auditable cross-agency escalation."
+        },
+        {
+          "tag": "CORRELATION",
+          "title": "Cross-agency campaign detection",
+          "body": "Identifies shared TTPs and indicators targeting multiple public bodies simultaneously."
+        },
+        {
+          "tag": "RESILIENCE",
+          "title": "High-availability deployment",
+          "body": "Clustered database and message bus architecture engineered for continuous 24/7 availability."
+        },
+        {
+          "tag": "SOVEREIGNTY",
+          "title": "Domestic code and support",
+          "body": "Delivered, localized, and supported in Vietnam by VISAKAI JSC under Law 116/2025/QH15."
+        }
+      ]
+    }
+  ]
+}

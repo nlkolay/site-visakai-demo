@@ -1,0 +1,111 @@
+---
+import siteEn from '../data/site.en.json';
+import siteVi from '../data/site.vi.json';
+
+interface Props {
+  locale: 'en' | 'vi';
+}
+
+const { locale } = Astro.props;
+const site = locale === 'vi' ? siteVi : siteEn;
+const f = site.form;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const legalUrl = `${base}${locale}/legal/#privacy`;
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
+---
+
+<form
+  id="contact-form"
+  class="form-grid"
+  method="post"
+  action={formEndpoint || undefined}
+  novalidate
+  data-endpoint={formEndpoint}
+  data-mail={site.emailGeneral}
+  data-locale={locale}
+  data-err-req={f.errRequired}
+  data-err-email={f.errEmail}
+  data-err-consent={f.errConsent}
+  data-sending={f.sending}
+  data-ok-title={f.okTitle}
+  data-ok-body={f.okBody}
+  data-fb-title={f.fallbackTitle}
+  data-fb-body={f.fallbackBody}
+  data-open-mail={f.openMail}
+  data-copy={f.copyText}
+  data-copied={f.copied}
+>
+  <div class="field">
+    <label for="cf-name">{f.name} *</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cf-name-err" />
+    <span class="field-err" id="cf-name-err"></span>
+  </div>
+
+  <div class="field">
+    <label for="cf-org">{f.org}</label>
+    <input id="cf-org" name="organization" type="text" autocomplete="organization" maxlength="150" />
+  </div>
+
+  <div class="field">
+    <label for="cf-pos">{f.pos}</label>
+    <input id="cf-pos" name="position" type="text" autocomplete="organization-title" maxlength="120" />
+  </div>
+
+  <div class="field">
+    <label for="cf-email">{f.email} *</label>
+    <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="320" required aria-describedby="cf-email-err" />
+    <span class="field-err" id="cf-email-err"></span>
+  </div>
+
+  <div class="field">
+    <label for="cf-phone">{f.phone}</label>
+    <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+  </div>
+
+  <div class="field">
+    <label for="cf-topic">{f.topic}</label>
+    <select id="cf-topic" name="topic">
+      {f.topics.map((tp) => <option value={tp.value}>{tp.label}</option>)}
+    </select>
+  </div>
+
+  <div class="field full">
+    <label for="cf-msg">{f.message}</label>
+    <textarea id="cf-msg" name="message" maxlength="5000"></textarea>
+  </div>
+
+  <!-- Honeypot anti-spam field -->
+  <div class="hp-field" aria-hidden="true">
+    <label for="cf-hp">Website</label>
+    <input id="cf-hp" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <!-- Vietnam PDPL 2026 (Law 91/2025/QH15 Art. 9): Two separate, NEVER pre-checked consent checkboxes -->
+  <div class="field full">
+    <label class="check-row">
+      <input id="cf-consent-inquiry" name="consent_inquiry" type="checkbox" required aria-describedby="cf-consent-err" />
+      <span>{f.consentInquiry} (<a href={legalUrl}>{f.privacyLink}</a>) *</span>
+    </label>
+    <span class="field-err" id="cf-consent-err"></span>
+  </div>
+
+  <div class="field full">
+    <label class="check-row">
+      <input id="cf-consent-marketing" name="consent_marketing" type="checkbox" />
+      <span>{f.consentMarketing}</span>
+    </label>
+  </div>
+
+  {turnstileKey && (
+    <div class="field full">
+      <div class="cf-turnstile" data-sitekey={turnstileKey}></div>
+    </div>
+  )}
+
+  <div class="field full">
+    <button type="submit" class="btn">{f.submit}</button>
+  </div>
+
+  <div id="cf-status" class="field full form-status" role="status" aria-live="polite"></div>
+</form>

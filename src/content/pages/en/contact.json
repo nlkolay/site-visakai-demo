@@ -1,0 +1,20 @@
+{
+  "locale": "en",
+  "slug": "contact",
+  "title": "Contact VISAKAI | Ho Chi Minh City & Hanoi",
+  "description": "Contact VISAKAI Technology JSC in Ho Chi Minh City and Hanoi for SOC, cybersecurity, post-quantum, UAV, data center, and IT product inquiries.",
+  "h1": "Discuss your project with our engineers",
+  "lead": "Describe your technical task and timeline. We respond during Vietnam business hours (GMT+7) and propose a 60–90 minute technical scoping session.",
+  "breadcrumbLabel": "Contact",
+  "schemaType": "ContactPage",
+  "author": "VISAKAI Engineering Team",
+  "lastUpdated": "2026-12-01",
+  "sections": [
+    {
+      "id": "inquiry",
+      "heading": "Direct channels and inquiry form",
+      "surface": "surface",
+      "layout": "contact"
+    }
+  ]
+}

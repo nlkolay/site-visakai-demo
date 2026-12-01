@@ -1,0 +1,44 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import BaseHead from '../components/seo/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import siteEn from '../data/site.en.json';
+import siteVi from '../data/site.vi.json';
+
+interface Props {
+  locale: 'en' | 'vi';
+  slug: string;
+  title: string;
+  description: string;
+  schemaType?: 'WebPage' | 'Service' | 'TechArticle' | 'AboutPage' | 'ContactPage';
+  author?: string;
+  lastUpdated?: string;
+  breadcrumbLabel?: string;
+  parentSlug?: string;
+  parentLabel?: string;
+  noindex?: boolean;
+  isRootHub?: boolean;
+}
+
+const props = Astro.props;
+const site = props.locale === 'vi' ? siteVi : siteEn;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<!DOCTYPE html>
+<html lang={props.locale}>
+  <head>
+    <BaseHead {...props} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{site.skipLink}</a>
+    {!props.isRootHub && <Header locale={props.locale} currentSlug={props.slug} />}
+    <main id="main">
+      <slot />
+    </main>
+    {!props.isRootHub && <Footer locale={props.locale} />}
+    <script src={`${base}site.js`} defer></script>
+  </body>
+</html>

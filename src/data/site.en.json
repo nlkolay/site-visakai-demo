@@ -1,0 +1,120 @@
+{
+  "locale": "en",
+  "ogLocale": "en_US",
+  "siteName": "VISAKAI",
+  "legalName": "VISAKAI TECHNOLOGY JOINT STOCK COMPANY",
+  "alternateName": "VISAKAI JSC",
+  "taxId": "3703009989",
+  "foundingDate": "2021-11-05",
+  "emailGeneral": "contact@visak.ai",
+  "emailLegal": "info@visak.ai",
+  "emailSecurity": "security@visak.ai",
+  "zaloUrl": "",
+  "hcmcRegistered": "Số 424/11A, đường Lê Hồng Phong, Khu 4, Phường Phú Lợi, TP. Hồ Chí Minh, Việt Nam",
+  "hcmcOffice": "8th floor, 2Bis Nguyen Thi Minh Khai, Ho Chi Minh City",
+  "hanoiOffice": "Hanoi Representative Office, Hanoi Technology Exchange (Hanotex), opened July 10, 2026",
+  "skipLink": "Skip to main content",
+  "menuLabel": "Menu",
+  "contactBtn": "Contact",
+  "homeLabel": "Home",
+  "updatedLabel": "Last updated",
+  "reviewedByLabel": "Technical review",
+  "nav": [
+    { "label": "Cybersecurity", "slug": "cybersecurity" },
+    { "label": "Post-Quantum", "slug": "post-quantum" },
+    { "label": "Unmanned Systems", "slug": "unmanned-systems" },
+    { "label": "Data Centers", "slug": "data-centers" },
+    { "label": "IT Products", "slug": "services" },
+    { "label": "Projects", "slug": "projects" },
+    { "label": "Company", "slug": "company" }
+  ],
+  "footerCols": [
+    {
+      "heading": "Directions",
+      "links": [
+        { "label": "Cybersecurity", "slug": "cybersecurity" },
+        { "label": "Security Services", "slug": "security-services" },
+        { "label": "SOAR Platform", "slug": "soc-platform" },
+        { "label": "Building a SOC", "slug": "soc" },
+        { "label": "National SOC", "slug": "national-soc" },
+        { "label": "Post-Quantum", "slug": "post-quantum" },
+        { "label": "Unmanned Systems", "slug": "unmanned-systems" },
+        { "label": "Data Centers", "slug": "data-centers" }
+      ]
+    },
+    {
+      "heading": "IT Products",
+      "links": [
+        { "label": "VISAKAI Virt", "slug": "services" },
+        { "label": "VISAKAI Storage", "slug": "services" },
+        { "label": "VISAKAI VDI", "slug": "services" },
+        { "label": "VISAKAI Mail & Link", "slug": "services" }
+      ]
+    },
+    {
+      "heading": "Company & Trust",
+      "links": [
+        { "label": "About VISAKAI", "slug": "company" },
+        { "label": "Projects", "slug": "projects" },
+        { "label": "Contact", "slug": "contact" },
+        { "label": "Legal & PDPL 2026", "slug": "legal" }
+      ]
+    }
+  ],
+  "prices": {
+    "virt": 250000,
+    "storage": 290000,
+    "vdi": 690000,
+    "mail": 150000,
+    "link": 290000
+  },
+  "form": {
+    "name": "Full name",
+    "org": "Organization",
+    "pos": "Role / Position",
+    "email": "Work email",
+    "phone": "Phone (optional)",
+    "topic": "Topic",
+    "topics": [
+      { "value": "cybersecurity", "label": "Cybersecurity & SOC" },
+      { "value": "post-quantum", "label": "Post-quantum cryptography" },
+      { "value": "services", "label": "IT products (Virt, Storage, VDI, Mail, Link)" },
+      { "value": "unmanned-systems", "label": "Unmanned systems (UAV)" },
+      { "value": "data-centers", "label": "Data center engineering" },
+      { "value": "other", "label": "Other technical inquiry" }
+    ],
+    "message": "Project scope or question",
+    "consentInquiry": "I consent to VISAKAI TECHNOLOGY JSC processing my contact details to respond to this inquiry under Vietnam Personal Data Protection Law No. 91/2025/QH15.",
+    "consentMarketing": "Optional: send me technical briefings and product release updates (you may withdraw consent at any time).",
+    "privacyLink": "Privacy notice & PDPL rights",
+    "submit": "Submit inquiry",
+    "sending": "Sending...",
+    "errRequired": "This field is required.",
+    "errEmail": "Enter a valid work email address.",
+    "errConsent": "Consent to process your inquiry is required under Law 91/2025/QH15.",
+    "okTitle": "Inquiry received",
+    "okBody": "Your request has been logged. Our engineering team responds during Vietnam business hours (GMT+7).",
+    "fallbackTitle": "Prepare your email request",
+    "fallbackBody": "Direct API submission is disabled in this static preview. Open your mail client or copy the structured request below and send it to contact@visak.ai.",
+    "openMail": "Open in mail client",
+    "copyText": "Copy request text",
+    "copied": "Copied"
+  },
+  "quote": {
+    "heading": "Indicative monthly estimate (VND, excl. VAT, annual billing)",
+    "note": "Final licensing and hardware sizing depend on deployment model and SLA requirements.",
+    "deploymentLabel": "Deployment model",
+    "deployments": [
+      { "value": "dc", "label": "Vietnam data center" },
+      { "value": "onprem", "label": "On-premises cluster" },
+      { "value": "unsure", "label": "To be determined during audit" }
+    ],
+    "products": [
+      { "id": "virt", "name": "VISAKAI Virt", "unit": "physical cores", "price": 250000, "defaultQty": 32 },
+      { "id": "storage", "name": "VISAKAI Storage", "unit": "TB", "price": 290000, "defaultQty": 20 },
+      { "id": "vdi", "name": "VISAKAI VDI", "unit": "users", "price": 690000, "defaultQty": 50 },
+      { "id": "mail", "name": "VISAKAI Mail", "unit": "users", "price": 150000, "defaultQty": 100 },
+      { "id": "link", "name": "VISAKAI Link", "unit": "users", "price": 290000, "defaultQty": 100 }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "locale": "en",
+  "slug": "legal",
+  "title": "Legal Notice & PDPL 2026 Privacy Policy | VISAKAI",
+  "description": "Privacy policy under Vietnam Personal Data Protection Law No. 91/2025/QH15 (PDPL 2026) and Decree 356/2025/ND-CP, terms of use, and corporate details.",
+  "h1": "Legal information and PDPL 2026 privacy notice",
+  "lead": "Effective 1 December 2026. Compliant with Vietnam Personal Data Protection Law No. 91/2025/QH15 and Decree No. 356/2025/ND-CP.",
+  "breadcrumbLabel": "Legal",
+  "schemaType": "WebPage",
+  "author": "VISAKAI Legal & Compliance",
+  "lastUpdated": "2026-12-01",
+  "sections": [
+    {
+      "id": "privacy",
+      "heading": "Personal data protection (PDPL 2026)",
+      "surface": "surface",
+      "layout": "prose",
+      "paragraphs": [
+        "VISAKAI TECHNOLOGY JOINT STOCK COMPANY (MST 3703009989) acts as the Personal Data Controller for information voluntarily submitted via website forms: full name, organization, position, work email, phone number, and project message.",
+        "Purpose & unbundled consent (Article 9, Law 91/2025/QH15): inquiry data is processed strictly to respond to your request and prepare technical proposals. Optional marketing or technical briefing updates require a separate, unbundled opt-in checkbox and are never pre-selected.",
+        "Consent audit & retention: we log the UTC timestamp, policy version, and selected consent flags for each submission to demonstrate compliance under Decree 356/2025/ND-CP. Data is retained only for the duration necessary to handle the inquiry or as required by Vietnamese law.",
+        "Cross-border transfer notice: where cloud infrastructure or transactional email APIs outside Vietnam are used to route notifications, transfers are documented under Impact Assessment procedures (Decree 356/2025/ND-CP). Clients requiring strict domestic-only inquiry storage may contact info@visak.ai directly.",
+        "Data subject rights (Articles 10 & 14): you may request access, correction, deletion, restriction, or withdrawal of consent at any time by emailing our Data Protection contact at info@visak.ai. Requests are processed within statutory timelines."
+      ]
+    },
+    {
+      "id": "terms",
+      "heading": "Terms of use and cookies",
+      "surface": "canvas",
+      "layout": "prose",
+      "paragraphs": [
+        "Website content is provided for informational purposes and does not constitute a binding public offer. Commercial terms, pricing, and SLAs are governed solely by signed contracts.",
+        "This website sets zero advertising cookies and loads zero third-party ad trackers. No e-commerce checkout or online payment is conducted on this site (exempt from MOIT e-commerce registration under Decree 85/2021/ND-CP)."
+      ]
+    },
+    {
+      "id": "entity",
+      "heading": "Controller and security contacts",
+      "surface": "surface",
+      "layout": "legal"
+    }
+  ]
+}

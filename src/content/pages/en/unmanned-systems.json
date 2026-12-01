@@ -1,0 +1,66 @@
+{
+  "locale": "en",
+  "slug": "unmanned-systems",
+  "title": "Unmanned Systems & Interceptor UAVs | VISAKAI",
+  "description": "Civil unmanned systems, AI interceptor UAV models X1, X2, X3 tested with VASA in July 2026, and Vietnam-manufactured electronics and software.",
+  "h1": "Civil unmanned systems and AI interceptor UAVs",
+  "lead": "VISAKAI develops and manufactures unmanned systems in Vietnam with in-house flight electronics, sensors, and AI guidance software. All deployments and flights operate strictly under Vietnamese aviation permits.",
+  "breadcrumbLabel": "Unmanned Systems",
+  "schemaType": "Service",
+  "author": "VISAKAI Unmanned Systems Division",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Request technical catalog",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "vasa",
+      "heading": "Verified field trials with VASA (July 2026)",
+      "surface": "surface",
+      "layout": "split",
+      "lead": "In July 2026, VISAKAI and the Vietnam Aerospace Association (VASA) completed joint interception drills using three AI-equipped UAV models: X1, X2, and X3.",
+      "paragraphs": [
+        "The exercises validated autonomous target acquisition, high-speed interception trajectories, and encrypted telemetry between the airframes and ground control stations.",
+        "Public reporting of the joint VASA–VISAKAI drills was published by Nhân Dân, VASA, and Báo Mới."
+      ],
+      "assetNote": "Upload verified field photography from the July 2026 VASA–VISAKAI X1/X2/X3 UAV exercises (see MISSING_ASSETS.md)."
+    },
+    {
+      "id": "loop",
+      "heading": "Integrated airframe and ground control loop",
+      "surface": "ink",
+      "layout": "prose",
+      "diagram": "uav-loop",
+      "diagramCaption": "Figure 6. End-to-end VISAKAI UAV sensing, onboard AI guidance (X1/X2/X3), encrypted C2, and permit compliance."
+    },
+    {
+      "id": "missions",
+      "heading": "Civil and infrastructure mission profiles",
+      "surface": "canvas",
+      "layout": "grid2",
+      "items": [
+        {
+          "tag": "LOGISTICS",
+          "title": "Hard-to-reach cargo delivery",
+          "body": "Point-to-point transport for islands, mountainous areas, industrial sites, and medical laboratory supplies."
+        },
+        {
+          "tag": "AGRICULTURE",
+          "title": "Precision field treatment & mapping",
+          "body": "Multispectral crop monitoring, seeding, and targeted spraying for rice, coffee, fruit, and rubber plantations."
+        },
+        {
+          "tag": "PATROL",
+          "title": "Linear infrastructure inspection",
+          "body": "Automated patrol of power lines, pipelines, ports, and industrial perimeters with thermal and optical payloads."
+        },
+        {
+          "tag": "SITE PROTECTION",
+          "title": "Counter-UAV perimeter defense",
+          "body": "Authorized detection and interception systems for critical civil and industrial facilities."
+        }
+      ]
+    }
+  ]
+}

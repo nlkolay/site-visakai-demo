@@ -1,0 +1,77 @@
+{
+  "locale": "vi",
+  "slug": "data-centers",
+  "title": "Thiết kế và Xây dựng Trung tâm Dữ liệu | VISAKAI",
+  "description": "Dịch vụ kỹ thuật trung tâm dữ liệu trọn vòng đời tại Việt Nam: khảo sát, thiết kế nguồn 2N và làm mát, giám sát thi công, trang bị và tích hợp DCIM/SOC.",
+  "h1": "Kỹ thuật trung tâm dữ liệu từ khảo sát đến vận hành",
+  "lead": "VISAKAI đảm nhận một đầu mối kỹ thuật xuyên suốt từ khảo sát mặt bằng, tính toán nguồn điện và làm mát, thiết kế chi tiết, giám sát thi công, lắp đặt phòng máy đến bảo trì vận hành.",
+  "breadcrumbLabel": "Trung tâm dữ liệu",
+  "schemaType": "Service",
+  "author": "Nhóm Kỹ thuật Hạ tầng VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Trao đổi dự án DC",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "tiers",
+      "heading": "Kiến trúc dự phòng và giám sát vận hành",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "Đã kiểm chứng qua dự án thiết kế trung tâm dữ liệu 1,5 MW cho nhà mạng di động với nguồn điện kép 2N, làm mát chính xác, giám sát DCIM và kết nối SOC.",
+      "diagram": "dc-tiers",
+      "diagramCaption": "Hình 7. Bốn lớp kỹ thuật trung tâm dữ liệu VISAKAI: nguồn điện, làm mát, phòng máy và DCIM/SOC."
+    },
+    {
+      "id": "lifecycle",
+      "heading": "Quy trình triển khai bảy giai đoạn",
+      "surface": "surface",
+      "layout": "table",
+      "table": {
+        "headers": [
+          "Giai đoạn",
+          "Nội dung kỹ thuật",
+          "Mốc nghiệm thu"
+        ],
+        "rows": [
+          [
+            "1. Khảo sát & yêu cầu",
+            "Nguồn điện lưới, tuyến cáp quang, rủi ro ngập/địa chất",
+            "Hồ sơ khả thi và cấp độ dự phòng"
+          ],
+          [
+            "2. Tính toán kỹ thuật",
+            "Công suất điện, tải nhiệt, PUE, so sánh CAPEX/OPEX",
+            "Phương án kỹ thuật được duyệt"
+          ],
+          [
+            "3. Thiết kế chi tiết",
+            "Kiến trúc, cơ điện MEP, chữa cháy khí sạch, bố trí tủ rack",
+            "Hồ sơ thiết kế và danh mục thiết bị"
+          ],
+          [
+            "4. Giám sát thi công",
+            "Giám sát kỹ thuật phía chủ đầu tư với các nhà thầu",
+            "Biên bản kiểm tra theo từng hạng mục"
+          ],
+          [
+            "5. Trang bị phòng máy",
+            "Tủ rack, máy chủ, VISAKAI Virt/Storage, mạng và bảo mật",
+            "Nghiệm thu cáp và lắp đặt thiết bị"
+          ],
+          [
+            "6. Chạy thử có tải",
+            "Thử tải giả, diễn tập chuyển nguồn UPS và máy phát",
+            "Nghiệm thu tích hợp hệ thống (IST)"
+          ],
+          [
+            "7. Hỗ trợ vận hành",
+            "Bảo trì định kỳ, giám sát DCIM và kết nối SOC 24/7",
+            "Bàn giao vận hành theo SLA"
+          ]
+        ]
+      }
+    }
+  ]
+}

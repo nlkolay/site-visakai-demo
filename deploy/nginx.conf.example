@@ -1,6 +1,6 @@
-# VISAKAI static site (Enterprise Linux: Debian 12 / Ubuntu 24.04 LTS / RHEL 9).
-# Put the contents of dist/ into /var/www/visak.ai
-# Optional rate limit zone (place in http {} block of /etc/nginx/nginx.conf):
+# VISAKAI static site + Vietnam VPS form handler (Ubuntu 24.04 LTS / Debian 12 / RHEL 9)
+# Place built dist/ into /var/www/visak.ai/current
+# In /etc/nginx/nginx.conf http {} block add:
 #   limit_req_zone $binary_remote_addr zone=visakai_form:10m rate=5r/m;
 
 server {
@@ -14,29 +14,26 @@ server {
 server {
   listen 443 ssl;
   listen [::]:443 ssl;
-  # Nginx >= 1.25.1 uses "http2 on;". For Nginx 1.18-1.24 use "listen 443 ssl http2;" instead.
   http2 on;
   server_name www.visak.ai;
   server_tokens off;
   # ssl_certificate /etc/letsencrypt/live/visak.ai/fullchain.pem;
   # ssl_certificate_key /etc/letsencrypt/live/visak.ai/privkey.pem;
-  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
   return 301 https://visak.ai$request_uri;
 }
 
 server {
   listen 443 ssl;
   listen [::]:443 ssl;
-  # Nginx >= 1.25.1 uses "http2 on;". For Nginx 1.18-1.24 use "listen 443 ssl http2;" instead.
   http2 on;
   server_name visak.ai;
   server_tokens off;
   # ssl_certificate /etc/letsencrypt/live/visak.ai/fullchain.pem;
   # ssl_certificate_key /etc/letsencrypt/live/visak.ai/privkey.pem;
   # ssl_protocols TLSv1.2 TLSv1.3;
-  # ssl_prefer_server_ciphers off;
 
-  root /var/www/visak.ai;
+  root /var/www/visak.ai/current;
   index index.html;
   charset utf-8;
 
@@ -45,47 +42,43 @@ server {
   gzip_min_length 1024;
   gzip_types text/css application/javascript image/svg+xml application/json application/xml text/plain;
 
-  add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-LNojS6bahxzy7R+b6BaJSqLCYgPRHEyOrvqWvfzZ4QI=' 'sha256-j5LXpctAmlrYiCNGcX/8i0cbZTrYcVvG0Dnt0VvFcik='; style-src 'self' 'sha256-tQk4y55zkO+52fdBl+XDD8PT1jKJzkm/bq1ukpuV4mw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests" always;
-  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+  add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
   add_header X-Content-Type-Options "nosniff" always;
-  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-  add_header Cross-Origin-Opener-Policy "same-origin" always;
   add_header X-Frame-Options "DENY" always;
+  add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()" always;
+  add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; upgrade-insecure-requests" always;
   add_header Cache-Control "public, max-age=300, must-revalidate" always;
 
   location /assets/ {
-    add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-LNojS6bahxzy7R+b6BaJSqLCYgPRHEyOrvqWvfzZ4QI=' 'sha256-j5LXpctAmlrYiCNGcX/8i0cbZTrYcVvG0Dnt0VvFcik='; style-src 'self' 'sha256-tQk4y55zkO+52fdBl+XDD8PT1jKJzkm/bq1ukpuV4mw='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests" always;
-    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
-    add_header Cross-Origin-Opener-Policy "same-origin" always;
-    add_header X-Frame-Options "DENY" always;
     add_header Cache-Control "public, max-age=31536000, immutable" always;
     try_files $uri =404;
   }
 
-  # Uncomment when deploy/form-handler is running on 127.0.0.1:8787 and FORM_ENDPOINT="/api/contact"
-  # location = /api/contact {
-  #   limit_req zone=visakai_form burst=3 nodelay;
-  #   client_max_body_size 32k;
-  #   proxy_pass http://127.0.0.1:8787/api/contact;
-  #   proxy_http_version 1.1;
-  #   proxy_set_header Host $host;
-  #   proxy_set_header X-Real-IP $remote_addr;
-  #   proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-  #   proxy_set_header X-Forwarded-Proto $scheme;
-  #   proxy_connect_timeout 5s;
-  #   proxy_read_timeout 10s;
-  # }
+  location = /.well-known/security.txt {
+    default_type text/plain;
+    charset utf-8;
+    add_header Cache-Control "public, max-age=3600" always;
+    try_files $uri =404;
+  }
+
+  location = /api/contact {
+    limit_req zone=visakai_form burst=3 nodelay;
+    client_max_body_size 32k;
+    proxy_pass http://127.0.0.1:8787/api/contact;
+    proxy_http_version 1.1;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+  }
 
   location ~ ^/ru(?:/(?<rest>.*))?$ {
     return 301 /en/$rest$is_args$args;
   }
   location ~ ^/(?<lg>vi|en)/ {
     try_files $uri $uri/ =404;
-    error_page 404 /$lg/404.html;
+    error_page 404 /$lg/404/index.html;
   }
   location / {
     try_files $uri $uri/ =404;

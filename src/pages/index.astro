@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import siteEn from '../data/site.en.json';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<Layout
+  locale="en"
+  slug="root"
+  title="VISAKAI Technology JSC | Select Language"
+  description="VISAKAI Technology JSC (MST 3703009989): cybersecurity, SOC engineering, post-quantum cryptography, UAV systems, and data centers in Vietnam."
+  isRootHub={true}
+  lastUpdated="2026-12-01"
+>
+  <section class="hero hub-hero">
+    <div class="wrap">
+      <div class="brand mb-24">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>VISAKAI</span>
+      </div>
+      <h1>VISAKAI Technology Joint Stock Company</h1>
+      <p class="lead">
+        Cybersecurity monitoring centers (SOC), post-quantum cryptography, unmanned systems, data centers, and sovereign IT infrastructure.
+        Ho Chi Minh City &amp; Hanoi, Vietnam.
+      </p>
+
+      <div class="hub-grid">
+        <a class="hub-card" href={`${base}vi/`} hreflang="vi" lang="vi">
+          <span class="mono fs-12 accent-txt">TIẾNG VIỆT / VI</span>
+          <h2 class="mt-12 mb-8">Trang tiếng Việt</h2>
+          <p class="mb-0">An ninh mạng, xây dựng SOC, mật mã hậu lượng tử, hệ thống UAV, trung tâm dữ liệu và sản phẩm CNTT tại Việt Nam.</p>
+        </a>
+
+        <a class="hub-card" href={`${base}en/`} hreflang="en" lang="en">
+          <span class="mono fs-12 accent-txt">ENGLISH / EN</span>
+          <h2 class="mt-12 mb-8">English Edition</h2>
+          <p class="mb-0">Cybersecurity operations, post-quantum transition, civil unmanned systems, data center engineering, and enterprise IT products.</p>
+        </a>
+      </div>
+
+      <div class="hero-meta mt-48">
+        <span>{siteEn.legalName}</span>
+        <span>MST {siteEn.taxId}</span>
+        <span lang="vi">{siteEn.hcmcRegistered}</span>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,52 @@
+---
+import siteEn from '../data/site.en.json';
+import siteVi from '../data/site.vi.json';
+
+interface Props {
+  locale: 'en' | 'vi';
+  currentSlug: string;
+}
+
+const { locale, currentSlug } = Astro.props;
+const site = locale === 'vi' ? siteVi : siteEn;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const link = (l: 'en' | 'vi', s: string) => `${base}${l}/${s === 'home' ? '' : `${s}/`}`;
+const switchSlug = currentSlug === '404' ? 'home' : currentSlug;
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={link(locale, 'home')} aria-label="VISAKAI">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>VISAKAI</span>
+    </a>
+
+    <nav class="main-nav" id="primary-nav" aria-label={locale === 'vi' ? 'Điều hướng chính' : 'Primary navigation'}>
+      {site.nav.map((item) => (
+        <a
+          href={link(locale, item.slug)}
+          aria-current={currentSlug === item.slug ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label={locale === 'vi' ? 'Chọn ngôn ngữ' : 'Language switcher'}>
+        <a href={link('vi', switchSlug)} hreflang="vi" lang="vi" aria-current={locale === 'vi' ? 'true' : undefined}>VI</a>
+        <a href={link('en', switchSlug)} hreflang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+      </div>
+      <a class="btn sm" href={link(locale, 'contact')}>{site.contactBtn}</a>
+      <button
+        type="button"
+        class="mobile-nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        data-nav-toggle
+      >
+        {site.menuLabel}
+      </button>
+    </div>
+  </div>
+</header>

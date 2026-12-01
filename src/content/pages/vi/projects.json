@@ -1,0 +1,52 @@
+{
+  "locale": "vi",
+  "slug": "projects",
+  "title": "Dự án Tiêu biểu Ngành Ngân hàng và Viễn thông | VISAKAI",
+  "description": "Năm dự án tiêu biểu đã công bố của VISAKAI trong lĩnh vực SOC, trung tâm dữ liệu 1,5 MW, lộ trình hậu lượng tử và hạ tầng tài chính.",
+  "h1": "Các dự án tiêu biểu đã công bố",
+  "lead": "Năm dự án đại diện có thể mô tả công khai. Tên khách hàng được giữ bí mật theo thỏa thuận bảo mật thông tin (NDA).",
+  "breadcrumbLabel": "Dự án",
+  "schemaType": "WebPage",
+  "author": "Văn phòng Triển khai VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Trao đổi dự án tương tự",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "cases",
+      "heading": "Danh mục dự án theo lĩnh vực",
+      "surface": "surface",
+      "layout": "cases",
+      "items": [
+        {
+          "tag": "NGÂN HÀNG / AN NINH MẠNG",
+          "title": "SOC và vòng ứng phó SOAR cho ngân hàng khu vực",
+          "body": "Kết nối tường lửa, SIEM và EDR sẵn có thành một vòng ứng phó hợp nhất. Kịch bản tự động xử lý sự cố định kỳ và gửi báo cáo đúng hạn cho cơ quan quản lý."
+        },
+        {
+          "tag": "VIỄN THÔNG / TRUNG TÂM DỮ LIỆU",
+          "title": "Trung tâm dữ liệu 1,5 MW cho nhà mạng di động",
+          "body": "Khảo sát hiện trường, thiết kế nguồn điện 2N và cáp quang dự phòng, tích hợp giám sát DCIM và giám sát thi công phía chủ đầu tư."
+        },
+        {
+          "tag": "VIỄN THÔNG / HẬU LƯỢNG TỬ",
+          "title": "Lộ trình chuyển đổi mật mã hậu lượng tử",
+          "body": "Xây dựng bản đồ tài sản mật mã trọng yếu và trình tự chuyển đổi nhiều năm theo chuẩn NIST FIPS 203/204 và dự thảo TCVN."
+        },
+        {
+          "tag": "NGÂN HÀNG / HẠ TẦNG TÀI CHÍNH",
+          "title": "Kiến trúc hành lang thanh toán ngân hàng",
+          "body": "Hoàn thiện kiến trúc mạng hành lang thanh toán, vòng kiểm tra tuân thủ tự động và quy trình kiểm soát nhật ký giao dịch cho một ngân hàng Việt Nam."
+        },
+        {
+          "tag": "NGÂN HÀNG / PHÂN TÍCH RỦI RO",
+          "title": "Mô hình chấm điểm rủi ro đối tác",
+          "body": "Triển khai quy trình chấm điểm rủi ro đối tác tự động giúp giảm 40% khối lượng rà soát thủ công."
+        }
+      ],
+      "assetNote": "Bổ sung sơ đồ kiến trúc ẩn danh hoặc ảnh công trình được phép công bố cho từng dự án (xem MISSING_ASSETS.md)."
+    }
+  ]
+}

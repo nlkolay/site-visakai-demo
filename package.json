@@ -1,14 +1,32 @@
 {
   "name": "visakai-site",
-  "version": "3.1.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "VISAKAI corporate site visak.ai: static build in two languages (en, vi)",
   "type": "module",
+  "description": "VISAKAI Technology JSC corporate website (Astro 7.x, EN/VI, Cloudflare Workers Static Assets & GitHub Pages)",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12.0"
   },
   "scripts": {
-    "build": "node build.mjs",
-    "serve": "python3 -m http.server 8080 --directory dist"
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "build:cloudflare": "DEPLOY_TARGET=cloudflare astro build",
+    "build:gh-pages": "DEPLOY_TARGET=gh-pages astro build",
+    "preview": "astro preview",
+    "audit:seo": "node scripts/audit-seo.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.9",
+    "@astrojs/sitemap": "^3.7.6",
+    "astro": "^7.4.13",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "typescript": "^5.7.3"
   }
 }

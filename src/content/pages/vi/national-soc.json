@@ -1,0 +1,57 @@
+{
+  "locale": "vi",
+  "slug": "national-soc",
+  "title": "Kiến trúc SOC Quốc gia (QĐ 1875/QĐ-TTg) | VISAKAI",
+  "description": "Nền tảng điều hành an ninh mạng quốc gia liên kết SOC các bộ, ngành, tỉnh thành và doanh nghiệp nhà nước theo Quyết định 1875/QĐ-TTg.",
+  "h1": "Kiến trúc SOC quốc gia theo Quyết định 1875/QĐ-TTg",
+  "lead": "Nền tảng điều hành liên kết dữ liệu cảnh báo từ SOC các bộ, tỉnh và doanh nghiệp nhà nước nhằm phát hiện sớm chiến dịch tấn công đa cơ quan và điều phối ứng phó tập trung.",
+  "breadcrumbLabel": "SOC quốc gia",
+  "parentSlug": "soc",
+  "parentLabel": "Xây dựng SOC",
+  "schemaType": "TechArticle",
+  "author": "Nhóm Kiến trúc SOC VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Trao đổi kiến trúc",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "federation",
+      "heading": "Mô hình liên kết nhiều cấp",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "SOC cấp đơn vị giữ quyền kiểm soát dữ liệu gốc tại chỗ, đồng thời chia sẻ cảnh báo chuẩn hóa, IOC và trạng thái sự cố với trung tâm điều phối quốc gia.",
+      "diagram": "national-soc",
+      "diagramCaption": "Hình 4. Mô hình phân cấp giám sát và điều phối ứng phó theo Quyết định 1875/QĐ-TTg."
+    },
+    {
+      "id": "capabilities",
+      "heading": "Yêu cầu kỹ thuật cốt lõi",
+      "surface": "surface",
+      "layout": "grid2",
+      "items": [
+        {
+          "tag": "ĐA ĐƠN VỊ",
+          "title": "Phân tách dữ liệu chặt chẽ",
+          "body": "Phân quyền độc lập giữa bộ, tỉnh và doanh nghiệp nhà nước kèm nhật ký điều phối liên cơ quan."
+        },
+        {
+          "tag": "TƯƠNG QUAN",
+          "title": "Phát hiện chiến dịch diện rộng",
+          "body": "Nhận diện kỹ thuật tấn công và chỉ báo IOC xuất hiện đồng thời trên nhiều mục tiêu công."
+        },
+        {
+          "tag": "SẴN SÀNG CAO",
+          "title": "Kiến trúc cụm dự phòng",
+          "body": "Cơ sở dữ liệu và bus thông điệp phân tán bảo đảm vận hành liên tục 24/7."
+        },
+        {
+          "tag": "LÀM CHỦ",
+          "title": "Triển khai và hỗ trợ trong nước",
+          "body": "Do VISAKAI JSC cung cấp, Việt hóa và hỗ trợ kỹ thuật theo Luật 116/2025/QH15."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "locale": "vi",
+  "slug": "soc-platform",
+  "title": "Nền tảng SOAR và Giải pháp Bảo mật | VISAKAI",
+  "description": "Nền tảng SOAR 14 mô-đun hợp nhất SIEM, EDR/XDR, NGFW, DPI, DLP, quản lý lỗ hổng và tuân thủ trong một hệ thống triển khai tại chỗ.",
+  "h1": "Nền tảng SOAR và hệ sinh thái giải pháp bảo mật",
+  "lead": "Một nền tảng triển khai tại chỗ kết hợp tự động hóa ứng phó sự cố, quản lý tài sản, lỗ hổng, tuân thủ và phân tích mối đe dọa.",
+  "breadcrumbLabel": "Nền tảng SOAR",
+  "parentSlug": "cybersecurity",
+  "parentLabel": "An ninh mạng",
+  "schemaType": "TechArticle",
+  "author": "Nhóm Phát triển Nền tảng VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Trao đổi triển khai thí điểm",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "modules",
+      "heading": "Các nhóm mô-đun chức năng",
+      "surface": "surface",
+      "layout": "table",
+      "lead": "Mỗi mô-đun có thể vận hành độc lập hoặc kết hợp trong cùng một cụm cài đặt.",
+      "table": {
+        "headers": [
+          "Nhóm chức năng",
+          "Mô-đun tích hợp",
+          "Vai trò vận hành"
+        ],
+        "rows": [
+          [
+            "Ứng phó & Vận hành",
+            "SOAR, Quản lý sự cố, Kịch bản (Playbooks), Hồ sơ chứng cứ",
+            "Tự động làm giàu dữ liệu, cô lập máy, chặn IP, tạo phiếu CNTT"
+          ],
+          [
+            "Phát hiện & Dữ liệu",
+            "Tích hợp SIEM, UEBA, Tình báo mối đe dọa (TI)",
+            "Tương quan đa nguồn và cảnh báo hành vi bất thường"
+          ],
+          [
+            "Tài sản & Lỗ hổng",
+            "Quản lý tài sản (AM), Quản lý lỗ hổng (VM)",
+            "Kiểm kê CMDB, xếp hạng ưu tiên CVE và theo dõi vá lỗi"
+          ],
+          [
+            "Quản trị & Báo cáo",
+            "Tuân thủ SGRC, Quản lý rủi ro, Báo cáo lãnh đạo",
+            "Nhật ký kiểm toán và biểu mẫu báo cáo theo quy định"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "integrations",
+      "heading": "Kết nối 12 nhóm công cụ bảo mật",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "Tích hợp hai chiều với hệ thống có sẵn của đơn vị: SIEM, EDR/XDR, TI, UEBA, VS/VM/AM, DPI, DLP, AI-SPM, NGFW, WAF, Anti-DDoS và SGRC.",
+      "diagram": "soc-pipeline",
+      "diagramCaption": "Hình 3. Vòng tích hợp SOAR hai chiều giữa lớp phát hiện và lớp thực thi ngăn chặn."
+    },
+    {
+      "id": "pilot",
+      "heading": "Kiểm chứng thí điểm trên dữ liệu thực",
+      "surface": "canvas",
+      "layout": "split",
+      "lead": "Chúng tôi kiểm chứng bộ kết nối và kịch bản ứng phó trên một phân vùng hạ tầng trước khi mở rộng toàn tổ chức.",
+      "paragraphs": [
+        "Giai đoạn thí điểm kết nối 2 đến 4 nguồn sự kiện ưu tiên (như NGFW, EDR, Active Directory), chuẩn hóa nhật ký và kiểm thử kịch bản cô lập dưới quy trình phê duyệt của đơn vị.",
+        "Toàn bộ nhật ký và hồ sơ sự cố lưu trữ tại trung tâm dữ liệu của khách hàng ở Việt Nam."
+      ],
+      "assetNote": "Bổ sung ảnh giao diện thẻ sự cố và trình soạn thảo playbook đã ẩn danh (xem MISSING_ASSETS.md)."
+    }
+  ]
+}

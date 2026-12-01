@@ -1,0 +1,71 @@
+{
+  "locale": "vi",
+  "slug": "cybersecurity",
+  "title": "Dịch vụ An ninh mạng và Xây dựng SOC | VISAKAI",
+  "description": "Đánh giá ATTT, nền tảng SOAR 14 mô-đun, xây dựng SOC doanh nghiệp và SOC quốc gia tại Việt Nam theo Luật An ninh mạng 116/2025/QH15.",
+  "h1": "Kỹ thuật an ninh mạng từ đánh giá đến SOC quốc gia",
+  "lead": "Chúng tôi kiểm tra mức độ phòng thủ theo kịch bản tấn công thực tế, tích hợp nền tảng SOAR với công cụ sẵn có và triển khai trung tâm giám sát 24/7 ngay tại hạ tầng khách hàng ở Việt Nam.",
+  "breadcrumbLabel": "An ninh mạng",
+  "schemaType": "Service",
+  "author": "Nhóm Kiến trúc SOC VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Yêu cầu đánh giá",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "areas",
+      "heading": "Bốn nhóm hạng mục an ninh mạng",
+      "surface": "surface",
+      "layout": "grid2",
+      "lead": "Khách hàng có thể đặt riêng từng hạng mục hoặc triển khai theo trình tự: đánh giá, gia cố, tích hợp nền tảng và vận hành SOC.",
+      "items": [
+        {
+          "tag": "01 / DỊCH VỤ",
+          "title": "Dịch vụ an toàn thông tin",
+          "body": "Đánh giá tuân thủ (TCVN, ISO/IEC 27001, Luật 116/2025/QH15), kiểm thử xâm nhập, diễn tập Red/Purple Team và ứng cứu sự cố.",
+          "href": "security-services"
+        },
+        {
+          "tag": "02 / NỀN TẢNG",
+          "title": "Nền tảng SOAR và công cụ bảo mật",
+          "body": "Tự động hóa 14 mô-đun kết nối SIEM, EDR/XDR, NGFW, DPI, DLP, WAF và quản lý lỗ hổng.",
+          "href": "soc-platform"
+        },
+        {
+          "tag": "03 / SOC DOANH NGHIỆP",
+          "title": "Xây dựng SOC doanh nghiệp",
+          "body": "Thiết kế kiến trúc, triển khai tại chỗ, xây dựng kịch bản ứng phó và chuyển giao vận hành 24/7.",
+          "href": "soc"
+        },
+        {
+          "tag": "04 / CẤP QUỐC GIA",
+          "title": "Kiến trúc SOC quốc gia",
+          "body": "Nền tảng điều hành liên kết SOC các bộ, ngành, tỉnh và doanh nghiệp nhà nước theo Quyết định 1875/QĐ-TTg.",
+          "href": "national-soc"
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "heading": "Chuỗi phát hiện và cô lập mối đe dọa",
+      "surface": "ink",
+      "layout": "prose",
+      "diagram": "soc-pipeline",
+      "diagramCaption": "Hình 2. Thu thập sự kiện, bộ đệm Kafka chống mất gói, tương quan SIEM và cô lập tự động qua SOAR."
+    },
+    {
+      "id": "compliance",
+      "heading": "Tuân thủ pháp lý tại Việt Nam",
+      "surface": "canvas",
+      "layout": "split",
+      "lead": "Mọi kiến trúc đều đáp ứng yêu cầu lưu trữ dữ liệu trong nước và thời hạn báo cáo theo luật định.",
+      "bullets": [
+        "Luật An ninh mạng số 116/2025/QH15: bảo vệ hệ thống thông tin quan trọng và quy trình báo cáo sự cố.",
+        "Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (PDPL 2026) và Nghị định 356/2025/NĐ-CP: kiểm soát truy cập, nhật ký kiểm toán và thông báo vi phạm.",
+        "Quyết định 1875/QĐ-TTg: kết nối chia sẻ cảnh báo với trung tâm giám sát cấp bộ và quốc gia."
+      ]
+    }
+  ]
+}

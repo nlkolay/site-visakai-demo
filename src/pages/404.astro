@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<Layout
+  locale="en"
+  slug="404"
+  title="404 — Page Not Found | VISAKAI"
+  description="The requested page could not be found on visak.ai."
+  noindex={true}
+>
+  <section class="hero no-border">
+    <div class="wrap">
+      <p class="mono accent-txt mb-12">HTTP 404</p>
+      <h1>Page not found</h1>
+      <p class="lead">The address may have changed or been removed. Use the links below to return to the English or Vietnamese sections.</p>
+      <div class="actions">
+        <a class="btn" href={`${base}en/`}>English home</a>
+        <a class="btn secondary" href={`${base}vi/`} lang="vi">Trang tiếng Việt</a>
+        <a class="btn secondary" href={`${base}en/contact/`}>Contact</a>
+      </div>
+    </div>
+  </section>
+</Layout>

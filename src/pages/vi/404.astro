@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+
+<Layout
+  locale="vi"
+  slug="404"
+  title="404 — Không tìm thấy trang | VISAKAI"
+  description="Trang bạn yêu cầu không tồn tại trên visak.ai."
+  noindex={true}
+>
+  <section class="hero no-border">
+    <div class="wrap">
+      <p class="mono accent-txt mb-12">HTTP 404</p>
+      <h1>Không tìm thấy trang</h1>
+      <p class="lead">Địa chỉ có thể đã thay đổi hoặc không còn tồn tại. Vui lòng quay lại trang chủ hoặc liên hệ với đội ngũ kỹ thuật của chúng tôi.</p>
+      <div class="actions">
+        <a class="btn" href={`${base}vi/`}>Về trang chủ</a>
+        <a class="btn secondary" href={`${base}vi/contact/`}>Liên hệ</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,77 @@
+{
+  "locale": "en",
+  "slug": "soc-platform",
+  "title": "SOAR Platform & Security Tool Integration | VISAKAI",
+  "description": "Low-code 14-module SOAR platform unifying SIEM, EDR/XDR, NGFW, DPI, DLP, vulnerability management, and compliance workflows.",
+  "h1": "SOAR platform and integrated security stack",
+  "lead": "A single on-premises platform combining automated incident response, asset and vulnerability management, compliance tracking, and threat intelligence.",
+  "breadcrumbLabel": "SOAR Platform",
+  "parentSlug": "cybersecurity",
+  "parentLabel": "Cybersecurity",
+  "schemaType": "TechArticle",
+  "author": "VISAKAI Platform Engineering",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Discuss a pilot",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "modules",
+      "heading": "Platform functional modules",
+      "surface": "surface",
+      "layout": "table",
+      "lead": "Modules can be deployed standalone or combined in one clustered installation.",
+      "table": {
+        "headers": [
+          "Domain",
+          "Modules Included",
+          "Operational Role"
+        ],
+        "rows": [
+          [
+            "Response & Operations",
+            "SOAR, Incident Management, Playbooks, Case Evidence",
+            "Automated enrichment, host isolation, IP blocking, ticketing"
+          ],
+          [
+            "Detection & Telemetry",
+            "SIEM Integration, UEBA, Threat Intelligence (TI)",
+            "Cross-source correlation and behavioral anomaly alerts"
+          ],
+          [
+            "Exposure & Assets",
+            "Asset Management (AM), Vulnerability Management (VM)",
+            "CMDB inventory, CVE prioritization, patch tracking"
+          ],
+          [
+            "Governance & Reporting",
+            "SGRC Compliance, Risk Register, Executive Reports",
+            "Audit trails and statutory reporting templates"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "integrations",
+      "heading": "12 connected security tool classes",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "Connects existing commercial and open-source tools already operating in your network: SIEM, EDR/XDR, TI, UEBA, VS/VM/AM, DPI, DLP, AI-SPM, NGFW, WAF, Anti-DDoS, and SGRC.",
+      "diagram": "soc-pipeline",
+      "diagramCaption": "Figure 3. Bi-directional SOAR integration loop across detection and enforcement layers."
+    },
+    {
+      "id": "pilot",
+      "heading": "Pilot verification on client data",
+      "surface": "canvas",
+      "layout": "split",
+      "lead": "We validate connectors and response playbooks on a controlled segment of your infrastructure before full rollout.",
+      "paragraphs": [
+        "A typical pilot connects 2 to 4 priority event sources (such as NGFW, EDR, and Active Directory), normalizes telemetry, and verifies automated containment playbooks under your approval rules.",
+        "All logs and incident artifacts stay inside your data center or designated Vietnamese hosting environment."
+      ],
+      "assetNote": "Upload anonymized screenshot of VISAKAI SOAR incident card and playbook editor (see MISSING_ASSETS.md)."
+    }
+  ]
+}

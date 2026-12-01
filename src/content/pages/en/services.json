@@ -1,0 +1,72 @@
+{
+  "locale": "en",
+  "slug": "services",
+  "title": "Sovereign IT Products & Pricing | VISAKAI",
+  "description": "VISAKAI Virt, Storage, VDI, Mail, and Link: Vietnamese-supported enterprise virtualization, storage, virtual desktops, and secure communications.",
+  "h1": "Sovereign IT infrastructure and communications products",
+  "lead": "Five enterprise software products owned and supported by VISAKAI with Vietnamese interfaces, technical documentation, and local engineering support. Deploy one module or the full stack.",
+  "breadcrumbLabel": "IT Products",
+  "schemaType": "Service",
+  "author": "VISAKAI Product Engineering",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Estimate budget below",
+    "href": "#quote"
+  },
+  "sections": [
+    {
+      "id": "catalog",
+      "heading": "Product specifications and pricing",
+      "surface": "surface",
+      "layout": "table",
+      "lead": "Indicative prices in VND per month (excluding VAT, annual billing).",
+      "table": {
+        "headers": [
+          "Product",
+          "Core Capabilities",
+          "Scale Reference",
+          "Price (VND/mo)"
+        ],
+        "rows": [
+          [
+            "VISAKAI Virt",
+            "Type 1 hypervisor, HA, live migration, 5–10 min node deploy",
+            "Up to 255 vCPUs/VM, 256 nodes/cluster",
+            "250,000 / core"
+          ],
+          [
+            "VISAKAI Storage",
+            "Block (iSCSI), file (NFS/SMB), object (S3), online expansion",
+            "Scales up to 1 exabyte, 3x replication",
+            "290,000 / TB"
+          ],
+          [
+            "VISAKAI VDI",
+            "Proprietary desktop protocol, 3D/GPU acceleration, web & OS clients",
+            "9,000+ healthcare VDI users under single control",
+            "690,000 / user"
+          ],
+          [
+            "VISAKAI Mail",
+            "Mail, calendars, tasks, address books, PKI encryption & DLP",
+            "Clusters up to 1,000,000 active users",
+            "150,000 / user"
+          ],
+          [
+            "VISAKAI Link",
+            "Enterprise chat, voice, HD video meetings, screen sharing",
+            "On-premises cluster with full audit log",
+            "290,000 / user"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "quote",
+      "heading": "Interactive budget estimator",
+      "surface": "canvas",
+      "layout": "quote",
+      "lead": "Select products and target quantities to calculate an indicative monthly licensing estimate."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+---
+import { getEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageView from '../../components/PageView.astro';
+
+const entry = await getEntry('pages', 'en/home');
+if (!entry) throw new Error('Missing en/home content entry');
+const d = entry.data;
+---
+
+<Layout
+  locale="en"
+  slug="home"
+  title={d.title}
+  description={d.description}
+  schemaType={d.schemaType}
+  author={d.author}
+  lastUpdated={d.lastUpdated}
+  breadcrumbLabel={d.breadcrumbLabel}
+>
+  <PageView entry={entry} />
+</Layout>

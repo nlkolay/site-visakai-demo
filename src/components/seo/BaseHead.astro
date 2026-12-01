@@ -1,0 +1,163 @@
+---
+import siteEn from '../../data/site.en.json';
+import siteVi from '../../data/site.vi.json';
+
+interface Props {
+  locale: 'en' | 'vi';
+  slug: string;
+  title: string;
+  description: string;
+  schemaType?: 'WebPage' | 'Service' | 'TechArticle' | 'AboutPage' | 'ContactPage';
+  author?: string;
+  lastUpdated?: string;
+  breadcrumbLabel?: string;
+  parentSlug?: string;
+  parentLabel?: string;
+  noindex?: boolean;
+  isRootHub?: boolean;
+}
+
+const {
+  locale,
+  slug,
+  title,
+  description,
+  schemaType = 'WebPage',
+  author = 'VISAKAI Engineering Team',
+  lastUpdated = '2026-12-01',
+  breadcrumbLabel,
+  parentSlug,
+  parentLabel,
+  noindex = false,
+  isRootHub = false
+} = Astro.props;
+
+const site = locale === 'vi' ? siteVi : siteEn;
+const origin = (Astro.site?.toString() || 'https://visak.ai').replace(/\/$/, '');
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const pathOf = (l: 'en' | 'vi', s: string) => `${base}${l}/${s === 'home' ? '' : `${s}/`}`;
+const absOf = (p: string) => `${origin}${p}`;
+
+const canonicalUrl = isRootHub ? absOf(base) : absOf(pathOf(locale, slug));
+const enUrl = absOf(pathOf('en', slug === 'root' ? 'home' : slug));
+const viUrl = absOf(pathOf('vi', slug === 'root' ? 'home' : slug));
+const xDefaultUrl = isRootHub ? absOf(base) : enUrl;
+
+const orgGraph = {
+  '@type': 'Organization',
+  '@id': `${origin}${base}#organization`,
+  name: 'VISAKAI',
+  legalName: siteEn.legalName,
+  alternateName: 'VISAKAI JSC',
+  url: absOf(base),
+  logo: absOf(`${base}apple-touch-icon.png`),
+  email: siteEn.emailGeneral,
+  taxID: siteEn.taxId,
+  foundingDate: siteEn.foundingDate,
+  address: [
+    {
+      '@type': 'PostalAddress',
+      streetAddress: siteEn.hcmcRegistered,
+      addressLocality: 'Ho Chi Minh City',
+      addressCountry: 'VN'
+    },
+    {
+      '@type': 'PostalAddress',
+      streetAddress: 'Hanoi Technology Exchange (Hanotex)',
+      addressLocality: 'Hanoi',
+      addressCountry: 'VN'
+    }
+  ],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'sales',
+      email: siteEn.emailGeneral,
+      availableLanguage: ['en', 'vi']
+    },
+    {
+      '@type': 'ContactPoint',
+      contactType: 'security',
+      email: siteEn.emailSecurity,
+      availableLanguage: ['en', 'vi']
+    }
+  ],
+  sameAs: [
+    'https://masothue.com/3703009989-cong-ty-co-phan-cong-nghe-visakai',
+    'https://vasa.com.vn/hoan-thanh-dien-tap-danh-chan-voi-3-mau-uav-tich-hop-ai/'
+  ]
+};
+
+const websiteGraph = {
+  '@type': 'WebSite',
+  '@id': `${origin}${base}#website`,
+  url: absOf(base),
+  name: 'VISAKAI',
+  publisher: { '@id': `${origin}${base}#organization` },
+  inLanguage: ['en', 'vi']
+};
+
+const crumbs: Array<Record<string, unknown>> = [
+  { '@type': 'ListItem', position: 1, name: site.homeLabel, item: absOf(pathOf(locale, 'home')) }
+];
+if (parentSlug && parentLabel) {
+  crumbs.push({ '@type': 'ListItem', position: 2, name: parentLabel, item: absOf(pathOf(locale, parentSlug)) });
+}
+if (!isRootHub && slug !== 'home' && breadcrumbLabel) {
+  crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: breadcrumbLabel, item: canonicalUrl });
+}
+
+const pageNode: Record<string, unknown> = {
+  '@type': schemaType,
+  '@id': `${canonicalUrl}#webpage`,
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: locale,
+  isPartOf: { '@id': `${origin}${base}#website` },
+  dateModified: lastUpdated,
+  author: {
+    '@type': 'Organization',
+    name: author
+  }
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    orgGraph,
+    websiteGraph,
+    pageNode,
+    ...(!isRootHub && !noindex ? [{ '@type': 'BreadcrumbList', itemListElement: crumbs }] : [])
+  ]
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{noindex ? (
+  <meta name="robots" content="noindex, follow" />
+) : (
+  <>
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="vi" href={viUrl} />
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+  </>
+)}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="VISAKAI" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{!noindex && <meta property="og:url" content={canonicalUrl} />}
+<meta property="og:image" content={absOf(`${base}og.jpg`)} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content={site.ogLocale} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#FFFFFF" />
+<link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+<link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+{!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

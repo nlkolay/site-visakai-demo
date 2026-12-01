@@ -1,0 +1,72 @@
+{
+  "locale": "vi",
+  "slug": "security-services",
+  "title": "Dịch vụ Đánh giá ATTT và Pentest | VISAKAI",
+  "description": "Kiểm toán tuân thủ, kiểm thử xâm nhập, diễn tập Red/Purple Team, ứng cứu sự cố và đào tạo nhân sự ATTT cho tổ chức tại Việt Nam.",
+  "h1": "Đánh giá an toàn thông tin, kiểm thử và ứng cứu sự cố",
+  "lead": "Đội ngũ kỹ sư kiểm tra hạ tầng, ứng dụng và quy trình vận hành theo phương thức tấn công thực tế, bàn giao kế hoạch khắc phục theo mức độ ưu tiên.",
+  "breadcrumbLabel": "Dịch vụ ATTT",
+  "parentSlug": "cybersecurity",
+  "parentLabel": "An ninh mạng",
+  "schemaType": "Service",
+  "author": "Nhóm Đánh giá ATTT VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Trao đổi phạm vi kiểm tra",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "catalog",
+      "heading": "Phạm vi dịch vụ và sản phẩm bàn giao",
+      "surface": "surface",
+      "layout": "table",
+      "table": {
+        "headers": [
+          "Hạng mục",
+          "Phạm vi thực hiện",
+          "Kết quả bàn giao"
+        ],
+        "rows": [
+          [
+            "Đánh giá & tuân thủ",
+            "Hạ tầng, quy trình, Luật 116/2025/QH15, TCVN, ISO/IEC 27001",
+            "Danh mục lỗ hổng tuân thủ và lộ trình khắc phục"
+          ],
+          [
+            "Kiểm thử xâm nhập",
+            "Vành đai ngoài, mạng nội bộ/AD, ứng dụng web và di động",
+            "Báo cáo bằng chứng khai thác (PoC) và kiểm tra lại"
+          ],
+          [
+            "Red & Purple Team",
+            "Mô phỏng đối thủ thực tế trên hệ thống SOC đang vận hành",
+            "Bộ luật phát hiện và ma trận độ phủ MITRE ATT&CK"
+          ],
+          [
+            "Ứng cứu sự cố",
+            "Điều tra số, cô lập máy bị xâm nhập, khôi phục dịch vụ",
+            "Dòng thời gian tấn công, nguyên nhân gốc, IOC và hồ sơ báo cáo"
+          ],
+          [
+            "Đào tạo kỹ thuật",
+            "Chuyên viên SOC L1/L2, quản trị hệ thống, trưởng nhóm sự cố",
+            "Bài thực hành trên môi trường giả lập và sổ tay vận hành"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "process",
+      "heading": "Kỷ luật triển khai an toàn",
+      "surface": "canvas",
+      "layout": "split",
+      "lead": "Phạm vi, khung giờ kiểm thử và đầu mối dừng khẩn cấp được thống nhất bằng văn bản trước khi bắt đầu.",
+      "bullets": [
+        "Thỏa thuận quy tắc kiểm thử (RoE) rõ ràng, bảo đảm không gián đoạn hệ thống sản xuất.",
+        "Xác minh thủ công mọi phát hiện để loại bỏ cảnh báo giả trước khi lập báo cáo.",
+        "Bao gồm đợt kiểm tra xác nhận sau khi đội ngũ kỹ thuật của khách hàng vá lỗi."
+      ]
+    }
+  ]
+}

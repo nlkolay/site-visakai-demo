@@ -1,0 +1,218 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import siteEn from '../data/site.en.json';
+import siteVi from '../data/site.vi.json';
+import Diagram from './Diagram.astro';
+import ContactForm from './ContactForm.astro';
+import QuoteCalculator from './QuoteCalculator.astro';
+
+interface Props {
+  entry: CollectionEntry<'pages'>;
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+const site = d.locale === 'vi' ? siteVi : siteEn;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const hrefOf = (s: string) => {
+  if (s.startsWith('http') || s.startsWith('mailto:') || s.startsWith('#')) return s;
+  const clean = s.replace(/^\/+/, '');
+  return `${base}${d.locale}/${clean ? `${clean}/` : ''}`;
+};
+---
+
+<section class="hero">
+  <div class="wrap">
+    {d.slug !== 'home' && (
+      <nav class="crumbs" aria-label={d.locale === 'vi' ? 'Đường dẫn' : 'Breadcrumb'}>
+        <a href={hrefOf('')}>{site.homeLabel}</a>
+        <span aria-hidden="true">/</span>
+        {d.parentSlug && d.parentLabel && (
+          <>
+            <a href={hrefOf(d.parentSlug)}>{d.parentLabel}</a>
+            <span aria-hidden="true">/</span>
+          </>
+        )}
+        <span aria-current="page">{d.breadcrumbLabel}</span>
+      </nav>
+    )}
+
+    <h1>{d.h1}</h1>
+    <p class="lead">{d.lead}</p>
+
+    {(d.ctaPrimary || d.ctaSecondary) && (
+      <div class="actions">
+        {d.ctaPrimary && <a class="btn" href={hrefOf(d.ctaPrimary.href)}>{d.ctaPrimary.label}</a>}
+        {d.ctaSecondary && <a class="btn secondary" href={hrefOf(d.ctaSecondary.href)}>{d.ctaSecondary.label}</a>}
+      </div>
+    )}
+
+    {d.kpis && d.kpis.length > 0 && (
+      <div class="grid-4 mt-40">
+        {d.kpis.map((k) => (
+          <div class="kpi-item">
+            <span class="kpi-val">{k.value}</span>
+            <span class="kpi-lbl">{k.label}</span>
+          </div>
+        ))}
+      </div>
+    )}
+    {d.kpiSource && <p class="mono fs-12 mt-14">{d.kpiSource}</p>}
+
+    <div class="hero-meta">
+      <span>{site.legalName}</span>
+      <span>MST {site.taxId}</span>
+      <span>{site.updatedLabel}: {d.lastUpdated}</span>
+    </div>
+  </div>
+</section>
+
+{d.sections.map((sec) => {
+  const cls = sec.surface === 'ink' ? 'sec ink-band' : sec.surface === 'surface' ? 'sec surface' : 'sec';
+  return (
+    <section class={cls} id={sec.id}>
+      <div class="wrap">
+        {sec.layout === 'split' ? (
+          <div class="split">
+            <div>
+              <h2>{sec.heading}</h2>
+              {sec.lead && <p>{sec.lead}</p>}
+            </div>
+            <div class="measure">
+              {sec.paragraphs?.map((p) => <p>{p}</p>)}
+              {sec.bullets && (
+                <ul class="clean-list">
+                  {sec.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+              )}
+              {sec.items && (
+                <div class="grid-2 mt-20">
+                  {sec.items.map((it) => (
+                    <div class="entry-item">
+                      {it.tag && <span class="tag">{it.tag}</span>}
+                      <h3>{it.title}</h3>
+                      <p>{it.body}</p>
+                      {it.href && <a href={hrefOf(it.href)}>{it.linkLabel || (d.locale === 'vi' ? 'Xem chi tiết' : 'View details')}</a>}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <>
+            <h2>{sec.heading}</h2>
+            {sec.lead && <p class="measure">{sec.lead}</p>}
+            {sec.paragraphs?.map((p) => <p class="measure">{p}</p>)}
+            {sec.bullets && (
+              <ul class="clean-list measure">
+                {sec.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+
+            {(sec.layout === 'grid2' || sec.layout === 'cases') && sec.items && (
+              <div class="grid-2 mt-24">
+                {sec.items.map((it) => (
+                  <article class="entry-item">
+                    {it.tag && <span class="tag">{it.tag}</span>}
+                    <h3>{it.title}</h3>
+                    <p>{it.body}</p>
+                    {it.meta && <p class="mono fs-12">{it.meta}</p>}
+                    {it.href && <a href={hrefOf(it.href)}>{it.linkLabel || (d.locale === 'vi' ? 'Xem chi tiết' : 'View details')}</a>}
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {sec.layout === 'table' && sec.table && (
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>{sec.table.headers.map((h) => <th>{h}</th>)}</tr>
+                  </thead>
+                  <tbody>
+                    {sec.table.rows.map((row) => (
+                      <tr>{row.map((cell, ci) => <td class={ci > 0 && /^\d/.test(cell) ? 'num' : undefined}>{cell}</td>)}</tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {sec.layout === 'faq' && sec.items && (
+              <div class="faq-list mt-20">
+                {sec.items.map((it) => (
+                  <details>
+                    <summary>{it.title}</summary>
+                    <p>{it.body}</p>
+                  </details>
+                ))}
+              </div>
+            )}
+
+            {sec.layout === 'legal' && (
+              <dl class="kv">
+                <dt>{d.locale === 'vi' ? 'Tên doanh nghiệp' : 'Legal entity'}</dt>
+                <dd>{site.legalName}</dd>
+                <dt>{d.locale === 'vi' ? 'Mã số thuế (MST)' : 'Enterprise tax ID (MST)'}</dt>
+                <dd class="mono">{site.taxId}</dd>
+                <dt>{d.locale === 'vi' ? 'Ngày hoạt động' : 'Active since'}</dt>
+                <dd class="mono">{site.foundingDate}</dd>
+                <dt>{d.locale === 'vi' ? 'Trụ sở đăng ký' : 'Registered address'}</dt>
+                <dd lang="vi">{site.hcmcRegistered}</dd>
+                <dt>{d.locale === 'vi' ? 'Văn phòng TP. Hồ Chí Minh' : 'Ho Chi Minh City office'}</dt>
+                <dd>{site.hcmcOffice}</dd>
+                <dt>{d.locale === 'vi' ? 'Văn phòng đại diện Hà Nội' : 'Hanoi representative office'}</dt>
+                <dd>{site.hanoiOffice}</dd>
+                <dt>{d.locale === 'vi' ? 'Liên hệ bảo vệ dữ liệu (DPO)' : 'Data Protection / Legal'}</dt>
+                <dd><a href={`mailto:${site.emailLegal}`}>{site.emailLegal}</a></dd>
+                <dt>{d.locale === 'vi' ? 'Báo cáo lỗ hổng bảo mật' : 'Security disclosure'}</dt>
+                <dd><a href={`mailto:${site.emailSecurity}`}>{site.emailSecurity}</a></dd>
+              </dl>
+            )}
+
+            {sec.layout === 'contact' && (
+              <div class="split mt-24">
+                <div>
+                  <dl class="kv kv-single">
+                    <dt>{d.locale === 'vi' ? 'Kinh doanh & dự án' : 'General & project inquiries'}</dt>
+                    <dd><a href={`mailto:${site.emailGeneral}`}>{site.emailGeneral}</a></dd>
+                    <dt>{d.locale === 'vi' ? 'Pháp lý & PDPL 2026' : 'Legal & PDPL 2026'}</dt>
+                    <dd><a href={`mailto:${site.emailLegal}`}>{site.emailLegal}</a></dd>
+                    <dt>{d.locale === 'vi' ? 'Văn phòng TP. Hồ Chí Minh' : 'Ho Chi Minh City office'}</dt>
+                    <dd>{site.hcmcOffice}</dd>
+                    <dt>{d.locale === 'vi' ? 'Văn phòng Hà Nội' : 'Hanoi office'}</dt>
+                    <dd>{site.hanoiOffice}</dd>
+                  </dl>
+                </div>
+                <ContactForm locale={d.locale} />
+              </div>
+            )}
+
+            {sec.layout === 'quote' && (
+              <div class="mt-24">
+                <QuoteCalculator locale={d.locale} />
+              </div>
+            )}
+          </>
+        )}
+
+        {sec.diagram && <Diagram kind={sec.diagram} locale={d.locale} caption={sec.diagramCaption} />}
+
+        {sec.assetNote && (
+          <>
+            <Fragment set:html={`<!-- TODO_HUMAN_ASSET: ${sec.assetNote} -->`} />
+            <div class="asset-slot">{sec.assetNote}</div>
+          </>
+        )}
+      </div>
+    </section>
+  );
+})}
+
+<div class="wrap">
+  <div class="attribution">
+    <span>{site.reviewedByLabel}: {d.author}</span>
+    <span>{site.updatedLabel}: {d.lastUpdated}</span>
+  </div>
+</div>

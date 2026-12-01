@@ -1,0 +1,156 @@
+{
+  "locale": "vi",
+  "slug": "home",
+  "title": "VISAKAI | An ninh mạng, SOC và Hạ tầng số Việt Nam",
+  "description": "Công ty Cổ phần Công nghệ VISAKAI xây dựng trung tâm SOC, mật mã hậu lượng tử, hệ thống UAV, trung tâm dữ liệu và sản phẩm CNTT tại Việt Nam.",
+  "h1": "Thiết kế và bảo vệ hạ tầng số trọng yếu tại Việt Nam",
+  "lead": "Công ty Cổ phần Công nghệ VISAKAI triển khai trung tâm giám sát an ninh mạng (SOC), mật mã hậu lượng tử, hệ thống bay không người lái dân dụng, trung tâm dữ liệu và phần mềm hạ tầng CNTT cho cơ quan nhà nước và doanh nghiệp.",
+  "breadcrumbLabel": "Trang chủ",
+  "schemaType": "WebPage",
+  "author": "Đội ngũ Kỹ thuật VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Trao đổi về dự án",
+    "href": "contact"
+  },
+  "ctaSecondary": {
+    "label": "Hồ sơ công ty",
+    "href": "company"
+  },
+  "kpis": [
+    {
+      "value": "2021",
+      "label": "Hoạt động tại Việt Nam (MST 3703009989)"
+    },
+    {
+      "value": "12",
+      "label": "Nhóm công cụ bảo mật tích hợp vào SOC"
+    },
+    {
+      "value": "X1–X3",
+      "label": "Mẫu UAV đánh chặn AI thử nghiệm cùng VASA"
+    },
+    {
+      "value": "1,5 MW",
+      "label": "Thiết kế trung tâm dữ liệu cho nhà mạng"
+    }
+  ],
+  "kpiSource": "Hồ sơ năng lực VISAKAI JSC và thông tin công bố chính thức, tháng 12/2026.",
+  "sections": [
+    {
+      "id": "directions",
+      "heading": "Bốn lĩnh vực kỹ thuật trọng tâm",
+      "surface": "surface",
+      "layout": "grid2",
+      "lead": "Mỗi mảng do một đội ngũ kỹ sư chuyên trách phụ trách tại TP. Hồ Chí Minh và Văn phòng đại diện Hà Nội tại Sàn Giao dịch Công nghệ Hanotex.",
+      "items": [
+        {
+          "tag": "01 / AN NINH MẠNG",
+          "title": "Dịch vụ ATTT, nền tảng SOAR và xây dựng SOC",
+          "body": "Đánh giá tuân thủ, kiểm thử xâm nhập, tự động hóa SOAR 14 mô-đun và triển khai SOC từ doanh nghiệp đến cấp quốc gia.",
+          "href": "cybersecurity",
+          "linkLabel": "Xem chi tiết an ninh mạng"
+        },
+        {
+          "tag": "02 / MẬT MÃ HỌC",
+          "title": "Chuyển đổi sang mật mã hậu lượng tử",
+          "body": "Trao đổi khóa lai cổ điển và ML-KEM (FIPS 203), chữ ký số ML-DSA, kiểm kê tài sản mật mã và lộ trình chuyển đổi.",
+          "href": "post-quantum",
+          "linkLabel": "Xem chi tiết hậu lượng tử"
+        },
+        {
+          "tag": "03 / HỆ THỐNG UAV",
+          "title": "Hệ thống bay không người lái và bảo vệ mục tiêu",
+          "body": "UAV giao hàng, nông nghiệp, tuần tra hạ tầng và UAV đánh chặn tích hợp AI (X1, X2, X3) thử nghiệm cùng VASA.",
+          "href": "unmanned-systems",
+          "linkLabel": "Xem chi tiết UAV"
+        },
+        {
+          "tag": "04 / HẠ TẦNG",
+          "title": "Trung tâm dữ liệu và sản phẩm CNTT riêng",
+          "body": "Khảo sát, thiết kế nguồn điện 2N và làm mát, giám sát thi công và bộ năm sản phẩm hạ tầng CNTT do VISAKAI làm chủ.",
+          "href": "data-centers",
+          "linkLabel": "Xem chi tiết trung tâm dữ liệu"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "heading": "Kiến trúc thu thập dữ liệu và ứng phó SOC",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "Dữ liệu nhật ký khách hàng được lưu trữ tại Việt Nam. Kịch bản tự động xử lý cảnh báo định kỳ, chuyên gia L2/L3 xử lý sự cố phức tạp.",
+      "diagram": "soc-pipeline",
+      "diagramCaption": "Hình 1. Chuỗi xử lý dữ liệu SOC 5 bước của VISAKAI từ cảm biến mạng đến ứng phó 24/7."
+    },
+    {
+      "id": "it-stack",
+      "heading": "Bộ sản phẩm hạ tầng CNTT làm chủ",
+      "surface": "canvas",
+      "layout": "table",
+      "lead": "Năm sản phẩm phần mềm hạ tầng do VISAKAI sở hữu quyền, có giao diện, tài liệu kỹ thuật và hỗ trợ bằng tiếng Việt.",
+      "table": {
+        "headers": [
+          "Sản phẩm",
+          "Chức năng chính",
+          "Thông số kỹ thuật",
+          "Đơn giá tham khảo (VNĐ/tháng)"
+        ],
+        "rows": [
+          [
+            "VISAKAI Virt",
+            "Ảo hóa Hypervisor loại 1",
+            "Tối đa 255 vCPU/VM, cụm 256 máy chủ",
+            "Từ 250.000 / lõi vật lý"
+          ],
+          [
+            "VISAKAI Storage",
+            "Lưu trữ phân tán khối/tệp/đối tượng",
+            "iSCSI, NFS, SMB, S3; mở rộng cấp exabyte",
+            "Từ 290.000 / TB"
+          ],
+          [
+            "VISAKAI VDI",
+            "Máy trạm ảo tập trung",
+            "Giao thức hiển thị riêng, hỗ trợ GPU 3D",
+            "Từ 690.000 / người dùng"
+          ],
+          [
+            "VISAKAI Mail",
+            "Thư điện tử và lịch doanh nghiệp",
+            "Mã hóa PKI, cụm tới 1 triệu người dùng",
+            "Từ 150.000 / người dùng"
+          ],
+          [
+            "VISAKAI Link",
+            "Nhắn tin và họp trực tuyến bảo mật",
+            "Triển khai tại chỗ, nhật ký kiểm toán",
+            "Từ 290.000 / người dùng"
+          ]
+        ]
+      },
+      "assetNote": "Bổ sung ảnh thực tế lễ khai trương Văn phòng Hà Nội tại Hanotex (07/2026) và ảnh giao diện SOC đã ẩn danh (xem MISSING_ASSETS.md)."
+    },
+    {
+      "id": "projects-preview",
+      "heading": "Dự án tiêu biểu đã công bố",
+      "surface": "surface",
+      "layout": "split",
+      "lead": "Tên khách hàng được bảo mật theo thỏa thuận NDA. Chi tiết phạm vi kỹ thuật được tổng hợp tại trang Dự án.",
+      "items": [
+        {
+          "tag": "NGÂN HÀNG / SOC",
+          "title": "Hợp nhất SOAR và SOC cho ngân hàng khu vực",
+          "body": "Kết nối tường lửa, SIEM và EDR vào một vòng ứng phó tự động, gửi báo cáo sự cố đúng hạn cho cơ quan quản lý.",
+          "href": "projects"
+        },
+        {
+          "tag": "VIỄN THÔNG / DC",
+          "title": "Trung tâm dữ liệu 1,5 MW cho nhà mạng di động",
+          "body": "Khảo sát, thiết kế nguồn điện và cáp quang dự phòng 2N, tích hợp DCIM và giám sát thi công phía chủ đầu tư.",
+          "href": "projects"
+        }
+      ]
+    }
+  ]
+}

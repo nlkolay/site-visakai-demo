@@ -1,0 +1,66 @@
+{
+  "locale": "vi",
+  "slug": "unmanned-systems",
+  "title": "Hệ thống UAV và UAV Đánh chặn AI | VISAKAI",
+  "description": "Hệ thống bay không người lái dân dụng, các mẫu UAV đánh chặn AI X1, X2, X3 thử nghiệm cùng VASA tháng 07/2026, sản xuất tại Việt Nam.",
+  "h1": "Hệ thống bay không người lái dân dụng và UAV đánh chặn AI",
+  "lead": "VISAKAI phát triển và lắp ráp hệ thống UAV tại Việt Nam với mạch điện tử bay, cảm biến và phần mềm dẫn đường AI tự chủ. Mọi hoạt động bay tuân thủ quy định cấp phép bay của Việt Nam.",
+  "breadcrumbLabel": "Hệ thống UAV",
+  "schemaType": "Service",
+  "author": "Khối Hệ thống Không người lái VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Yêu cầu tài liệu kỹ thuật",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "vasa",
+      "heading": "Kết quả diễn tập thực địa cùng VASA (07/2026)",
+      "surface": "surface",
+      "layout": "split",
+      "lead": "Tháng 7 năm 2026, VISAKAI và Hội Hàng không Vũ trụ Việt Nam (VASA) hoàn thành diễn tập đánh chặn với ba mẫu UAV tích hợp trí tuệ nhân tạo: X1, X2 và X3.",
+      "paragraphs": [
+        "Đợt thử nghiệm đã kiểm chứng khả năng bám bắt mục tiêu tự động, quỹ đạo đánh chặn tốc độ cao và kênh truyền đo xa mã hóa giữa thiết bị bay với trạm điều khiển mặt đất.",
+        "Kết quả phối hợp giữa VASA và VISAKAI được đăng tải trên Báo Nhân Dân, cổng thông tin VASA và Báo Mới."
+      ],
+      "assetNote": "Bổ sung ảnh thực địa đợt thử nghiệm UAV X1/X2/X3 cùng VASA tháng 07/2026 (xem MISSING_ASSETS.md)."
+    },
+    {
+      "id": "loop",
+      "heading": "Chu trình vận hành thiết bị bay và trạm mặt đất",
+      "surface": "ink",
+      "layout": "prose",
+      "diagram": "uav-loop",
+      "diagramCaption": "Hình 6. Chu trình phát hiện, dẫn đường AI trên khoang (X1/X2/X3), điều khiển mã hóa và tuân thủ cấp phép bay."
+    },
+    {
+      "id": "missions",
+      "heading": "Các nhóm ứng dụng dân dụng và bảo vệ cơ sở",
+      "surface": "canvas",
+      "layout": "grid2",
+      "items": [
+        {
+          "tag": "VẬN TẢI",
+          "title": "Giao hàng khu vực khó tiếp cận",
+          "body": "Vận chuyển hàng hóa tới hải đảo, miền núi, công trường công nghiệp và mẫu y tế giữa bệnh viện, phòng xét nghiệm."
+        },
+        {
+          "tag": "NÔNG NGHIỆP",
+          "title": "Giám sát và canh tác chính xác",
+          "body": "Chụp ảnh đa phổ theo dõi sức khỏe cây trồng, gieo sạ và phun chế phẩm cho lúa, cà phê, cây ăn quả và cao su."
+        },
+        {
+          "tag": "TUẦN TRA",
+          "title": "Kiểm tra hạ tầng tuyến dài",
+          "body": "Tuần tra tự động đường dây điện, đường ống, cảng biển và khu công nghiệp với cảm biến quang học, ảnh nhiệt."
+        },
+        {
+          "tag": "BẢO VỆ MỤC TIÊU",
+          "title": "Phòng thủ vành đai chống UAV trái phép",
+          "body": "Hệ thống phát hiện và đánh chặn được cấp phép cho cơ sở hạ tầng công nghiệp và dân dụng trọng yếu."
+        }
+      ]
+    }
+  ]
+}

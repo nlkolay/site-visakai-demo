@@ -1,0 +1,71 @@
+{
+  "locale": "en",
+  "slug": "cybersecurity",
+  "title": "Cybersecurity Services & SOC Engineering | VISAKAI",
+  "description": "Assessments, 14-module SOAR platform, enterprise SOC construction, and national cybersecurity operations in Vietnam under Law 116/2025/QH15.",
+  "h1": "Cybersecurity engineering from audit to national SOC",
+  "lead": "We assess defenses against real attack tactics, deploy our SOAR automation platform alongside existing security tools, and build 24/7 monitoring centers on client premises in Vietnam.",
+  "breadcrumbLabel": "Cybersecurity",
+  "schemaType": "Service",
+  "author": "VISAKAI SOC Architecture Group",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Request an assessment",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "areas",
+      "heading": "Four cybersecurity deliverables",
+      "surface": "surface",
+      "layout": "grid2",
+      "lead": "Each engagement can be commissioned independently or sequenced as audit, hardening, platform integration, and full SOC launch.",
+      "items": [
+        {
+          "tag": "01 / SERVICES",
+          "title": "Security services",
+          "body": "Compliance audits (TCVN, ISO/IEC 27001, Law 116/2025/QH15), penetration testing, red/purple teaming, incident response, and staff drills.",
+          "href": "security-services"
+        },
+        {
+          "tag": "02 / PLATFORM",
+          "title": "SOAR platform & security tools",
+          "body": "14-module response automation connecting SIEM, EDR/XDR, NGFW, DPI, DLP, WAF, and vulnerability scanners.",
+          "href": "soc-platform"
+        },
+        {
+          "tag": "03 / ENTERPRISE SOC",
+          "title": "Building an enterprise SOC",
+          "body": "Full-cycle design, on-premises deployment, playbook engineering, analyst handover, and 24/7 operations.",
+          "href": "soc"
+        },
+        {
+          "tag": "04 / NATIONAL SCALE",
+          "title": "National SOC architecture",
+          "body": "Federated cybersecurity operations platform aligned with Decision No. 1875/QĐ-TTg for ministries, provinces, and state enterprises.",
+          "href": "national-soc"
+        }
+      ]
+    },
+    {
+      "id": "pipeline",
+      "heading": "Unified detection and containment pipeline",
+      "surface": "ink",
+      "layout": "prose",
+      "diagram": "soc-pipeline",
+      "diagramCaption": "Figure 2. Event ingestion, lossless Kafka buffering, SIEM correlation, and automated SOAR containment."
+    },
+    {
+      "id": "compliance",
+      "heading": "Regulatory alignment in Vietnam",
+      "surface": "canvas",
+      "layout": "split",
+      "lead": "All architectures are engineered for domestic data residency and Vietnamese statutory reporting timelines.",
+      "bullets": [
+        "Cybersecurity Law No. 116/2025/QH15: protection of critical information systems and mandatory incident reporting.",
+        "Personal Data Protection Law No. 91/2025/QH15 (PDPL 2026) and Decree 356/2025/ND-CP: access control, audit logs, and breach notification readiness.",
+        "Decision No. 1875/QĐ-TTg: technical connectivity to national and ministerial monitoring centers."
+      ]
+    }
+  ]
+}

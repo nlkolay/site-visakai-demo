@@ -1,0 +1,52 @@
+{
+  "locale": "en",
+  "slug": "projects",
+  "title": "Enterprise & Telecom Projects | VISAKAI",
+  "description": "Selected anonymized banking, telecom, and infrastructure engagements delivered by VISAKAI in SOC automation, data centers, and post-quantum transition.",
+  "h1": "Selected public project engagements",
+  "lead": "Five representative engagements we can describe publicly. Client names are withheld under non-disclosure agreements.",
+  "breadcrumbLabel": "Projects",
+  "schemaType": "WebPage",
+  "author": "VISAKAI Delivery Office",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Discuss a similar project",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "cases",
+      "heading": "Engagements by sector",
+      "surface": "surface",
+      "layout": "cases",
+      "items": [
+        {
+          "tag": "BANKING / CYBERSECURITY",
+          "title": "SOC & SOAR loop for a regional bank",
+          "body": "Integrated existing firewalls, SIEM, and EDR into a unified SOAR response loop. Automated playbooks handle routine alerts and deliver regulatory incident reports on time."
+        },
+        {
+          "tag": "TELECOM / DATA CENTERS",
+          "title": "1.5 MW data center for a mobile operator",
+          "body": "Completed site survey, 2N power and dual-fiber reliability design, DCIM monitoring integration, and owner-side technical supervision during construction."
+        },
+        {
+          "tag": "TELECOM / POST-QUANTUM",
+          "title": "Post-quantum migration roadmap",
+          "body": "Built a cryptographic inventory of critical telecom assets and a prioritized multi-year transition sequence toward NIST FIPS 203/204 and draft TCVN algorithms."
+        },
+        {
+          "tag": "BANKING / FINANCIAL INFRASTRUCTURE",
+          "title": "Settlement corridor architecture",
+          "body": "Designed the settlement corridor network architecture, automated compliance verification loop, and transaction audit control procedures for a Vietnamese bank."
+        },
+        {
+          "tag": "BANKING / RISK ANALYTICS",
+          "title": "Counterparty risk scoring model",
+          "body": "Deployed an automated counterparty risk scoring workflow that reduced manual compliance review workload by 40%."
+        }
+      ],
+      "assetNote": "Add approved anonymized architecture diagrams or site photos for each case where client NDA permits (see MISSING_ASSETS.md)."
+    }
+  ]
+}

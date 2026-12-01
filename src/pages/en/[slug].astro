@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageView from '../../components/PageView.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pages', ({ data }) => data.locale === 'en' && data.slug !== 'home');
+  return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const d = entry.data;
+---
+
+<Layout
+  locale="en"
+  slug={d.slug}
+  title={d.title}
+  description={d.description}
+  schemaType={d.schemaType}
+  author={d.author}
+  lastUpdated={d.lastUpdated}
+  breadcrumbLabel={d.breadcrumbLabel}
+  parentSlug={d.parentSlug}
+  parentLabel={d.parentLabel}
+>
+  <PageView entry={entry} />
+</Layout>

@@ -1,0 +1,57 @@
+media:
+  input: public/media
+  output: /media
+
+content:
+  - name: site_en
+    label: Site Settings (EN)
+    type: file
+    path: src/data/site.en.json
+    fields:
+      - { name: legalName, label: Legal Name, type: string }
+      - { name: taxId, label: Tax ID (MST), type: string }
+      - { name: emailGeneral, label: Sales Email, type: string }
+      - { name: emailLegal, label: Legal / DPO Email, type: string }
+      - { name: emailSecurity, label: Security Email, type: string }
+      - { name: hcmcOffice, label: HCMC Office, type: string }
+      - { name: hanoiOffice, label: Hanoi Office, type: string }
+
+  - name: site_vi
+    label: Site Settings (VI)
+    type: file
+    path: src/data/site.vi.json
+    fields:
+      - { name: legalName, label: Tên doanh nghiệp, type: string }
+      - { name: taxId, label: Mã số thuế (MST), type: string }
+      - { name: emailGeneral, label: Email kinh doanh, type: string }
+      - { name: emailLegal, label: Email pháp lý / DPO, type: string }
+      - { name: emailSecurity, label: Email bảo mật, type: string }
+      - { name: zaloUrl, label: Zalo OA URL, type: string }
+      - { name: hcmcOffice, label: Văn phòng TP.HCM, type: string }
+      - { name: hanoiOffice, label: Văn phòng Hà Nội, type: string }
+
+  - name: pages_en
+    label: Pages (English)
+    type: collection
+    path: src/content/pages/en
+    format: json
+    fields:
+      - { name: title, label: SEO Title (10-65 chars), type: string, required: true }
+      - { name: description, label: Meta Description (50-160 chars), type: text, required: true }
+      - { name: h1, label: Headline (H1), type: string, required: true }
+      - { name: lead, label: Lead Paragraph, type: text, required: true }
+      - { name: author, label: Technical Reviewer, type: string, required: true }
+      - { name: lastUpdated, label: Last Updated (YYYY-MM-DD), type: string, required: true }
+
+  - name: pages_vi
+    label: Pages (Tiếng Việt)
+    type: collection
+    path: src/content/pages/vi
+    format: json
+    fields:
+      - { name: title, label: Tiêu đề SEO (10-65 ký tự), type: string, required: true }
+      - { name: description, label: Mô tả SEO (50-160 ký tự), type: text, required: true }
+      - { name: h1, label: Tiêu đề chính (H1), type: string, required: true }
+      - { name: lead, label: Đoạn mở đầu, type: text, required: true }
+      - { name: author, label: Người rà soát kỹ thuật, type: string, required: true }
+      - { name: lastUpdated, label: Ngày cập nhật (YYYY-MM-DD), type: string, required: true }

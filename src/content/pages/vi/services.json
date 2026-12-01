@@ -1,0 +1,72 @@
+{
+  "locale": "vi",
+  "slug": "services",
+  "title": "Sản phẩm CNTT và Báo giá Tham khảo | VISAKAI",
+  "description": "VISAKAI Virt, Storage, VDI, Mail và Link: phần mềm ảo hóa, lưu trữ phân tán, máy trạm ảo và liên lạc bảo mật do VISAKAI phát triển và hỗ trợ tại Việt Nam.",
+  "h1": "Sản phẩm hạ tầng CNTT và liên lạc bảo mật làm chủ",
+  "lead": "Năm sản phẩm phần mềm doanh nghiệp do VISAKAI sở hữu quyền, có giao diện, tài liệu và hỗ trợ kỹ thuật bằng tiếng Việt. Có thể triển khai từng sản phẩm hoặc trọn bộ.",
+  "breadcrumbLabel": "Sản phẩm CNTT",
+  "schemaType": "Service",
+  "author": "Nhóm Sản phẩm CNTT VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Tính chi phí tham khảo",
+    "href": "#quote"
+  },
+  "sections": [
+    {
+      "id": "catalog",
+      "heading": "Thông số kỹ thuật và đơn giá tham khảo",
+      "surface": "surface",
+      "layout": "table",
+      "lead": "Đơn giá tính bằng VNĐ/tháng (chưa bao gồm VAT, áp dụng thanh toán theo năm).",
+      "table": {
+        "headers": [
+          "Sản phẩm",
+          "Tính năng chính",
+          "Quy mô kiểm chứng",
+          "Đơn giá (VNĐ/tháng)"
+        ],
+        "rows": [
+          [
+            "VISAKAI Virt",
+            "Hypervisor loại 1, HA, di chuyển nóng, triển khai nút 5–10 phút",
+            "Tối đa 255 vCPU/VM, cụm 256 máy chủ",
+            "250.000 / lõi vật lý"
+          ],
+          [
+            "VISAKAI Storage",
+            "Khối (iSCSI), tệp (NFS/SMB), đối tượng (S3), mở rộng không gián đoạn",
+            "Mở rộng tới 1 exabyte, nhân bản 3 bản",
+            "290.000 / TB"
+          ],
+          [
+            "VISAKAI VDI",
+            "Giao thức hiển thị riêng, tăng tốc đồ họa 3D/GPU, đa nền tảng",
+            "Hơn 9.000 người dùng VDI y tế quản lý tập trung",
+            "690.000 / người dùng"
+          ],
+          [
+            "VISAKAI Mail",
+            "Thư, lịch, công việc, danh bạ, mã hóa PKI và chống thất thoát",
+            "Cụm tới 1.000.000 người dùng hoạt động",
+            "150.000 / người dùng"
+          ],
+          [
+            "VISAKAI Link",
+            "Nhắn tin nội bộ, gọi thoại, họp video HD, chia sẻ màn hình",
+            "Triển khai tại chỗ kèm nhật ký kiểm toán",
+            "290.000 / người dùng"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "quote",
+      "heading": "Công cụ ước tính ngân sách",
+      "surface": "canvas",
+      "layout": "quote",
+      "lead": "Chọn sản phẩm và số lượng dự kiến để tính chi phí bản quyền tham khảo hàng tháng."
+    }
+  ]
+}

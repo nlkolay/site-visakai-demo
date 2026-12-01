@@ -1,0 +1,75 @@
+{
+  "locale": "vi",
+  "slug": "company",
+  "title": "Về Công ty Cổ phần Công nghệ VISAKAI | Việt Nam",
+  "description": "Công ty Cổ phần Công nghệ VISAKAI (MST 3703009989): hoạt động từ 05/11/2021, trụ sở TP. Hồ Chí Minh và Văn phòng đại diện Hà Nội tại Hanotex.",
+  "h1": "Về Công ty Cổ phần Công nghệ VISAKAI",
+  "lead": "Doanh nghiệp công nghệ Việt Nam đăng ký tại TP. Hồ Chí Minh (MST 3703009989, hoạt động từ ngày 05/11/2021) cùng Văn phòng đại diện Hà Nội tại Sàn Giao dịch Công nghệ Hà Nội (Hanotex).",
+  "breadcrumbLabel": "Công ty",
+  "schemaType": "AboutPage",
+  "author": "Ban Điều hành VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Liên hệ đội ngũ kỹ sư",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "milestones",
+      "heading": "Hồ sơ pháp nhân và đối tác công bố",
+      "surface": "surface",
+      "layout": "split",
+      "lead": "Đội ngũ kỹ sư kết hợp năng lực triển khai tại chỗ ở Việt Nam với chương trình chuyển giao công nghệ quốc tế.",
+      "paragraphs": [
+        "Ngày 10/07/2026, VISAKAI khai trương Văn phòng đại diện tại Sàn Giao dịch Công nghệ Hà Nội (Hanotex.vn) cùng Công ty Cổ phần Hợp tác Quốc tế BVA, thúc đẩy chuyển giao công nghệ trong các lĩnh vực an ninh mạng, hạ tầng số, UAV và tính toán lượng tử.",
+        "Tháng 07/2026, VISAKAI phối hợp cùng Hội Hàng không Vũ trụ Việt Nam (VASA) hoàn thành diễn tập thực địa ba mẫu UAV đánh chặn tích hợp AI (X1, X2, X3).",
+        "Các giải pháp do doanh nghiệp Việt Nam phát triển, Việt hóa, cung cấp và hỗ trợ vận hành theo Luật An ninh mạng số 116/2025/QH15 và Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15."
+      ],
+      "assetNote": "Bổ sung ảnh lễ khai trương Văn phòng Hà Nội tại Hanotex (10/07/2026) và ảnh đội ngũ kỹ sư chủ chốt (xem MISSING_ASSETS.md)."
+    },
+    {
+      "id": "expertise",
+      "heading": "Sáu mảng năng lực kỹ thuật",
+      "surface": "canvas",
+      "layout": "grid2",
+      "items": [
+        {
+          "tag": "01",
+          "title": "Kiến trúc và đánh giá ATTT",
+          "body": "Tư vấn tuân thủ quy định pháp luật Việt Nam, TCVN và ISO/IEC 27001."
+        },
+        {
+          "tag": "02",
+          "title": "Giám sát và vận hành SOC",
+          "body": "Xây dựng luồng dữ liệu 24/7, tương quan SIEM và tự động hóa SOAR."
+        },
+        {
+          "tag": "03",
+          "title": "Mật mã hậu lượng tử",
+          "body": "Tích hợp ML-KEM, ML-DSA, TLS/VPN lai và lộ trình chuyển đổi hệ thống."
+        },
+        {
+          "tag": "04",
+          "title": "Sản phẩm hạ tầng CNTT",
+          "body": "Ảo hóa, lưu trữ phân tán, VDI, thư điện tử và liên lạc nội bộ."
+        },
+        {
+          "tag": "05",
+          "title": "Hệ thống UAV",
+          "body": "Mạch điện tử bay, phần mềm dẫn đường AI và dây chuyền lắp ráp tại Việt Nam."
+        },
+        {
+          "tag": "06",
+          "title": "Kỹ thuật trung tâm dữ liệu",
+          "body": "Thiết kế cơ điện MEP, giám sát thi công, chạy thử tải và tích hợp DCIM."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "heading": "Thông tin pháp lý chính thức",
+      "surface": "surface",
+      "layout": "legal"
+    }
+  ]
+}

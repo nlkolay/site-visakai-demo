@@ -1,0 +1,36 @@
+backend:
+  name: github
+  repo: OWNER/visakai-site
+  branch: main
+
+media_folder: public/media
+public_folder: /media
+
+collections:
+  - name: pages_en
+    label: Pages (EN)
+    folder: src/content/pages/en
+    extension: json
+    format: json
+    create: false
+    fields:
+      - { name: title, label: SEO Title, widget: string }
+      - { name: description, label: Meta Description, widget: text }
+      - { name: h1, label: Headline (H1), widget: string }
+      - { name: lead, label: Lead Paragraph, widget: text }
+      - { name: author, label: Technical Reviewer, widget: string }
+      - { name: lastUpdated, label: Last Updated (YYYY-MM-DD), widget: string }
+
+  - name: pages_vi
+    label: Pages (VI)
+    folder: src/content/pages/vi
+    extension: json
+    format: json
+    create: false
+    fields:
+      - { name: title, label: Tiêu đề SEO, widget: string }
+      - { name: description, label: Mô tả SEO, widget: text }
+      - { name: h1, label: Tiêu đề chính (H1), widget: string }
+      - { name: lead, label: Đoạn mở đầu, widget: text }
+      - { name: author, label: Người rà soát kỹ thuật, widget: string }
+      - { name: lastUpdated, label: Ngày cập nhật (YYYY-MM-DD), widget: string }

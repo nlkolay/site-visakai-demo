@@ -1,0 +1,43 @@
+{
+  "locale": "vi",
+  "slug": "legal",
+  "title": "Thông tin Pháp lý và Chính sách PDPL 2026 | VISAKAI",
+  "description": "Chính sách bảo vệ dữ liệu cá nhân theo Luật số 91/2025/QH15 (PDPL 2026) và Nghị định 356/2025/NĐ-CP, điều khoản sử dụng và thông tin pháp nhân VISAKAI JSC.",
+  "h1": "Thông tin pháp lý và chính sách bảo vệ dữ liệu (PDPL 2026)",
+  "lead": "Hiệu lực từ ngày 01/12/2026. Tuân thủ Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định số 356/2025/NĐ-CP.",
+  "breadcrumbLabel": "Pháp lý",
+  "schemaType": "WebPage",
+  "author": "Bộ phận Pháp chế VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "sections": [
+    {
+      "id": "privacy",
+      "heading": "Bảo vệ dữ liệu cá nhân (PDPL 2026)",
+      "surface": "surface",
+      "layout": "prose",
+      "paragraphs": [
+        "CÔNG TY CỔ PHẦN CÔNG NGHỆ VISAKAI (MST 3703009989) là Bên kiểm soát dữ liệu cá nhân đối với thông tin bạn chủ động gửi qua biểu mẫu trên website: họ tên, tổ chức, chức vụ, email công việc, số điện thoại và nội dung trao đổi.",
+        "Mục đích xử lý và sự đồng ý tách bạch (Điều 9, Luật 91/2025/QH15): dữ liệu yêu cầu chỉ dùng để phản hồi và chuẩn bị đề xuất kỹ thuật. Việc nhận bản tin kỹ thuật hoặc cập nhật sản phẩm được tách thành ô chọn độc lập, tùy chọn và không bao giờ đánh dấu sẵn.",
+        "Lưu vết sự đồng ý và thời hạn lưu trữ: hệ thống ghi nhận dấu thời gian UTC, phiên bản chính sách và các mục đã đồng ý để phục vụ kiểm tra tuân thủ theo Nghị định 356/2025/NĐ-CP. Dữ liệu chỉ lưu trong thời gian xử lý yêu cầu hoặc theo quy định pháp luật Việt Nam.",
+        "Thông báo chuyển dữ liệu ra nước ngoài: trường hợp sử dụng hạ tầng đám mây hoặc API gửi email đặt ngoài lãnh thổ Việt Nam để chuyển tiếp thông báo, việc chuyển dữ liệu được lập hồ sơ đánh giá tác động theo Nghị định 356/2025/NĐ-CP. Khách hàng có yêu cầu lưu trữ nội địa nghiêm ngặt có thể gửi trực tiếp tới info@visak.ai.",
+        "Quyền của chủ thể dữ liệu (Điều 10 và Điều 14): bạn có quyền yêu cầu truy cập, chỉnh sửa, xóa dữ liệu hoặc rút lại sự đồng ý bất cứ lúc nào qua địa chỉ liên hệ bảo vệ dữ liệu (DPO) info@visak.ai."
+      ]
+    },
+    {
+      "id": "terms",
+      "heading": "Điều khoản sử dụng và Cookie",
+      "surface": "canvas",
+      "layout": "prose",
+      "paragraphs": [
+        "Nội dung trên website chỉ mang tính thông tin kỹ thuật và không phải đề nghị giao kết hợp đồng công khai. Mọi điều kiện thương mại, giá cả và cam kết SLA được quy định trong hợp đồng ký kết.",
+        "Website không đặt cookie quảng cáo và không tải trình theo dõi quảng cáo của bên thứ ba. Website không thực hiện đặt hàng hay thanh toán trực tuyến (thuộc diện miễn thông báo website thương mại điện tử bán hàng theo Nghị định 85/2021/NĐ-CP)."
+      ]
+    },
+    {
+      "id": "entity",
+      "heading": "Thông tin Bên kiểm soát dữ liệu và đầu mối an ninh",
+      "surface": "surface",
+      "layout": "legal"
+    }
+  ]
+}

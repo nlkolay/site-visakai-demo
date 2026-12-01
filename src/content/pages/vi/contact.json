@@ -1,0 +1,20 @@
+{
+  "locale": "vi",
+  "slug": "contact",
+  "title": "Liên hệ VISAKAI | TP. Hồ Chí Minh và Hà Nội",
+  "description": "Liên hệ Công ty Cổ phần Công nghệ VISAKAI tại TP. Hồ Chí Minh và Hà Nội về SOC, an ninh mạng, hậu lượng tử, UAV, trung tâm dữ liệu và sản phẩm CNTT.",
+  "h1": "Trao đổi bài toán kỹ thuật cùng VISAKAI",
+  "lead": "Chia sẻ yêu cầu và tiến độ dự kiến của đơn vị. Đội ngũ kỹ sư phản hồi trong giờ làm việc tại Việt Nam (GMT+7) và đề xuất buổi trao đổi kỹ thuật 60–90 phút.",
+  "breadcrumbLabel": "Liên hệ",
+  "schemaType": "ContactPage",
+  "author": "Đội ngũ Kỹ thuật VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "sections": [
+    {
+      "id": "inquiry",
+      "heading": "Kênh liên hệ trực tiếp và biểu mẫu yêu cầu",
+      "surface": "surface",
+      "layout": "contact"
+    }
+  ]
+}

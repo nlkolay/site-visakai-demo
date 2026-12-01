@@ -1,0 +1,72 @@
+{
+  "locale": "en",
+  "slug": "security-services",
+  "title": "Information Security Services & Pentesting | VISAKAI",
+  "description": "Compliance audits, penetration testing, red and purple teaming, incident response, and analyst training for organizations in Vietnam.",
+  "h1": "Information security audits, testing and incident response",
+  "lead": "We test infrastructure, applications, and operational procedures against real threat actor methods, then deliver prioritized remediation plans.",
+  "breadcrumbLabel": "Security Services",
+  "parentSlug": "cybersecurity",
+  "parentLabel": "Cybersecurity",
+  "schemaType": "Service",
+  "author": "VISAKAI Offensive & Audit Team",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Scope an audit",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "catalog",
+      "heading": "Service scope and deliverables",
+      "surface": "surface",
+      "layout": "table",
+      "table": {
+        "headers": [
+          "Engagement",
+          "Target Scope",
+          "Primary Output"
+        ],
+        "rows": [
+          [
+            "Audit & compliance",
+            "Infrastructure, policies, Law 116/2025/QH15, TCVN, ISO/IEC 27001",
+            "Gap register and prioritized remediation roadmap"
+          ],
+          [
+            "Penetration testing",
+            "External perimeter, internal AD/network, web & mobile apps",
+            "Exploit proof-of-concept report and retest verification"
+          ],
+          [
+            "Red & purple teaming",
+            "Live SOC detection and response under adversary emulation",
+            "Detection engineering rules and MITRE ATT&CK coverage matrix"
+          ],
+          [
+            "Incident response",
+            "Compromised hosts, forensics, containment, recovery",
+            "Timeline, root-cause analysis, IOCs, regulator report pack"
+          ],
+          [
+            "Technical training",
+            "SOC L1/L2 analysts, system administrators, incident leads",
+            "Hands-on lab scenarios and operational runbooks"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "process",
+      "heading": "Execution discipline",
+      "surface": "canvas",
+      "layout": "split",
+      "lead": "Scope, testing windows, and emergency stop contacts are fixed in writing before any active test begins.",
+      "bullets": [
+        "Pre-engagement rules of engagement (RoE) and safe-window scheduling for production systems.",
+        "Zero automated scanner dumps: every finding is manually verified to remove false positives.",
+        "Post-fix verification retest included to confirm closure of critical and high-risk issues."
+      ]
+    }
+  ]
+}

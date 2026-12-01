@@ -1,0 +1,156 @@
+{
+  "locale": "en",
+  "slug": "home",
+  "title": "VISAKAI | Cybersecurity, SOC & Digital Infrastructure",
+  "description": "VISAKAI Technology JSC builds cybersecurity monitoring centers, post-quantum cryptography, UAV systems, data centers, and sovereign IT products in Vietnam.",
+  "h1": "Engineering and defending critical digital infrastructure in Vietnam",
+  "lead": "VISAKAI Technology JSC designs and deploys cybersecurity operations centers (SOC), post-quantum cryptography, civil unmanned systems, data centers, and sovereign IT infrastructure for government and enterprise clients.",
+  "breadcrumbLabel": "Home",
+  "schemaType": "WebPage",
+  "author": "VISAKAI Engineering Team",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Discuss a project",
+    "href": "contact"
+  },
+  "ctaSecondary": {
+    "label": "Company profile",
+    "href": "company"
+  },
+  "kpis": [
+    {
+      "value": "2021",
+      "label": "Operating in Vietnam (MST 3703009989)"
+    },
+    {
+      "value": "12",
+      "label": "Security tool classes integrated into SOC"
+    },
+    {
+      "value": "X1–X3",
+      "label": "AI interceptor UAV models tested with VASA"
+    },
+    {
+      "value": "1.5 MW",
+      "label": "Telecom operator data center design"
+    }
+  ],
+  "kpiSource": "Verified VISAKAI JSC operational records and public press releases, December 2026.",
+  "sections": [
+    {
+      "id": "directions",
+      "heading": "Core engineering practices",
+      "surface": "surface",
+      "layout": "grid2",
+      "lead": "Each practice is delivered by a dedicated engineering team operating from Ho Chi Minh City and our Hanoi representative office at Hanotex.",
+      "items": [
+        {
+          "tag": "01 / CYBERSECURITY",
+          "title": "Security services, SOAR platform and SOC",
+          "body": "Audits, penetration testing, 14-module SOAR automation, and full-cycle SOC deployment from enterprise centers to national scale.",
+          "href": "cybersecurity",
+          "linkLabel": "Explore cybersecurity"
+        },
+        {
+          "tag": "02 / CRYPTOGRAPHY",
+          "title": "Post-quantum transition",
+          "body": "Hybrid classical and ML-KEM (FIPS 203) key exchange, ML-DSA signatures, cryptographic inventory, and migration roadmaps for telecom and banking.",
+          "href": "post-quantum",
+          "linkLabel": "Explore post-quantum"
+        },
+        {
+          "tag": "03 / UAV SYSTEMS",
+          "title": "Unmanned systems and counter-UAV",
+          "body": "Civil delivery, agricultural monitoring, site patrol, and AI-assisted interceptor UAVs (X1, X2, X3) tested with the Vietnam Aerospace Association (VASA).",
+          "href": "unmanned-systems",
+          "linkLabel": "Explore UAV systems"
+        },
+        {
+          "tag": "04 / INFRASTRUCTURE",
+          "title": "Data centers and sovereign IT stack",
+          "body": "Site engineering, 2N power and cooling design, owner-side construction supervision, and five in-house enterprise IT products.",
+          "href": "data-centers",
+          "linkLabel": "Explore data centers"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "heading": "Reference SOC telemetry and response loop",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "Client telemetry remains inside Vietnam. Automated playbooks contain routine alerts while L2/L3 analysts handle complex intrusions.",
+      "diagram": "soc-pipeline",
+      "diagramCaption": "Figure 1. Standard five-stage VISAKAI SOC telemetry pipeline from network tap ingestion to 24/7 analyst response."
+    },
+    {
+      "id": "it-stack",
+      "heading": "Sovereign IT product suite",
+      "surface": "canvas",
+      "layout": "table",
+      "lead": "Five enterprise infrastructure products owned and supported by VISAKAI with Vietnamese documentation and local engineering support.",
+      "table": {
+        "headers": [
+          "Product",
+          "Function",
+          "Key Specification",
+          "Indicative Price (VND/mo)"
+        ],
+        "rows": [
+          [
+            "VISAKAI Virt",
+            "Type 1 hypervisor & cluster stack",
+            "Up to 255 vCPUs/VM, 256 nodes/cluster",
+            "From 250,000 / core"
+          ],
+          [
+            "VISAKAI Storage",
+            "Block, file & object SDS",
+            "iSCSI, NFS, SMB, S3; scales to exabyte class",
+            "From 290,000 / TB"
+          ],
+          [
+            "VISAKAI VDI",
+            "Virtual desktop delivery",
+            "Proprietary display protocol, GPU acceleration",
+            "From 690,000 / user"
+          ],
+          [
+            "VISAKAI Mail",
+            "Enterprise messaging & calendars",
+            "PKI encryption, clusters up to 1M users",
+            "From 150,000 / user"
+          ],
+          [
+            "VISAKAI Link",
+            "Encrypted chat & video meetings",
+            "On-premises deployment, role-based audit",
+            "From 290,000 / user"
+          ]
+        ]
+      },
+      "assetNote": "Upload real photography of VISAKAI Hanoi Hanotex office opening (July 2026) and anonymized SOC dashboard screen (see MISSING_ASSETS.md)."
+    },
+    {
+      "id": "projects-preview",
+      "heading": "Selected public engagements",
+      "surface": "surface",
+      "layout": "split",
+      "lead": "Client names remain confidential under NDA. Full scope breakdowns are published on our Projects page.",
+      "items": [
+        {
+          "tag": "BANKING / SOC",
+          "title": "Regional bank SOAR & SOC loop",
+          "body": "Unified firewalls, SIEM, and EDR under automated playbooks with on-time regulatory incident reporting.",
+          "href": "projects"
+        },
+        {
+          "tag": "TELECOM / DC",
+          "title": "1.5 MW mobile operator data center",
+          "body": "Engineering survey, 2N power/fiber architecture, DCIM monitoring, and owner-side construction supervision.",
+          "href": "projects"
+        }
+      ]
+    }
+  ]
+}

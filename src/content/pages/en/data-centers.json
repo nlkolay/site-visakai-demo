@@ -1,0 +1,77 @@
+{
+  "locale": "en",
+  "slug": "data-centers",
+  "title": "Data Center Design & Construction | VISAKAI",
+  "description": "Full-cycle data center engineering in Vietnam: site survey, 2N power and cooling design, owner-side supervision, IT fit-out, and DCIM/SOC integration.",
+  "h1": "Data center engineering from site survey to operations",
+  "lead": "VISAKAI delivers single-point engineering responsibility across site assessment, power and cooling calculations, architectural design, construction supervision, IT hall fit-out, and ongoing maintenance.",
+  "breadcrumbLabel": "Data Centers",
+  "schemaType": "Service",
+  "author": "VISAKAI Infrastructure Engineering",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Discuss a DC project",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "tiers",
+      "heading": "Redundancy and operations architecture",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "Proven on 1.5 MW telecom operator design engagements with dual utility feeds, precision cooling, DCIM telemetry, and direct SOC integration.",
+      "diagram": "dc-tiers",
+      "diagramCaption": "Figure 7. Four-layer VISAKAI data center engineering stack: power, cooling, IT halls, and DCIM/SOC."
+    },
+    {
+      "id": "lifecycle",
+      "heading": "Seven-stage delivery lifecycle",
+      "surface": "surface",
+      "layout": "table",
+      "table": {
+        "headers": [
+          "Stage",
+          "Engineering Scope",
+          "Verification Gate"
+        ],
+        "rows": [
+          [
+            "1. Site & requirements",
+            "Utility capacity, fiber diversity, flood/seismic risk",
+            "Feasibility & tier specification"
+          ],
+          [
+            "2. Calculations",
+            "Power budget, cooling load, PUE, CAPEX/OPEX options",
+            "Approved engineering baseline"
+          ],
+          [
+            "3. Detailed design",
+            "Architecture, MEP, fire suppression, rack layout, BoM",
+            "Design sign-off & permit pack"
+          ],
+          [
+            "4. Supervision",
+            "Owner-side technical supervision of civil & MEP contractors",
+            "Milestone inspection logs"
+          ],
+          [
+            "5. IT fit-out",
+            "Racks, servers, VISAKAI Virt/Storage, network & security",
+            "Cabling & rack acceptance"
+          ],
+          [
+            "6. Commissioning",
+            "Load-bank testing, failover drills (UPS/generator)",
+            "Integrated Systems Test (IST)"
+          ],
+          [
+            "7. Support",
+            "Preventive maintenance, DCIM & 24/7 SOC connection",
+            "SLA operations handover"
+          ]
+        ]
+      }
+    }
+  ]
+}

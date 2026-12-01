@@ -1,0 +1,121 @@
+{
+  "locale": "vi",
+  "ogLocale": "vi_VN",
+  "siteName": "VISAKAI",
+  "legalName": "CÔNG TY CỔ PHẦN CÔNG NGHỆ VISAKAI",
+  "alternateName": "VISAKAI JSC",
+  "taxId": "3703009989",
+  "foundingDate": "2021-11-05",
+  "emailGeneral": "contact@visak.ai",
+  "emailLegal": "info@visak.ai",
+  "emailSecurity": "security@visak.ai",
+  "zaloUrl": "https://zalo.me/visakai",
+  "zaloLabel": "Nhắn tin Zalo OA",
+  "hcmcRegistered": "Số 424/11A, đường Lê Hồng Phong, Khu 4, Phường Phú Lợi, TP. Hồ Chí Minh, Việt Nam",
+  "hcmcOffice": "Tầng 8, 2Bis Nguyễn Thị Minh Khai, TP. Hồ Chí Minh",
+  "hanoiOffice": "Văn phòng đại diện Hà Nội, Sàn Giao dịch Công nghệ Hà Nội (Hanotex), khai trương ngày 10/07/2026",
+  "skipLink": "Chuyển đến nội dung chính",
+  "menuLabel": "Danh mục",
+  "contactBtn": "Liên hệ",
+  "homeLabel": "Trang chủ",
+  "updatedLabel": "Cập nhật lần cuối",
+  "reviewedByLabel": "Rà soát kỹ thuật",
+  "nav": [
+    { "label": "An ninh mạng", "slug": "cybersecurity" },
+    { "label": "Hậu lượng tử", "slug": "post-quantum" },
+    { "label": "UAV", "slug": "unmanned-systems" },
+    { "label": "Trung tâm dữ liệu", "slug": "data-centers" },
+    { "label": "Sản phẩm CNTT", "slug": "services" },
+    { "label": "Dự án", "slug": "projects" },
+    { "label": "Công ty", "slug": "company" }
+  ],
+  "footerCols": [
+    {
+      "heading": "Lĩnh vực",
+      "links": [
+        { "label": "An ninh mạng", "slug": "cybersecurity" },
+        { "label": "Dịch vụ ATTT", "slug": "security-services" },
+        { "label": "Nền tảng SOAR", "slug": "soc-platform" },
+        { "label": "Xây dựng SOC", "slug": "soc" },
+        { "label": "SOC quốc gia", "slug": "national-soc" },
+        { "label": "Hậu lượng tử", "slug": "post-quantum" },
+        { "label": "Hệ thống UAV", "slug": "unmanned-systems" },
+        { "label": "Trung tâm dữ liệu", "slug": "data-centers" }
+      ]
+    },
+    {
+      "heading": "Sản phẩm CNTT",
+      "links": [
+        { "label": "VISAKAI Virt", "slug": "services" },
+        { "label": "VISAKAI Storage", "slug": "services" },
+        { "label": "VISAKAI VDI", "slug": "services" },
+        { "label": "VISAKAI Mail & Link", "slug": "services" }
+      ]
+    },
+    {
+      "heading": "Doanh nghiệp & Pháp lý",
+      "links": [
+        { "label": "Về VISAKAI", "slug": "company" },
+        { "label": "Dự án tiêu biểu", "slug": "projects" },
+        { "label": "Liên hệ", "slug": "contact" },
+        { "label": "Pháp lý & PDPL 2026", "slug": "legal" }
+      ]
+    }
+  ],
+  "prices": {
+    "virt": 250000,
+    "storage": 290000,
+    "vdi": 690000,
+    "mail": 150000,
+    "link": 290000
+  },
+  "form": {
+    "name": "Họ và tên",
+    "org": "Tổ chức / Doanh nghiệp",
+    "pos": "Chức vụ",
+    "email": "Email công việc",
+    "phone": "Số điện thoại (tùy chọn)",
+    "topic": "Chủ đề trao đổi",
+    "topics": [
+      { "value": "cybersecurity", "label": "An ninh mạng và SOC" },
+      { "value": "post-quantum", "label": "Mật mã hậu lượng tử" },
+      { "value": "services", "label": "Sản phẩm CNTT (Virt, Storage, VDI, Mail, Link)" },
+      { "value": "unmanned-systems", "label": "Hệ thống bay không người lái (UAV)" },
+      { "value": "data-centers", "label": "Thiết kế và xây dựng trung tâm dữ liệu" },
+      { "value": "other", "label": "Yêu cầu kỹ thuật khác" }
+    ],
+    "message": "Phạm vi dự án hoặc câu hỏi",
+    "consentInquiry": "Tôi đồng ý cho Công ty Cổ phần Công nghệ VISAKAI xử lý thông tin liên hệ để phản hồi yêu cầu này theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.",
+    "consentMarketing": "Tùy chọn: nhận bản tin kỹ thuật và thông báo cập nhật sản phẩm (có thể rút lại sự đồng ý bất cứ lúc nào).",
+    "privacyLink": "Chính sách bảo mật và quyền chủ thể dữ liệu",
+    "submit": "Gửi yêu cầu",
+    "sending": "Đang gửi...",
+    "errRequired": "Vui lòng điền trường này.",
+    "errEmail": "Vui lòng nhập địa chỉ email hợp lệ.",
+    "errConsent": "Cần xác nhận đồng ý xử lý dữ liệu theo Luật 91/2025/QH15.",
+    "okTitle": "Đã tiếp nhận yêu cầu",
+    "okBody": "Yêu cầu của bạn đã được ghi nhận. Đội ngũ kỹ sư VISAKAI sẽ phản hồi trong giờ làm việc tại Việt Nam (GMT+7).",
+    "fallbackTitle": "Chuẩn bị nội dung email yêu cầu",
+    "fallbackBody": "Chế độ gửi API trực tiếp chưa bật trên bản xem trước tĩnh này. Mở ứng dụng email hoặc sao chép nội dung bên dưới và gửi tới contact@visak.ai.",
+    "openMail": "Mở ứng dụng email",
+    "copyText": "Sao chép nội dung",
+    "copied": "Đã sao chép"
+  },
+  "quote": {
+    "heading": "Ước tính chi phí hàng tháng (VNĐ, chưa gồm VAT, thanh toán theo năm)",
+    "note": "Báo giá chính thức và cấu hình phần cứng phụ thuộc vào mô hình triển khai và cam kết SLA.",
+    "deploymentLabel": "Mô hình triển khai",
+    "deployments": [
+      { "value": "dc", "label": "Trung tâm dữ liệu tại Việt Nam" },
+      { "value": "onprem", "label": "Cụm máy chủ tại đơn vị (On-premises)" },
+      { "value": "unsure", "label": "Xác định sau khi khảo sát" }
+    ],
+    "products": [
+      { "id": "virt", "name": "VISAKAI Virt", "unit": "lõi vật lý", "price": 250000, "defaultQty": 32 },
+      { "id": "storage", "name": "VISAKAI Storage", "unit": "TB", "price": 290000, "defaultQty": 20 },
+      { "id": "vdi", "name": "VISAKAI VDI", "unit": "người dùng", "price": 690000, "defaultQty": 50 },
+      { "id": "mail", "name": "VISAKAI Mail", "unit": "người dùng", "price": 150000, "defaultQty": 100 },
+      { "id": "link", "name": "VISAKAI Link", "unit": "người dùng", "price": 290000, "defaultQty": 100 }
+    ]
+  }
+}

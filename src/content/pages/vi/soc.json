@@ -1,0 +1,102 @@
+{
+  "locale": "vi",
+  "slug": "soc",
+  "title": "Xây dựng Trung tâm Giám sát SOC | VISAKAI",
+  "description": "Thiết kế, triển khai SOC tại chỗ, tự động hóa kịch bản ứng phó và chuyển giao vận hành 24/7 cho tổ chức, ngân hàng và doanh nghiệp Việt Nam.",
+  "h1": "Xây dựng trung tâm giám sát và ứng phó SOC",
+  "lead": "SOC tổng hợp sự kiện an ninh trên toàn hệ thống và tự động thực thi kịch bản đã phê duyệt 24/7. VISAKAI triển khai ngay tại hạ tầng đơn vị với dữ liệu lưu trữ trong nước.",
+  "breadcrumbLabel": "Xây dựng SOC",
+  "parentSlug": "cybersecurity",
+  "parentLabel": "An ninh mạng",
+  "schemaType": "Service",
+  "author": "Nhóm Kiến trúc SOC VISAKAI",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Lập kế hoạch SOC",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "models",
+      "heading": "Các mô hình triển khai và vận hành",
+      "surface": "surface",
+      "layout": "table",
+      "table": {
+        "headers": [
+          "Mô hình",
+          "Hạ tầng lưu trữ",
+          "Đội ngũ vận hành",
+          "Phù hợp với"
+        ],
+        "rows": [
+          [
+            "SOC nội bộ chìa khóa trao tay",
+            "Tại chỗ của khách hàng",
+            "Nhân sự khách hàng do VISAKAI đào tạo",
+            "Ngân hàng, nhà mạng, tập đoàn lớn"
+          ],
+          [
+            "SOC đồng vận hành (Hybrid)",
+            "Tại chỗ của khách hàng",
+            "L1 khách hàng + L2/L3 VISAKAI hỗ trợ",
+            "Doanh nghiệp mở rộng trực 24/7"
+          ],
+          [
+            "SOC vận hành trọn gói",
+            "Trung tâm dữ liệu tại VN",
+            "Chuyên gia VISAKAI trực 24/7 theo SLA",
+            "Tổ chức chưa có đội ngũ L1–L3 riêng"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "stages",
+      "heading": "Lộ trình bốn giai đoạn triển khai",
+      "surface": "canvas",
+      "layout": "grid2",
+      "items": [
+        {
+          "tag": "GIAI ĐOẠN 1",
+          "title": "Khảo sát kiến trúc và nguồn nhật ký",
+          "body": "Đánh giá tài sản trọng yếu, lưu lượng sự kiện (EPS), phân vùng mạng và yêu cầu tuân thủ."
+        },
+        {
+          "tag": "GIAI ĐOẠN 2",
+          "title": "Triển khai lõi và bộ kết nối",
+          "body": "Cài đặt bus thu thập, kho lưu trữ SIEM/phân tích phân tầng ILM và nền tảng SOAR."
+        },
+        {
+          "tag": "GIAI ĐOẠN 3",
+          "title": "Tinh chỉnh luật phát hiện và kịch bản",
+          "body": "Xây dựng luật theo MITRE ATT&CK và kiểm thử kịch bản cô lập tự động."
+        },
+        {
+          "tag": "GIAI ĐOẠN 4",
+          "title": "Diễn tập và chuyển giao 24/7",
+          "body": "Chạy kịch bản tấn công giả lập, đo thời gian phản hồi SLA và bàn giao vận hành."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "heading": "Câu hỏi kỹ thuật thường gặp",
+      "surface": "surface",
+      "layout": "faq",
+      "items": [
+        {
+          "title": "Dữ liệu nhật ký có rời khỏi Việt Nam không?",
+          "body": "Không. Toàn bộ bộ thu thập, cụm lưu trữ và nền tảng SOAR vận hành tại hạ tầng của khách hàng hoặc trung tâm dữ liệu chỉ định tại Việt Nam."
+        },
+        {
+          "title": "Có thể tận dụng SIEM và tường lửa đang dùng không?",
+          "body": "Có. Lớp SOAR của VISAKAI tích hợp với 12 nhóm công cụ bảo mật hiện có qua API và syslog mà không buộc phải thay thế toàn bộ."
+        },
+        {
+          "title": "Làm thế nào để kiểm soát cảnh báo giả?",
+          "body": "Luật phát hiện được tinh chỉnh theo lưu lượng nền trong giai đoạn thí điểm và tự động đối chiếu dữ liệu tình báo mối đe dọa trước khi chuyển cho chuyên viên."
+        }
+      ]
+    }
+  ]
+}

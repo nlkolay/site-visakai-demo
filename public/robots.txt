@@ -1,0 +1,20 @@
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: coccocbot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: *
+Allow: /
+Allow: /assets/
+Allow: /fonts/
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://visak.ai/sitemap-index.xml

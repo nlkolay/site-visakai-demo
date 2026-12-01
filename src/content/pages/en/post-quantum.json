@@ -1,0 +1,80 @@
+{
+  "locale": "en",
+  "slug": "post-quantum",
+  "title": "Post-Quantum Cryptography Transition | VISAKAI",
+  "description": "Hybrid ML-KEM (FIPS 203), ML-DSA (FIPS 204), cryptographic discovery, and post-quantum migration roadmaps for telecom and banking in Vietnam.",
+  "h1": "Post-quantum cryptography and transition engineering",
+  "lead": "Encrypted traffic intercepted today can be stored and decrypted once fault-tolerant quantum computers mature. VISAKAI delivers cryptographic inventory, hybrid ML-KEM/ML-DSA integration, and phased migration roadmaps.",
+  "breadcrumbLabel": "Post-Quantum",
+  "schemaType": "TechArticle",
+  "author": "VISAKAI Cryptography Group",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Request PQC roadmap",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "hybrid",
+      "heading": "Hybrid classical + post-quantum key exchange",
+      "surface": "ink",
+      "layout": "prose",
+      "lead": "Combining X25519/ECDHE with ML-KEM protects channels against future quantum decryption while preserving compatibility with existing cryptographic standards.",
+      "diagram": "pqc-hybrid",
+      "diagramCaption": "Figure 5. Hybrid key encapsulation combining classical ECDHE and NIST FIPS 203 ML-KEM."
+    },
+    {
+      "id": "standards",
+      "heading": "Supported algorithms and standards alignment",
+      "surface": "surface",
+      "layout": "table",
+      "table": {
+        "headers": [
+          "Mechanism",
+          "Standard / Draft",
+          "Application Layer"
+        ],
+        "rows": [
+          [
+            "ML-KEM",
+            "NIST FIPS 203 / TCVN draft (Oct 2026)",
+            "TLS 1.3 key exchange, VPN tunnels, service mesh"
+          ],
+          [
+            "ML-DSA & SLH-DSA",
+            "NIST FIPS 204 & FIPS 205",
+            "PKI certificates, code signing, document signatures"
+          ],
+          [
+            "HB-PQSign",
+            "Vietnam draft TCVN (17 Oct 2026)",
+            "National hash-based digital signature alignment"
+          ],
+          [
+            "AES-256 / SHA-3",
+            "Symmetric & hash baselines",
+            "Long-term archival encryption and HKDF combiners"
+          ],
+          [
+            "QKD integration",
+            "Dedicated optical fiber links",
+            "High-assurance point-to-point key distribution"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "roadmap",
+      "heading": "Four-step enterprise migration sequence",
+      "surface": "canvas",
+      "layout": "split",
+      "lead": "We validate post-quantum overhead on your actual workloads in a controlled pilot before production cutover.",
+      "bullets": [
+        "1. Cryptographic discovery: map every TLS endpoint, PKI CA, HSM, VPN gateway, and long-lived data archive.",
+        "2. Risk prioritization: rank assets by data confidentiality lifetime versus migration duration.",
+        "3. Crypto-agility & hybrid pilot: enable hybrid ML-KEM in TLS 1.3 and test certificate chains without service disruption.",
+        "4. Phased rollout: transition HSMs, PKI, and external partners according to regulatory deadlines."
+      ]
+    }
+  ]
+}

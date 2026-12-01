@@ -1,0 +1,75 @@
+{
+  "locale": "en",
+  "slug": "company",
+  "title": "About VISAKAI Technology JSC | Vietnam",
+  "description": "VISAKAI Technology JSC (MST 3703009989): Vietnamese technology company operating since 2021 with offices in Ho Chi Minh City and Hanoi (Hanotex).",
+  "h1": "About VISAKAI Technology JSC",
+  "lead": "A Vietnamese technology company registered in Ho Chi Minh City (MST 3703009989, operating since November 5, 2021) with a representative office in Hanoi at the Hanoi Technology Exchange (Hanotex).",
+  "breadcrumbLabel": "Company",
+  "schemaType": "AboutPage",
+  "author": "VISAKAI Management",
+  "lastUpdated": "2026-12-01",
+  "ctaPrimary": {
+    "label": "Contact our team",
+    "href": "contact"
+  },
+  "sections": [
+    {
+      "id": "milestones",
+      "heading": "Verified corporate profile and partnerships",
+      "surface": "surface",
+      "layout": "split",
+      "lead": "Our engineering teams combine domestic Vietnamese delivery with international technology transfer.",
+      "paragraphs": [
+        "On July 10, 2026, VISAKAI opened its Hanoi Representative Office at the Hanoi Technology Exchange (Hanotex.vn) in partnership with BVA International Cooperation JSC to accelerate bilateral technology transfer in cybersecurity, digital infrastructure, unmanned systems, and quantum computing.",
+        "In July 2026, VISAKAI and the Vietnam Aerospace Association (VASA) completed joint field exercises demonstrating three AI-guided interceptor UAV models (X1, X2, X3).",
+        "All systems are developed, localized, supplied, and supported in Vietnam under Cybersecurity Law No. 116/2025/QH15 and Personal Data Protection Law No. 91/2025/QH15."
+      ],
+      "assetNote": "Upload real photography of the July 10, 2026 Hanotex Hanoi office opening and key engineering leads (see MISSING_ASSETS.md)."
+    },
+    {
+      "id": "expertise",
+      "heading": "Six engineering disciplines",
+      "surface": "canvas",
+      "layout": "grid2",
+      "items": [
+        {
+          "tag": "01",
+          "title": "Security architecture & audit",
+          "body": "Compliance engineering against Vietnamese statutes, TCVN, and ISO/IEC 27001."
+        },
+        {
+          "tag": "02",
+          "title": "SOC monitoring & response",
+          "body": "24/7 telemetry pipelines, SIEM correlation, and SOAR playbook engineering."
+        },
+        {
+          "tag": "03",
+          "title": "Post-quantum cryptography",
+          "body": "ML-KEM, ML-DSA, hybrid TLS/VPN, and cryptographic migration roadmaps."
+        },
+        {
+          "tag": "04",
+          "title": "Enterprise IT products",
+          "body": "In-house virtualization, distributed storage, VDI, secure mail, and messaging."
+        },
+        {
+          "tag": "05",
+          "title": "Unmanned systems (UAV)",
+          "body": "In-house flight electronics, onboard AI guidance, and local assembly in Vietnam."
+        },
+        {
+          "tag": "06",
+          "title": "Data center engineering",
+          "body": "Full-cycle MEP design, construction supervision, commissioning, and DCIM."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "heading": "Official corporate details",
+      "surface": "surface",
+      "layout": "legal"
+    }
+  ]
+}

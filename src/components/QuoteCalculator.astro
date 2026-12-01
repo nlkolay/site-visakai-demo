@@ -1,0 +1,52 @@
+---
+import siteEn from '../data/site.en.json';
+import siteVi from '../data/site.vi.json';
+
+interface Props {
+  locale: 'en' | 'vi';
+}
+
+const { locale } = Astro.props;
+const site = locale === 'vi' ? siteVi : siteEn;
+const q = site.quote;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const contactUrl = `${base}${locale}/contact/`;
+---
+
+<div class="split" data-quote-calc data-locale={locale === 'vi' ? 'vi-VN' : 'en-US'}>
+  <div>
+    <div class="field mb-16">
+      <label>{q.deploymentLabel}</label>
+      <div class="stack-8">
+        {q.deployments.map((d, idx) => (
+          <label class="check-row">
+            <input type="radio" name="q-dep" value={d.value} checked={idx === 0} />
+            <span>{d.label}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+
+    {q.products.map((p) => (
+      <div class="entry-item quote-row">
+        <label class="check-row flex-1">
+          <input type="checkbox" name="q-svc" value={p.id} data-price={p.price} checked={p.id === 'virt' || p.id === 'storage'} />
+          <span><strong>{p.name}</strong><br /><span class="mono fs-12">{p.price.toLocaleString('en-US')} VND / {p.unit}</span></span>
+        </label>
+        <div class="qty-box">
+          <label class="hp-field" for={`qty-${p.id}`}>{p.name}</label>
+          <input id={`qty-${p.id}`} type="number" min="1" max="100000" value={p.defaultQty} data-qty={p.id} class="qty-input" />
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="quote-box">
+    <p class="mono fs-12 mb-4">{q.heading}</p>
+    <div class="quote-total" data-quote-total>13,800,000 VND</div>
+    <p class="fs-14">{q.note}</p>
+    <div class="actions">
+      <a class="btn" href={contactUrl}>{locale === 'vi' ? 'Yêu cầu báo giá chi tiết' : 'Request detailed proposal'}</a>
+    </div>
+  </div>
+</div>
