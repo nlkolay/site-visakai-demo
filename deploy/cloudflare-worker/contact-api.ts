@@ -13,7 +13,8 @@ const ContactSchema = z.object({
   locale: z.enum(['en', 'vi']).default('en'),
   page: z.string().max(500).default(''),
   subject: z.string().min(1).max(200),
-  turnstileToken: z.string().min(1),
+  recaptchaToken: z.string().optional().default(''),
+  turnstileToken: z.string().optional().default(''),
   fields: z.object({
     name: z.string().trim().min(1).max(100),
     organization: z.string().trim().max(150).optional().default(''),
@@ -52,19 +53,34 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
   const data = parsed.data;
 
-  // 1. Server-side Cloudflare Turnstile verification (mandatory)
+  // 1. Server-side Google reCAPTCHA (preferred) or Cloudflare Turnstile verification
+  const recaptchaSecret = env.RECAPTCHA_SECRET_KEY as string | undefined;
   const turnstileSecret = env.TURNSTILE_SECRET_KEY as string | undefined;
-  if (!turnstileSecret) {
-    return new Response(JSON.stringify({ ok: false, error: 'Server misconfigured' }), { status: 500 });
-  }
-  const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ secret: turnstileSecret, response: data.turnstileToken, remoteip: ip })
-  });
-  const verifyJson = await verifyRes.json() as { success?: boolean };
-  if (!verifyJson.success) {
-    return new Response(JSON.stringify({ ok: false, error: 'Anti-spam check failed' }), { status: 403 });
+  if (recaptchaSecret) {
+    if (!data.recaptchaToken) {
+      return new Response(JSON.stringify({ ok: false, error: 'Missing reCAPTCHA token' }), { status: 403 });
+    }
+    const vr = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret: recaptchaSecret, response: data.recaptchaToken, remoteip: ip })
+    });
+    const vj = await vr.json() as { success?: boolean };
+    if (!vj.success) {
+      return new Response(JSON.stringify({ ok: false, error: 'reCAPTCHA verification failed' }), { status: 403 });
+    }
+  } else if (turnstileSecret) {
+    const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret: turnstileSecret, response: data.turnstileToken, remoteip: ip })
+    });
+    const verifyJson = await verifyRes.json() as { success?: boolean };
+    if (!verifyJson.success) {
+      return new Response(JSON.stringify({ ok: false, error: 'Anti-spam check failed' }), { status: 403 });
+    }
+  } else {
+    return new Response(JSON.stringify({ ok: false, error: 'Server misconfigured: set RECAPTCHA_SECRET_KEY or TURNSTILE_SECRET_KEY' }), { status: 500 });
   }
 
   // 2. Auditable PDPL 2026 consent record in Cloudflare D1

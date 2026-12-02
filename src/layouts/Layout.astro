@@ -12,8 +12,9 @@ interface Props {
   slug: string;
   title: string;
   description: string;
-  schemaType?: 'WebPage' | 'Service' | 'TechArticle' | 'AboutPage' | 'ContactPage';
+  schemaType?: 'WebPage' | 'Service' | 'TechArticle' | 'NewsArticle' | 'AboutPage' | 'ContactPage';
   author?: string;
+  datePublished?: string;
   lastUpdated?: string;
   breadcrumbLabel?: string;
   parentSlug?: string;
@@ -25,6 +26,7 @@ interface Props {
 const props = Astro.props;
 const site = props.locale === 'vi' ? siteVi : siteEn;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const ga4Id = import.meta.env.PUBLIC_GA4_ID || '';
 ---
 
 <!DOCTYPE html>
@@ -32,7 +34,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
   <head>
     <BaseHead {...props} />
   </head>
-  <body>
+  <body data-ga4-id={ga4Id || undefined}>
     <a class="skip-link" href="#main">{site.skipLink}</a>
 
     <!-- Official VISAKAI geometric SVG logo & brand gradient definitions -->
@@ -44,7 +46,7 @@ const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL :
           <stop offset="100%" stop-color="#C82333" />
         </linearGradient>
         <linearGradient id="vk-mark-grad" x1="0" y1="84.65" x2="224.79" y2="84.65" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#2849c4" />
+          <stop offset="0%" stop-color="#2849c4" />
           <stop offset="1" stop-color="#fc1417" />
         </linearGradient>
         <path id="vk-mp" d="M148.34.62l-35.95,53.82c14.38,17.32,24.56,36.36,39.96,54.1L224.79,0,148.34.62ZM151.52,99.36l-32.29-45.1,31.63-48.3,62.8-.21L151.52,99.36ZM152.14,10.34l-29.13,44.36,27.02,37.92L204.57,10.36,152.14,10.34ZM148.9,87.1l-23.65-31.99,27.42-40.7h44.99L148.9,87.1ZM76.44.62L0,0l72.43,108.54c15.41-17.74,25.58-36.78,39.96-54.1L76.44.62ZM11.13,5.75l62.8.21,31.63,48.3-32.29,45.1L11.13,5.75ZM112.39,60.72l-36.38,53.45,36.38,55.13,36.39-55.13L112.39,60.72ZM82.85,113.64l29.54-43.74,29.55,43.74-29.55,44.79L82.85,113.64ZM72.65,10.34l-52.43.02,54.53,82.26,27.02-37.92L72.65,10.34ZM27.12,14.41h44.99l27.42,40.7-23.65,31.99L27.12,14.41ZM112.39,76.19l-24.92,35.93,24.92,37.96,24.92-37.96L112.39,76.19ZM91.2,111.75l21.19-30.52,21.2,30.52-21.2,31.48L91.2,111.75Z" />

@@ -1,0 +1,92 @@
+---
+import siteEn from '../data/site.en.json';
+import siteVi from '../data/site.vi.json';
+
+interface Props {
+  locale: 'en' | 'vi';
+  kind: 'news' | 'articles';
+  title: string;
+  description: string;
+  publishedAt: string;
+  updatedAt?: string;
+  category: string;
+  author: string;
+  technicalReviewer?: string;
+  readingMinutes?: number;
+  coverImage?: string;
+  coverAlt?: string;
+  sourceName?: string;
+  sourceUrl?: string;
+}
+
+const p = Astro.props;
+const site = p.locale === 'vi' ? siteVi : siteEn;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const parentLabel = p.kind === 'news' ? (p.locale === 'vi' ? 'Tin tức' : 'News') : (p.locale === 'vi' ? 'Bài viết' : 'Articles');
+const parentHref = `${base}${p.locale}/${p.kind}/`;
+const contactHref = `${base}${p.locale}/contact/`;
+---
+
+<article>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label={p.locale === 'vi' ? 'Đường dẫn' : 'Breadcrumb'}>
+        <a href={`${base}${p.locale}/`}>{site.homeLabel}</a>
+        <span aria-hidden="true">/</span>
+        <a href={parentHref}>{parentLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{p.title}</span>
+      </nav>
+      <svg class="brand-bar-short" viewBox="0 0 128 3" aria-hidden="true"><rect width="128" height="3" fill="url(#vk-brand-grad)" /></svg>
+      <h1>{p.title}</h1>
+      <p class="lead">{p.description}</p>
+      <div class="hero-meta">
+        <span>{p.locale === 'vi' ? 'Xuất bản' : 'Published'}: <time datetime={p.publishedAt}>{p.publishedAt}</time></span>
+        {p.updatedAt && <span>{site.updatedLabel}: {p.updatedAt}</span>}
+        {p.readingMinutes && <span>{p.readingMinutes} {p.locale === 'vi' ? 'phút đọc' : 'min read'}</span>}
+        <span>{p.author}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      {p.coverImage && (
+        <figure class="media-card mb-24">
+          <img
+            src={`${base}${p.coverImage.replace(/^\/+/, '')}`}
+            alt={p.coverAlt || p.title}
+            width="1280"
+            height="720"
+            loading="eager"
+            decoding="async"
+          />
+          {p.coverAlt && <figcaption>{p.coverAlt}</figcaption>}
+        </figure>
+      )}
+
+      <div class="prose measure">
+        <slot />
+      </div>
+
+      {p.sourceName && (
+        <p class="mono fs-12 mt-24">
+          {p.locale === 'vi' ? 'Nguồn tham khảo' : 'Reference source'}:{' '}
+          {p.sourceUrl ? <a href={p.sourceUrl} rel="noopener noreferrer" target="_blank">{p.sourceName}</a> : p.sourceName}
+        </p>
+      )}
+
+      <div class="actions mt-24">
+        <a class="btn secondary" href={parentHref}>{p.locale === 'vi' ? `Quay lại ${parentLabel}` : `Back to ${parentLabel}`}</a>
+        <a class="btn" href={contactHref}>{p.locale === 'vi' ? 'Trao đổi với kỹ sư VISAKAI' : 'Discuss with VISAKAI engineers'}</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="attribution">
+      <span>{site.reviewedByLabel}: {p.technicalReviewer || p.author}</span>
+      <span>{site.updatedLabel}: {p.updatedAt || p.publishedAt}</span>
+    </div>
+  </div>
+</article>

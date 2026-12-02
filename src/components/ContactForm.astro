@@ -12,6 +12,7 @@ const f = site.form;
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const legalUrl = `${base}${locale}/legal/#privacy`;
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const recaptchaKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY || '';
 const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
 ---
 
@@ -24,9 +25,11 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
   data-endpoint={formEndpoint}
   data-mail={site.emailGeneral}
   data-locale={locale}
+  data-recaptcha-key={recaptchaKey || undefined}
   data-err-req={f.errRequired}
   data-err-email={f.errEmail}
   data-err-consent={f.errConsent}
+  data-err-captcha={f.errCaptcha}
   data-sending={f.sending}
   data-ok-title={f.okTitle}
   data-ok-body={f.okBody}
@@ -97,7 +100,14 @@ const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '';
     </label>
   </div>
 
-  {turnstileKey && (
+  {recaptchaKey && (
+    <div class="field full">
+      <div class="g-recaptcha" data-sitekey={recaptchaKey}></div>
+      <span class="field-err" id="cf-captcha-err"></span>
+    </div>
+  )}
+
+  {!recaptchaKey && turnstileKey && (
     <div class="field full">
       <div class="cf-turnstile" data-sitekey={turnstileKey}></div>
     </div>

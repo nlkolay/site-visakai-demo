@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import FeedIndex from '../../../components/FeedIndex.astro';
+
+const entries = (await getCollection('articles', ({ data }) => data.locale === 'en' && !data.draft))
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+---
+
+<Layout
+  locale="en"
+  slug="articles"
+  title="Technical Articles & Research | VISAKAI"
+  description="Engineering articles from VISAKAI covering SOC architecture, Vietnam PDPL 2026 compliance, post-quantum cryptography, and UAV systems."
+  breadcrumbLabel="Articles"
+  lastUpdated={entries[0]?.data.publishedAt || '2026-12-02'}
+>
+  <FeedIndex
+    locale="en"
+    kind="articles"
+    h1="Technical articles and research"
+    lead="Architecture notes, regulatory analyses, and field engineering articles reviewed by VISAKAI specialists."
+    items={entries.map((e) => e.data)}
+  />
+</Layout>

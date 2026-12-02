@@ -1,0 +1,101 @@
+---
+import siteEn from '../data/site.en.json';
+import siteVi from '../data/site.vi.json';
+
+export interface FeedItem {
+  slug: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  category: string;
+  coverImage?: string;
+  coverAlt?: string;
+  sourceName?: string;
+  readingMinutes?: number;
+}
+
+interface Props {
+  locale: 'en' | 'vi';
+  kind: 'news' | 'articles';
+  h1: string;
+  lead: string;
+  items: FeedItem[];
+}
+
+const { locale, kind, h1, lead, items } = Astro.props;
+const site = locale === 'vi' ? siteVi : siteEn;
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const hrefHome = `${base}${locale}/`;
+const hrefItem = (s: string) => `${base}${locale}/${kind}/${s}/`;
+
+const catLabels: Record<string, { en: string; vi: string }> = {
+  all: { en: 'All', vi: 'Tất cả' },
+  company: { en: 'Company', vi: 'Doanh nghiệp' },
+  cybersecurity: { en: 'Cybersecurity', vi: 'An ninh mạng' },
+  uav: { en: 'Unmanned Systems', vi: 'Hệ thống UAV' },
+  infrastructure: { en: 'Infrastructure', vi: 'Hạ tầng số' },
+  policy: { en: 'Policy & PDPL', vi: 'Chính sách & PDPL' },
+  market: { en: 'Market', vi: 'Thị trường' }
+};
+
+const activeCats = ['all', ...Array.from(new Set(items.map((i) => i.category)))];
+---
+
+<section class="hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label={locale === 'vi' ? 'Đường dẫn' : 'Breadcrumb'}>
+      <a href={hrefHome}>{site.homeLabel}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{kind === 'news' ? (locale === 'vi' ? 'Tin tức' : 'News') : (locale === 'vi' ? 'Bài viết' : 'Articles')}</span>
+    </nav>
+    <svg class="brand-bar-short" viewBox="0 0 128 3" aria-hidden="true"><rect width="128" height="3" fill="url(#vk-brand-grad)" /></svg>
+    <h1>{h1}</h1>
+    <p class="lead">{lead}</p>
+  </div>
+</section>
+
+<section class="sec surface">
+  <div class="wrap" data-feed-root>
+    {activeCats.length > 2 && (
+      <div class="filter-bar" role="group" aria-label={locale === 'vi' ? 'Lọc theo chuyên mục' : 'Filter by category'}>
+        {activeCats.map((c, idx) => (
+          <button type="button" class="chip-btn" data-feed-filter={c} aria-pressed={idx === 0 ? 'true' : 'false'}>
+            {catLabels[c]?.[locale] || c}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="grid-2 mt-24">
+      {items.map((it) => (
+        <article class="entry-item panel-item feed-card" data-feed-cat={it.category}>
+          {it.coverImage && (
+            <a class="feed-thumb" href={hrefItem(it.slug)}>
+              <img
+                src={`${base}${it.coverImage.replace(/^\/+/, '')}`}
+                alt={it.coverAlt || it.title}
+                width="1200"
+                height="675"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+          )}
+          <div class="feed-meta mono fs-12">
+            <span class="tag">{catLabels[it.category]?.[locale] || it.category}</span>
+            <time datetime={it.publishedAt}>{it.publishedAt}</time>
+            {it.readingMinutes && (
+              <span>{it.readingMinutes} {locale === 'vi' ? 'phút đọc' : 'min read'}</span>
+            )}
+          </div>
+          <h2><a href={hrefItem(it.slug)}>{it.title}</a></h2>
+          <p>{it.description}</p>
+          {it.sourceName && (
+            <p class="mono fs-12">{locale === 'vi' ? 'Nguồn' : 'Source'}: {it.sourceName}</p>
+          )}
+          <a href={hrefItem(it.slug)}>{locale === 'vi' ? 'Đọc chi tiết' : 'Read full brief'}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

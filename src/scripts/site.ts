@@ -1,9 +1,31 @@
-// VISAKAI minimal client script (< 5 KB minified).
+// VISAKAI minimal client script (< 8 KB minified).
 // Handles: Light/Dark/Auto theme toggle, mobile nav, HCMC GMT+7 clock,
-// project sector filter, IT product quote calculator, PDPL contact form.
+// project/feed filters, IT quote calculator, GA4 loader, Google reCAPTCHA + PDPL contact form.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const GA4_RE = /^G-[A-Z0-9]+$/i;
 const DARK_MQ = window.matchMedia('(prefers-color-scheme: dark)');
+
+// 0. Google Analytics 4 (zero inline scripts — strict CSP compliant)
+const ga4Id = (document.body?.dataset.ga4Id || '').trim();
+if (ga4Id && GA4_RE.test(ga4Id)) {
+  const w = window as unknown as { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
+  w.dataLayer = w.dataLayer || [];
+  w.gtag = function gtag(...args: unknown[]) {
+    w.dataLayer!.push(args);
+  };
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+  document.head.appendChild(s);
+  w.gtag('js', new Date());
+  w.gtag('config', ga4Id, { anonymize_ip: true, send_page_view: true });
+}
+
+const trackEvent = (name: string, params: Record<string, string>) => {
+  const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+  if (typeof w.gtag === 'function') w.gtag('event', name, params);
+};
 
 // 1. Light / Dark / Auto theme management
 const getSavedTheme = (): 'light' | 'dark' | 'auto' => {
@@ -17,11 +39,8 @@ const getSavedTheme = (): 'light' | 'dark' | 'auto' => {
 
 const applyTheme = (mode: 'light' | 'dark' | 'auto') => {
   const root = document.documentElement;
-  if (mode === 'auto') {
-    root.removeAttribute('data-theme');
-  } else {
-    root.setAttribute('data-theme', mode);
-  }
+  if (mode === 'auto') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', mode);
   const effDark = mode === 'dark' || (mode === 'auto' && DARK_MQ.matches);
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
     b.setAttribute('aria-pressed', String(effDark));
@@ -70,6 +89,20 @@ document.addEventListener('click', (e) => {
     });
     root.querySelectorAll<HTMLElement>('[data-case-sector]').forEach((card) => {
       const match = sec === 'all' || card.dataset.caseSector === sec;
+      card.classList.toggle('is-hidden', !match);
+    });
+    return;
+  }
+  const feedBtn = target.closest<HTMLButtonElement>('[data-feed-filter]');
+  if (feedBtn) {
+    const cat = feedBtn.dataset.feedFilter || 'all';
+    const root = feedBtn.closest('[data-feed-root]');
+    if (!root) return;
+    root.querySelectorAll<HTMLButtonElement>('[data-feed-filter]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b === feedBtn));
+    });
+    root.querySelectorAll<HTMLElement>('[data-feed-cat]').forEach((card) => {
+      const match = cat === 'all' || card.dataset.feedCat === cat;
       card.classList.toggle('is-hidden', !match);
     });
   }
@@ -127,9 +160,19 @@ if (calcRoot) {
   recalc();
 }
 
-// 5. Contact form (PDPL 2026 unbundled consent + API POST with timeout + mailto fallback)
+// 5. Contact form (PDPL 2026 unbundled consent + Google reCAPTCHA v2 + API POST + mailto fallback)
 const form = document.getElementById('contact-form') as HTMLFormElement | null;
 if (form) {
+  const recaptchaKey = (form.dataset.recaptchaKey || '').trim();
+  if (recaptchaKey) {
+    const rs = document.createElement('script');
+    rs.async = true;
+    rs.defer = true;
+    const hl = form.dataset.locale === 'vi' ? 'vi' : 'en';
+    rs.src = `https://www.google.com/recaptcha/api.js?hl=${hl}`;
+    document.head.appendChild(rs);
+  }
+
   const statusEl = document.getElementById('cf-status') as HTMLElement | null;
   const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 
@@ -186,11 +229,19 @@ if (form) {
     const consentInquiry = (document.getElementById('cf-consent-inquiry') as HTMLInputElement | null)?.checked === true;
     const consentMarketing = (document.getElementById('cf-consent-marketing') as HTMLInputElement | null)?.checked === true;
 
+    const grecaptchaObj = (window as unknown as { grecaptcha?: { getResponse: () => string; reset: () => void } }).grecaptcha;
+    const recaptchaToken = recaptchaKey
+      ? String(grecaptchaObj?.getResponse?.() || fd.get('g-recaptcha-response') || '').trim()
+      : '';
+
     setErr('cf-name-err', name ? '' : (form.dataset.errReq || 'Required'));
     setErr('cf-email-err', !email ? (form.dataset.errReq || 'Required') : (!EMAIL_RE.test(email) ? (form.dataset.errEmail || 'Invalid email') : ''));
     setErr('cf-consent-err', consentInquiry ? '' : (form.dataset.errConsent || 'Consent required'));
+    if (recaptchaKey) {
+      setErr('cf-captcha-err', recaptchaToken ? '' : (form.dataset.errCaptcha || 'Complete reCAPTCHA'));
+    }
 
-    if (!name || !EMAIL_RE.test(email) || !consentInquiry) return;
+    if (!name || !EMAIL_RE.test(email) || !consentInquiry || (recaptchaKey && !recaptchaToken)) return;
     if (hp) {
       renderStatus(true, form.dataset.okTitle || 'Received', form.dataset.okBody || '');
       return;
@@ -215,6 +266,7 @@ if (form) {
 
     const endpoint = form.dataset.endpoint || '';
     if (!endpoint) {
+      trackEvent('generate_lead', { method: 'mailto_fallback', locale: form.dataset.locale || 'en' });
       renderStatus(true, form.dataset.fbTitle || 'Prepare email', form.dataset.fbBody || '', summary, subject);
       return;
     }
@@ -242,13 +294,16 @@ if (form) {
           consent: {
             inquiry: consentInquiry,
             marketing: consentMarketing,
-            policy_version: '2026-12-01'
+            policy_version: '2026-12-02'
           },
+          recaptchaToken,
           turnstileToken
         })
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       form.reset();
+      grecaptchaObj?.reset?.();
+      trackEvent('generate_lead', { method: 'api', locale: form.dataset.locale || 'en' });
       renderStatus(true, form.dataset.okTitle || 'Received', form.dataset.okBody || '');
     } catch {
       renderStatus(false, form.dataset.fbTitle || 'Fallback', form.dataset.fbBody || '', summary, subject);

@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import FeedDetail from '../../../components/FeedDetail.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('articles', ({ data }) => data.locale === 'vi' && !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Layout
+  locale="vi"
+  slug={`articles/${d.slug}`}
+  title={`${d.title} | VISAKAI`}
+  description={d.description}
+  schemaType="TechArticle"
+  author={d.author}
+  datePublished={d.publishedAt}
+  lastUpdated={d.updatedAt || d.publishedAt}
+  breadcrumbLabel={d.title}
+  parentSlug="articles"
+  parentLabel="Bài viết"
+>
+  <FeedDetail
+    locale="vi"
+    kind="articles"
+    title={d.title}
+    description={d.description}
+    publishedAt={d.publishedAt}
+    updatedAt={d.updatedAt}
+    category={d.category}
+    author={d.author}
+    technicalReviewer={d.technicalReviewer}
+    readingMinutes={d.readingMinutes}
+    coverImage={d.coverImage}
+    coverAlt={d.coverAlt}
+    sourceName={d.sourceName}
+    sourceUrl={d.sourceUrl}
+  >
+    <Content />
+  </FeedDetail>
+</Layout>

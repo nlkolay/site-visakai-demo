@@ -55,3 +55,79 @@ content:
       - { name: lead, label: Đoạn mở đầu, type: text, required: true }
       - { name: author, label: Người rà soát kỹ thuật, type: string, required: true }
       - { name: lastUpdated, label: Ngày cập nhật (YYYY-MM-DD), type: string, required: true }
+
+  - name: news_en
+    label: News (English)
+    type: collection
+    path: src/content/news/en
+    format: yaml-frontmatter
+    fields:
+      - { name: locale, label: Locale, type: string, default: en }
+      - { name: slug, label: Slug (must match VI), type: string, required: true }
+      - { name: title, label: Title (10-80 chars), type: string, required: true }
+      - { name: description, label: Summary (50-170 chars), type: text, required: true }
+      - { name: publishedAt, label: Published (YYYY-MM-DD), type: string, required: true }
+      - { name: category, label: Category, type: select, options: { values: [company, cybersecurity, uav, infrastructure, policy, market] } }
+      - { name: workflowMode, label: Workflow Mode, type: select, options: { values: [original, translated_from_ru, vietnamese_copywrite] } }
+      - { name: sourceName, label: Source Name, type: string }
+      - { name: sourceUrl, label: Source URL, type: string }
+      - { name: coverImage, label: Cover Image (media/...), type: string }
+      - { name: coverAlt, label: Cover Alt, type: string }
+      - { name: draft, label: Draft, type: boolean, default: false }
+      - { name: body, label: Body, type: rich-text }
+
+  - name: news_vi
+    label: Tin tức (Tiếng Việt)
+    type: collection
+    path: src/content/news/vi
+    format: yaml-frontmatter
+    fields:
+      - { name: locale, label: Locale, type: string, default: vi }
+      - { name: slug, label: Slug (khớp bản EN), type: string, required: true }
+      - { name: title, label: Tiêu đề (10-80 ký tự), type: string, required: true }
+      - { name: description, label: Tóm tắt (50-170 ký tự), type: text, required: true }
+      - { name: publishedAt, label: Ngày đăng (YYYY-MM-DD), type: string, required: true }
+      - { name: category, label: Chuyên mục, type: select, options: { values: [company, cybersecurity, uav, infrastructure, policy, market] } }
+      - { name: workflowMode, label: Quy trình, type: select, options: { values: [original, translated_from_ru, vietnamese_copywrite] } }
+      - { name: sourceName, label: Tên nguồn, type: string }
+      - { name: sourceUrl, label: URL nguồn, type: string }
+      - { name: coverImage, label: Ảnh bìa (media/...), type: string }
+      - { name: coverAlt, label: Mô tả ảnh, type: string }
+      - { name: draft, label: Bản nháp, type: boolean, default: false }
+      - { name: body, label: Nội dung, type: rich-text }
+
+  - name: articles_en
+    label: Articles (English)
+    type: collection
+    path: src/content/articles/en
+    format: yaml-frontmatter
+    fields:
+      - { name: locale, label: Locale, type: string, default: en }
+      - { name: slug, label: Slug (must match VI), type: string, required: true }
+      - { name: title, label: Title (10-80 chars), type: string, required: true }
+      - { name: description, label: Summary (50-170 chars), type: text, required: true }
+      - { name: publishedAt, label: Published (YYYY-MM-DD), type: string, required: true }
+      - { name: category, label: Category, type: select, options: { values: [company, cybersecurity, uav, infrastructure, policy, market] } }
+      - { name: readingMinutes, label: Reading Minutes, type: number }
+      - { name: coverImage, label: Cover Image (media/...), type: string }
+      - { name: coverAlt, label: Cover Alt, type: string }
+      - { name: draft, label: Draft, type: boolean, default: false }
+      - { name: body, label: Body, type: rich-text }
+
+  - name: articles_vi
+    label: Bài viết (Tiếng Việt)
+    type: collection
+    path: src/content/articles/vi
+    format: yaml-frontmatter
+    fields:
+      - { name: locale, label: Locale, type: string, default: vi }
+      - { name: slug, label: Slug (khớp bản EN), type: string, required: true }
+      - { name: title, label: Tiêu đề (10-80 ký tự), type: string, required: true }
+      - { name: description, label: Tóm tắt (50-170 ký tự), type: text, required: true }
+      - { name: publishedAt, label: Ngày đăng (YYYY-MM-DD), type: string, required: true }
+      - { name: category, label: Chuyên mục, type: select, options: { values: [company, cybersecurity, uav, infrastructure, policy, market] } }
+      - { name: readingMinutes, label: Thời gian đọc (phút), type: number }
+      - { name: coverImage, label: Ảnh bìa (media/...), type: string }
+      - { name: coverAlt, label: Mô tả ảnh, type: string }
+      - { name: draft, label: Bản nháp, type: boolean, default: false }
+      - { name: body, label: Nội dung, type: rich-text }

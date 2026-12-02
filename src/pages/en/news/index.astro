@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../../layouts/Layout.astro';
+import FeedIndex from '../../../components/FeedIndex.astro';
+
+const entries = (await getCollection('news', ({ data }) => data.locale === 'en' && !data.draft))
+  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt));
+---
+
+<Layout
+  locale="en"
+  slug="news"
+  title="News & Briefings | VISAKAI"
+  description="Official VISAKAI announcements, cybersecurity briefs, UAV field exercises, and Vietnam digital infrastructure updates."
+  breadcrumbLabel="News"
+  lastUpdated={entries[0]?.data.publishedAt || '2026-12-02'}
+>
+  <FeedIndex
+    locale="en"
+    kind="news"
+    h1="News and briefings"
+    lead="Company updates, cybersecurity advisories, and regional technology briefs curated in English and Vietnamese."
+    items={entries.map((e) => e.data)}
+  />
+</Layout>

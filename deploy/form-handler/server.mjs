@@ -11,6 +11,7 @@ const PORT = Number(process.env.PORT || 8787);
 const HOST = process.env.HOST || '127.0.0.1';
 const DATA_DIR = process.env.DATA_DIR || '/var/lib/visakai-form-handler';
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || 'https://visak.ai';
+const RECAPTCHA_SECRET_KEY = process.env.RECAPTCHA_SECRET_KEY || '';
 const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY || '';
 const FORWARD_WEBHOOK_URL = process.env.FORWARD_WEBHOOK_URL || '';
 const FORWARD_WEBHOOK_TOKEN = process.env.FORWARD_WEBHOOK_TOKEN || '';
@@ -80,7 +81,15 @@ http.createServer(async (req, res) => {
     return sendJson(res, 422, { error: 'Validation failed' }, origin);
   }
 
-  if (TURNSTILE_SECRET_KEY) {
+  if (RECAPTCHA_SECRET_KEY) {
+    const vr = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({ secret: RECAPTCHA_SECRET_KEY, response: String(data.recaptchaToken || ''), remoteip: ip })
+    });
+    const vj = await vr.json();
+    if (!vj.success) return sendJson(res, 403, { error: 'reCAPTCHA failed' }, origin);
+  } else if (TURNSTILE_SECRET_KEY) {
     const vr = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },

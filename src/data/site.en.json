@@ -120,6 +120,14 @@
           "slug": "projects"
         },
         {
+          "label": "News",
+          "slug": "news"
+        },
+        {
+          "label": "Articles",
+          "slug": "articles"
+        },
+        {
           "label": "Contact",
           "slug": "contact"
         },
@@ -186,7 +194,8 @@
     "fallbackBody": "Direct API submission is disabled in this static preview. Open your mail client or copy the structured request below and send it to contact@visak.ai.",
     "openMail": "Open in mail client",
     "copyText": "Copy request text",
-    "copied": "Copied"
+    "copied": "Copied",
+    "errCaptcha": "Please complete the reCAPTCHA verification."
   },
   "quote": {
     "heading": "Indicative annual estimate (VND, excl. VAT)",

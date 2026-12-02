@@ -7,7 +7,8 @@ interface Props {
   slug: string;
   title: string;
   description: string;
-  schemaType?: 'WebPage' | 'Service' | 'TechArticle' | 'AboutPage' | 'ContactPage';
+  schemaType?: 'WebPage' | 'Service' | 'TechArticle' | 'NewsArticle' | 'AboutPage' | 'ContactPage';
+  datePublished?: string;
   author?: string;
   lastUpdated?: string;
   breadcrumbLabel?: string;
@@ -24,7 +25,8 @@ const {
   description,
   schemaType = 'WebPage',
   author = 'VISAKAI Engineering Team',
-  lastUpdated = '2026-12-01',
+  datePublished,
+  lastUpdated = '2026-12-02',
   breadcrumbLabel,
   parentSlug,
   parentLabel,
@@ -121,6 +123,7 @@ const pageNode: Record<string, unknown> = {
   description,
   inLanguage: locale,
   isPartOf: { '@id': `${origin}${base}#website` },
+  ...(datePublished ? { datePublished, headline: title, publisher: { '@id': `${origin}${base}#organization` } } : {}),
   dateModified: lastUpdated,
   author: {
     '@type': 'Organization',

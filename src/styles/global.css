@@ -645,3 +645,16 @@ dl.kv.kv-single dd { border-top: 0; padding-top: 0; padding-bottom: 12px; overfl
 @media (max-width: 780px) {
   .media-grid, .footer-offices { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* News & Articles Feed and Prose */
+.feed-card { display: flex; flex-direction: column; gap: 10px; }
+.feed-card h2 { font-size: 1.2rem; line-height: 1.35; margin: 0; }
+.feed-card h2 a { color: var(--text-primary); text-decoration: none; }
+.feed-card h2 a:hover { color: var(--accent-primary); }
+.feed-thumb { display: block; border-radius: var(--radius-control); overflow: hidden; border: 1px solid var(--border-hairline); background: var(--vk-ink-deep); }
+.feed-thumb img { width: 100%; height: auto; display: block; object-fit: contain; }
+.feed-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--text-muted); }
+.mb-24 { margin-bottom: 24px; }
+.prose h2 { margin-top: 28px; margin-bottom: 10px; font-size: 1.35rem; }
+.prose p, .prose li { line-height: 1.7; margin-bottom: 14px; }
+.prose code { font-family: var(--font-mono); font-size: 0.9em; padding: 1px 5px; border: 1px solid var(--border-hairline); border-radius: 3px; }

@@ -121,6 +121,14 @@
           "slug": "projects"
         },
         {
+          "label": "Tin tức",
+          "slug": "news"
+        },
+        {
+          "label": "Bài viết",
+          "slug": "articles"
+        },
+        {
           "label": "Liên hệ",
           "slug": "contact"
         },
@@ -187,7 +195,8 @@
     "fallbackBody": "Chế độ gửi API trực tiếp chưa bật trên bản xem trước tĩnh này. Mở ứng dụng email hoặc sao chép nội dung bên dưới và gửi tới contact@visak.ai.",
     "openMail": "Mở ứng dụng email",
     "copyText": "Sao chép nội dung",
-    "copied": "Đã sao chép"
+    "copied": "Đã sao chép",
+    "errCaptcha": "Vui lòng hoàn thành xác minh reCAPTCHA."
   },
   "quote": {
     "heading": "Ước tính chi phí hàng năm (VNĐ, chưa gồm VAT)",

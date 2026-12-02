@@ -61,4 +61,45 @@ const pages = defineCollection({
   })
 });
 
-export const collections = { pages };
+const feedBase = {
+  locale: z.enum(['en', 'vi']),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  title: z.string().min(10).max(58),
+  description: z.string().min(50).max(170),
+  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  updatedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  category: z.enum(['company', 'cybersecurity', 'uav', 'infrastructure', 'policy', 'market']),
+  tags: z.array(z.string()).default([]),
+  sourceName: z.string().optional(),
+  sourceUrl: z.string().url().optional(),
+  sourceLang: z.enum(['ru', 'vi', 'en']).optional(),
+  workflowMode: z.enum(['translated_from_ru', 'vietnamese_copywrite', 'original']).default('original'),
+  coverImage: z.string().optional(),
+  coverAlt: z.string().optional(),
+  author: z.string().default('VISAKAI Editorial Team'),
+  draft: z.boolean().default(false)
+};
+
+const news = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/news',
+    generateId: ({ entry }) => entry.replace(/\.md$/, '')
+  }),
+  schema: z.object(feedBase)
+});
+
+const articles = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/articles',
+    generateId: ({ entry }) => entry.replace(/\.md$/, '')
+  }),
+  schema: z.object({
+    ...feedBase,
+    readingMinutes: z.number().int().min(1).max(60).optional(),
+    technicalReviewer: z.string().default('VISAKAI Engineering Team')
+  })
+});
+
+export const collections = { pages, news, articles };

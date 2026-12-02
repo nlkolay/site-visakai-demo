@@ -1,0 +1,80 @@
+# VISAKAI Automated Content Pipeline — Source Registry
+# Read by an independent AI agent to ingest, translate (RU -> EN + VI),
+# or copywrite (VI -> VI + EN) news and technical articles.
+
+pipeline_version: "1.0"
+default_author_en: "VISAKAI Editorial Team"
+default_author_vi: "Ban Biên tập VISAKAI"
+default_reviewer_en: "VISAKAI Engineering Team"
+default_reviewer_vi: "Đội ngũ Kỹ thuật VISAKAI"
+
+# Target Astro content directories (EN & VI slugs MUST ALWAYS MATCH 1:1)
+targets:
+  news_en: "src/content/news/en"
+  news_vi: "src/content/news/vi"
+  articles_en: "src/content/articles/en"
+  articles_vi: "src/content/articles/vi"
+
+# Workflow A: Russian-language sources -> translate & adapt to BOTH EN and VI
+# IMPORTANT: Never publish Russian text or advertise `ru` locale anywhere on the site.
+russian_sources:
+  - id: ru-placeholder-cybersec
+    name: "Add Russian cybersecurity / SOC / PQC source (RSS, Telegram, or web URL)"
+    url: "https://example.com/replace-with-real-ru-source"
+    enabled: false
+    target_collection: "articles"
+    default_category: "cybersecurity"
+    workflow_mode: "translated_from_ru"
+    notes: "Translate faithfully into neutral technical EN and natural Vietnamese (VI). Remove any Russian-only geopolitical framing or idioms."
+
+  - id: ru-placeholder-uav
+    name: "Add Russian UAV / industrial tech source"
+    url: "https://example.com/replace-with-real-ru-uav-source"
+    enabled: false
+    target_collection: "news"
+    default_category: "uav"
+    workflow_mode: "translated_from_ru"
+
+# Workflow B: Vietnamese-language sources -> original Vietnamese copywriting (no verbatim plagiarism) + EN adaptation
+vietnamese_sources:
+  - id: vn-vasa
+    name: "VASA (Vietnam Aerospace / UAV)"
+    url: "https://vasa.com.vn/"
+    enabled: true
+    target_collection: "news"
+    default_category: "uav"
+    workflow_mode: "vietnamese_copywrite"
+    notes: "Rewrite cleanly in VISAKAI editorial Vietnamese voice, cite sourceName + sourceUrl, then produce paired EN edition with identical slug."
+
+  - id: vn-hanotex
+    name: "Hanotex (Hanoi Technology Exchange)"
+    url: "https://hanotex.vn/"
+    enabled: true
+    target_collection: "news"
+    default_category: "company"
+    workflow_mode: "vietnamese_copywrite"
+
+  - id: vn-mic-cyber
+    name: "Add Vietnamese cybersecurity / NCSC / PDPL regulatory feed"
+    url: "https://example.com/replace-with-real-vn-cyber-source"
+    enabled: false
+    target_collection: "news"
+    default_category: "policy"
+    workflow_mode: "vietnamese_copywrite"
+
+editorial_rules:
+  require_en_vi_slug_parity: true
+  forbid_cyrillic_in_output: true
+  forbid_ai_cliches:
+    - "cutting-edge"
+    - "next-generation"
+    - "world-class"
+    - "delve"
+    - "game-changer"
+    - "revolutionary"
+    - "holistic"
+    - "synergistic"
+  forbid_flags_and_faces_in_media: true
+  require_source_attribution_for_external: true
+  max_title_chars: 55
+  description_chars: [50, 170]
