@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Trang chủ",
   "schemaType": "WebPage",
   "author": "Đội ngũ Kỹ thuật VISAKAI",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Trao đổi về dự án",
     "href": "contact"
@@ -91,45 +91,80 @@
       "lead": "Năm sản phẩm phần mềm hạ tầng do VISAKAI sở hữu quyền, có giao diện, tài liệu kỹ thuật và hỗ trợ bằng tiếng Việt.",
       "table": {
         "headers": [
-          "Sản phẩm",
-          "Chức năng chính",
-          "Thông số kỹ thuật",
-          "Đơn giá tham khảo (VNĐ/tháng)"
+          "Sản phẩm / Dịch vụ",
+          "Mô hình triển khai",
+          "Quy mô kiểm chứng",
+          "Đơn giá tham khảo (VNĐ)"
         ],
         "rows": [
           [
             "VISAKAI Virt",
-            "Ảo hóa Hypervisor loại 1",
+            "Hypervisor loại 1, HA, đã gồm triển khai từ xa",
             "Tối đa 255 vCPU/VM, cụm 256 máy chủ",
-            "Từ 250.000 / lõi vật lý"
+            "650.000.000 / socket / năm"
           ],
           [
-            "VISAKAI Storage",
-            "Lưu trữ phân tán khối/tệp/đối tượng",
-            "iSCSI, NFS, SMB, S3; mở rộng cấp exabyte",
-            "Từ 290.000 / TB"
-          ],
-          [
-            "VISAKAI VDI",
-            "Máy trạm ảo tập trung",
-            "Giao thức hiển thị riêng, hỗ trợ GPU 3D",
-            "Từ 690.000 / người dùng"
+            "Triển khai tại chỗ",
+            "Cử chuyên gia cấu hình và bàn giao trực tiếp",
+            "Tùy chọn triển khai on-premises",
+            "100.000.000"
           ],
           [
             "VISAKAI Mail",
-            "Thư điện tử và lịch doanh nghiệp",
-            "Mã hóa PKI, cụm tới 1 triệu người dùng",
-            "Từ 150.000 / người dùng"
+            "Thư doanh nghiệp, lịch, mã hóa PKI & DLP",
+            "Quy mô trên 50.000 hộp thư",
+            "1.600.000 / người dùng / năm"
+          ],
+          [
+            "VISAKAI Storage",
+            "Khối (iSCSI), tệp (NFS/SMB), đối tượng (S3)",
+            "Mở rộng tới 1 exabyte, nhân bản 3 bản",
+            "290.000 / TB / tháng"
+          ],
+          [
+            "VISAKAI VDI",
+            "Máy trạm ảo tăng tốc đồ họa 3D/GPU",
+            "Hơn 9.000 người dùng VDI đồng thời",
+            "690.000 / người dùng / tháng"
           ],
           [
             "VISAKAI Link",
-            "Nhắn tin và họp trực tuyến bảo mật",
-            "Triển khai tại chỗ, nhật ký kiểm toán",
-            "Từ 290.000 / người dùng"
+            "Nhắn tin, gọi thoại, họp video nội bộ",
+            "Lưu nhật ký kiểm toán đầy đủ",
+            "290.000 / người dùng / tháng"
           ]
         ]
       },
-      "assetNote": "Bổ sung ảnh thực tế lễ khai trương Văn phòng Hà Nội tại Hanotex (07/2026) và ảnh giao diện SOC đã ẩn danh (xem MISSING_ASSETS.md)."
+      "gallery": [
+        {
+          "src": "media/visakai-hanotex-hanoi-office-2026.webp",
+          "alt": "Sân khấu khai trương Văn phòng Đại diện VISAKAI Hà Nội tại Hanotex",
+          "caption": "Khai trương Văn phòng Đại diện Hà Nội tại Hanotex",
+          "width": 1376,
+          "height": 768
+        },
+        {
+          "src": "media/visakai-l1-support-openspace.webp",
+          "alt": "Không gian làm việc kỹ sư hỗ trợ L1 với trạm máy tính và màn hình giám sát",
+          "caption": "Không gian làm việc kỹ sư hỗ trợ L1",
+          "width": 1200,
+          "height": 896
+        },
+        {
+          "src": "media/visakai-partner-briefing-2026.webp",
+          "alt": "Trình bày kiến trúc sản phẩm mới của VISAKAI cho đối tác trên màn hình 4K",
+          "caption": "Giới thiệu sản phẩm mới cho đối tác",
+          "width": 1264,
+          "height": 848
+        },
+        {
+          "src": "media/visakai-main-conference-hall.webp",
+          "alt": "Phòng hội nghị chính với màn hình bản đồ trung tâm Đông Nam Á",
+          "caption": "Phòng hội nghị chính",
+          "width": 1264,
+          "height": 848
+        }
+      ]
     },
     {
       "id": "projects-preview",

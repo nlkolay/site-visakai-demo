@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Dự án",
   "schemaType": "WebPage",
   "author": "Văn phòng Triển khai VISAKAI",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Trao đổi dự án tương tự",
     "href": "contact"
@@ -46,7 +46,22 @@
           "body": "Triển khai quy trình chấm điểm rủi ro đối tác tự động giúp giảm 40% khối lượng rà soát thủ công."
         }
       ],
-      "assetNote": "Bổ sung sơ đồ kiến trúc ẩn danh hoặc ảnh công trình được phép công bố cho từng dự án (xem MISSING_ASSETS.md)."
+      "gallery": [
+        {
+          "src": "media/visakai-long-an-hq-aerial.webp",
+          "alt": "Ảnh chụp từ trên cao khu vận hành VISAKAI tại Cảng Quốc tế Long An",
+          "caption": "Khu vận hành VISAKAI tại Cảng Quốc tế Long An",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "media/visakai-long-an-port-infrastructure.webp",
+          "alt": "Ảnh chụp từ trên cao cầu cảng và hệ thống cẩu tại Cảng Quốc tế Long An",
+          "caption": "Hạ tầng trọng yếu tại Cảng Quốc tế Long An",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     }
   ]
 }

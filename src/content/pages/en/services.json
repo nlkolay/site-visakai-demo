@@ -8,7 +8,7 @@
   "breadcrumbLabel": "IT Products",
   "schemaType": "Service",
   "author": "VISAKAI Product Engineering",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Estimate budget below",
     "href": "#quote"
@@ -19,44 +19,50 @@
       "heading": "Product specifications and pricing",
       "surface": "surface",
       "layout": "table",
-      "lead": "Indicative prices in VND per month (excluding VAT, annual billing).",
+      "lead": "Indicative licensing prices in VND (excluding VAT). VISAKAI Virt includes remote commissioning; onsite specialist commissioning is 100,000,000 VND.",
       "table": {
         "headers": [
-          "Product",
+          "Product / Service",
           "Core Capabilities",
-          "Scale Reference",
-          "Price (VND/mo)"
+          "Scale & Terms",
+          "Price (VND)"
         ],
         "rows": [
           [
             "VISAKAI Virt",
             "Type 1 hypervisor, HA, live migration, 5–10 min node deploy",
-            "Up to 255 vCPUs/VM, 256 nodes/cluster",
-            "250,000 / core"
+            "Up to 255 vCPUs/VM, 256 nodes/cluster; remote commissioning included",
+            "650,000,000 / socket / year"
+          ],
+          [
+            "Onsite Commissioning",
+            "On-site deployment, cluster tuning, and handover by VISAKAI engineers",
+            "Optional specialist dispatch for on-premises installations",
+            "100,000,000"
+          ],
+          [
+            "VISAKAI Mail",
+            "Mail, calendars, tasks, address books, PKI encryption & DLP",
+            "Clusters up to 1,000,000 active users (volume tier > 50,000 mailboxes)",
+            "1,600,000 / user / year"
           ],
           [
             "VISAKAI Storage",
             "Block (iSCSI), file (NFS/SMB), object (S3), online expansion",
             "Scales up to 1 exabyte, 3x replication",
-            "290,000 / TB"
+            "290,000 / TB / mo"
           ],
           [
             "VISAKAI VDI",
             "Proprietary desktop protocol, 3D/GPU acceleration, web & OS clients",
             "9,000+ healthcare VDI users under single control",
-            "690,000 / user"
-          ],
-          [
-            "VISAKAI Mail",
-            "Mail, calendars, tasks, address books, PKI encryption & DLP",
-            "Clusters up to 1,000,000 active users",
-            "150,000 / user"
+            "690,000 / user / mo"
           ],
           [
             "VISAKAI Link",
             "Enterprise chat, voice, HD video meetings, screen sharing",
             "On-premises cluster with full audit log",
-            "290,000 / user"
+            "290,000 / user / mo"
           ]
         ]
       }
@@ -66,7 +72,7 @@
       "heading": "Interactive budget estimator",
       "surface": "canvas",
       "layout": "quote",
-      "lead": "Select products and target quantities to calculate an indicative monthly licensing estimate."
+      "lead": "Select products and target quantities to calculate an indicative annual licensing estimate in VND."
     }
   ]
 }

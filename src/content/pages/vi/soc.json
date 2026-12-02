@@ -10,7 +10,7 @@
   "parentLabel": "An ninh mạng",
   "schemaType": "Service",
   "author": "Nhóm Kiến trúc SOC VISAKAI",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Lập kế hoạch SOC",
     "href": "contact"
@@ -48,7 +48,23 @@
             "Tổ chức chưa có đội ngũ L1–L3 riêng"
           ]
         ]
-      }
+      },
+      "gallery": [
+        {
+          "src": "media/visakai-soc-wall-dashboard.webp",
+          "alt": "Màn hình 4K phân tích dữ liệu tại phòng điều hành VISAKAI SOC",
+          "caption": "Màn hình phân tích trung tâm điều hành SOC",
+          "width": 1360,
+          "height": 763
+        },
+        {
+          "src": "media/visakai-soc-wall-threatmap.webp",
+          "alt": "Màn hình bản đồ giám sát mối đe dọa trực tiếp TP. Hồ Chí Minh",
+          "caption": "Màn hình giám sát mối đe dọa trực tiếp TP. Hồ Chí Minh",
+          "width": 1360,
+          "height": 764
+        }
+      ]
     },
     {
       "id": "stages",

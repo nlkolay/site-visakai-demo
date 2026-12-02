@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Projects",
   "schemaType": "WebPage",
   "author": "VISAKAI Delivery Office",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Discuss a similar project",
     "href": "contact"
@@ -46,7 +46,22 @@
           "body": "Deployed an automated counterparty risk scoring workflow that reduced manual compliance review workload by 40%."
         }
       ],
-      "assetNote": "Add approved anonymized architecture diagrams or site photos for each case where client NDA permits (see MISSING_ASSETS.md)."
+      "gallery": [
+        {
+          "src": "media/visakai-long-an-hq-aerial.webp",
+          "alt": "Aerial view of VISAKAI operations wing at Long An International Port",
+          "caption": "VISAKAI operations wing at Long An International Port",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "media/visakai-long-an-port-infrastructure.webp",
+          "alt": "Aerial view of Long An International Port maritime cranes and berth",
+          "caption": "Long An International Port critical infrastructure",
+          "width": 1280,
+          "height": 720
+        }
+      ]
     }
   ]
 }

@@ -10,7 +10,7 @@
   "parentLabel": "Cybersecurity",
   "schemaType": "TechArticle",
   "author": "VISAKAI Platform Engineering",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Discuss a pilot",
     "href": "contact"
@@ -50,7 +50,37 @@
             "Audit trails and statutory reporting templates"
           ]
         ]
-      }
+      },
+      "gallery": [
+        {
+          "src": "media/visakai-soar-incident-screen.webp",
+          "alt": "VISAKAI SOAR incident #10631 attack route graph and response timeline",
+          "caption": "VISAKAI SOAR — Incident #10631 attack route and automated containment",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "src": "media/visakai-soc-analytical-screen.webp",
+          "alt": "VISAKAI SOC analytical telemetry dashboard showing 100k EPS breakdown",
+          "caption": "VISAKAI SOC — Analytical telemetry dashboard",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "src": "media/visakai-soc-operational-screen.webp",
+          "alt": "VISAKAI SOC operational dashboard with SLA queue and 94.6% Auto-SOAR rate",
+          "caption": "VISAKAI SOC — Operational SLA queue and auto-mitigation",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "src": "media/visakai-soc-globe-screen.webp",
+          "alt": "VISAKAI SOC regional cyber threat map for Vietnam and Southeast Asia",
+          "caption": "VISAKAI SOC — Regional cyber threat map",
+          "width": 1024,
+          "height": 576
+        }
+      ]
     },
     {
       "id": "integrations",
@@ -70,8 +100,7 @@
       "paragraphs": [
         "A typical pilot connects 2 to 4 priority event sources (such as NGFW, EDR, and Active Directory), normalizes telemetry, and verifies automated containment playbooks under your approval rules.",
         "All logs and incident artifacts stay inside your data center or designated Vietnamese hosting environment."
-      ],
-      "assetNote": "Upload anonymized screenshot of VISAKAI SOAR incident card and playbook editor (see MISSING_ASSETS.md)."
+      ]
     }
   ]
 }

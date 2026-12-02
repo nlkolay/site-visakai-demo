@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Unmanned Systems",
   "schemaType": "Service",
   "author": "VISAKAI Unmanned Systems Division",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Request technical catalog",
     "href": "contact"
@@ -24,7 +24,29 @@
         "The exercises validated autonomous target acquisition, high-speed interception trajectories, and encrypted telemetry between the airframes and ground control stations.",
         "Public reporting of the joint VASA–VISAKAI drills was published by Nhân Dân, VASA, and Báo Mới."
       ],
-      "assetNote": "Upload verified field photography from the July 2026 VASA–VISAKAI X1/X2/X3 UAV exercises (see MISSING_ASSETS.md)."
+      "gallery": [
+        {
+          "src": "media/visakai-uav-multirotor-platform.webp",
+          "alt": "VISAKAI multi-rotor UAV platform with ground control console",
+          "caption": "Multi-rotor UAV platform and ground control station",
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "media/visakai-uav-tactical-lineup.webp",
+          "alt": "Tactical UAV and interceptor display lineup",
+          "caption": "Tactical UAV and interceptor lineup",
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "media/visakai-uav-heavy-lift-system.webp",
+          "alt": "Heavy-lift multi-rotor UAV mounted on transport case",
+          "caption": "Heavy-lift UAV system",
+          "width": 1400,
+          "height": 933
+        }
+      ]
     },
     {
       "id": "loop",

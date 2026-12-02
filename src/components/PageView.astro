@@ -172,12 +172,14 @@ const hrefOf = (s: string) => {
                 <dd class="mono">{site.taxId}</dd>
                 <dt>{d.locale === 'vi' ? 'Ngày hoạt động' : 'Active since'}</dt>
                 <dd class="mono">{site.foundingDate}</dd>
-                <dt>{d.locale === 'vi' ? 'Trụ sở đăng ký' : 'Registered address'}</dt>
+                <dt>{d.locale === 'vi' ? 'Trụ sở đăng ký' : 'Registered Office'}</dt>
                 <dd lang="vi">{site.hcmcRegistered}</dd>
-                <dt>{d.locale === 'vi' ? 'Văn phòng TP. Hồ Chí Minh' : 'Ho Chi Minh City office'}</dt>
-                <dd>{site.hcmcOffice}</dd>
-                <dt>{d.locale === 'vi' ? 'Văn phòng đại diện Hà Nội' : 'Hanoi representative office'}</dt>
-                <dd>{site.hanoiOffice}</dd>
+                <dt>{d.locale === 'vi' ? 'Trụ sở chính Visakai' : 'Visakai Headquarters'}</dt>
+                <dd>{site.hqOffice}</dd>
+                <dt>{d.locale === 'vi' ? 'Văn phòng Chi nhánh phía Nam' : 'Southern Branch Office'}</dt>
+                <dd>{site.southernOffice}</dd>
+                <dt>{d.locale === 'vi' ? 'Văn phòng Chi nhánh phía Bắc' : 'Northern Branch Office'}</dt>
+                <dd>{site.northernOffice}</dd>
                 <dt>{d.locale === 'vi' ? 'Liên hệ bảo vệ dữ liệu (DPO)' : 'Data Protection / Legal'}</dt>
                 <dd><a href={`mailto:${site.emailLegal}`}>{site.emailLegal}</a></dd>
                 <dt>{d.locale === 'vi' ? 'Báo cáo lỗ hổng bảo mật' : 'Security disclosure'}</dt>
@@ -193,10 +195,12 @@ const hrefOf = (s: string) => {
                     <dd><a href={`mailto:${site.emailGeneral}`}>{site.emailGeneral}</a></dd>
                     <dt>{d.locale === 'vi' ? 'Pháp lý & PDPL 2026' : 'Legal & PDPL 2026'}</dt>
                     <dd><a href={`mailto:${site.emailLegal}`}>{site.emailLegal}</a></dd>
-                    <dt>{d.locale === 'vi' ? 'Văn phòng TP. Hồ Chí Minh' : 'Ho Chi Minh City office'}</dt>
-                    <dd>{site.hcmcOffice}</dd>
-                    <dt>{d.locale === 'vi' ? 'Văn phòng Hà Nội' : 'Hanoi office'}</dt>
-                    <dd>{site.hanoiOffice}</dd>
+                    <dt>{d.locale === 'vi' ? 'Trụ sở chính Visakai' : 'Visakai Headquarters'}</dt>
+                    <dd>{site.hqOffice}</dd>
+                    <dt>{d.locale === 'vi' ? 'Văn phòng Chi nhánh phía Nam' : 'Southern Branch Office'}</dt>
+                    <dd>{site.southernOffice}</dd>
+                    <dt>{d.locale === 'vi' ? 'Văn phòng Chi nhánh phía Bắc' : 'Northern Branch Office'}</dt>
+                    <dd>{site.northernOffice}</dd>
                   </dl>
                 </div>
                 <ContactForm locale={d.locale} />
@@ -212,6 +216,24 @@ const hrefOf = (s: string) => {
         )}
 
         {sec.diagram && <Diagram kind={sec.diagram} locale={d.locale} caption={sec.diagramCaption} />}
+
+        {sec.gallery && sec.gallery.length > 0 && (
+          <div class={sec.gallery.length === 1 ? 'media-grid media-single mt-24' : 'media-grid mt-24'}>
+            {sec.gallery.map((img) => (
+              <figure class="media-card">
+                <img
+                  src={`${base}${img.src.replace(/^\/+/, '')}`}
+                  alt={img.alt}
+                  width={img.width || 1280}
+                  height={img.height || 720}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>{img.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
 
         {sec.assetNote && (
           <>

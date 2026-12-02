@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Home",
   "schemaType": "WebPage",
   "author": "VISAKAI Engineering Team",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Discuss a project",
     "href": "contact"
@@ -91,45 +91,80 @@
       "lead": "Five enterprise infrastructure products owned and supported by VISAKAI with Vietnamese documentation and local engineering support.",
       "table": {
         "headers": [
-          "Product",
-          "Function",
-          "Key Specification",
-          "Indicative Price (VND/mo)"
+          "Product / Service",
+          "Deployment Model",
+          "Scale Reference",
+          "Indicative Price (VND)"
         ],
         "rows": [
           [
             "VISAKAI Virt",
-            "Type 1 hypervisor & cluster stack",
+            "Type 1 hypervisor, HA, remote commissioning included",
             "Up to 255 vCPUs/VM, 256 nodes/cluster",
-            "From 250,000 / core"
+            "650,000,000 / socket / year"
           ],
           [
-            "VISAKAI Storage",
-            "Block, file & object SDS",
-            "iSCSI, NFS, SMB, S3; scales to exabyte class",
-            "From 290,000 / TB"
-          ],
-          [
-            "VISAKAI VDI",
-            "Virtual desktop delivery",
-            "Proprietary display protocol, GPU acceleration",
-            "From 690,000 / user"
+            "Onsite Commissioning",
+            "Specialist dispatch & on-site cluster handover",
+            "Optional on-premises commissioning",
+            "100,000,000"
           ],
           [
             "VISAKAI Mail",
-            "Enterprise messaging & calendars",
-            "PKI encryption, clusters up to 1M users",
-            "From 150,000 / user"
+            "Enterprise mail, calendar, PKI & DLP",
+            "Volume tier (> 50,000 mailboxes)",
+            "1,600,000 / user / year"
+          ],
+          [
+            "VISAKAI Storage",
+            "Block (iSCSI), file (NFS/SMB), object (S3)",
+            "Up to 1 exabyte, 3x replication",
+            "290,000 / TB / mo"
+          ],
+          [
+            "VISAKAI VDI",
+            "Virtual desktops with 3D/GPU acceleration",
+            "9,000+ concurrent VDI users",
+            "690,000 / user / mo"
           ],
           [
             "VISAKAI Link",
-            "Encrypted chat & video meetings",
-            "On-premises deployment, role-based audit",
-            "From 290,000 / user"
+            "On-premises chat, voice, HD video",
+            "Full audit logging",
+            "290,000 / user / mo"
           ]
         ]
       },
-      "assetNote": "Upload real photography of VISAKAI Hanoi Hanotex office opening (July 2026) and anonymized SOC dashboard screen (see MISSING_ASSETS.md)."
+      "gallery": [
+        {
+          "src": "media/visakai-hanotex-hanoi-office-2026.webp",
+          "alt": "VISAKAI Hanoi Representative Office opening stage at Hanotex",
+          "caption": "Hanoi Representative Office opening at Hanotex",
+          "width": 1376,
+          "height": 768
+        },
+        {
+          "src": "media/visakai-l1-support-openspace.webp",
+          "alt": "VISAKAI L1 support engineering workspace with workstations and telemetry display",
+          "caption": "L1 support engineering workspace",
+          "width": 1200,
+          "height": 896
+        },
+        {
+          "src": "media/visakai-partner-briefing-2026.webp",
+          "alt": "Technical briefing of VISAKAI architecture to partners on 4K display",
+          "caption": "New product briefing for partners",
+          "width": 1264,
+          "height": 848
+        },
+        {
+          "src": "media/visakai-main-conference-hall.webp",
+          "alt": "VISAKAI main conference hall with Southeast Asia Hub display",
+          "caption": "Main conference hall",
+          "width": 1264,
+          "height": 848
+        }
+      ]
     },
     {
       "id": "projects-preview",

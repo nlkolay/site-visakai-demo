@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Hệ thống UAV",
   "schemaType": "Service",
   "author": "Khối Hệ thống Không người lái VISAKAI",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Yêu cầu tài liệu kỹ thuật",
     "href": "contact"
@@ -24,7 +24,29 @@
         "Đợt thử nghiệm đã kiểm chứng khả năng bám bắt mục tiêu tự động, quỹ đạo đánh chặn tốc độ cao và kênh truyền đo xa mã hóa giữa thiết bị bay với trạm điều khiển mặt đất.",
         "Kết quả phối hợp giữa VASA và VISAKAI được đăng tải trên Báo Nhân Dân, cổng thông tin VASA và Báo Mới."
       ],
-      "assetNote": "Bổ sung ảnh thực địa đợt thử nghiệm UAV X1/X2/X3 cùng VASA tháng 07/2026 (xem MISSING_ASSETS.md)."
+      "gallery": [
+        {
+          "src": "media/visakai-uav-multirotor-platform.webp",
+          "alt": "Nền tảng UAV đa cánh quạt VISAKAI cùng trạm điều khiển mặt đất",
+          "caption": "Nền tảng UAV đa cánh quạt và trạm điều khiển mặt đất",
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "media/visakai-uav-tactical-lineup.webp",
+          "alt": "Dòng UAV chiến thuật và đánh chặn trưng bày thực tế",
+          "caption": "Dòng UAV chiến thuật và đánh chặn",
+          "width": 1400,
+          "height": 933
+        },
+        {
+          "src": "media/visakai-uav-heavy-lift-system.webp",
+          "alt": "Hệ thống UAV tải trọng nặng đặt trên hộp vận chuyển chuyên dụng",
+          "caption": "Hệ thống UAV tải trọng nặng",
+          "width": 1400,
+          "height": 933
+        }
+      ]
     },
     {
       "id": "loop",

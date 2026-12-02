@@ -10,9 +10,9 @@
   "emailLegal": "info@visak.ai",
   "emailSecurity": "security@visak.ai",
   "zaloUrl": "",
-  "hcmcRegistered": "Số 424/11A, đường Lê Hồng Phong, Khu 4, Phường Phú Lợi, TP. Hồ Chí Minh, Việt Nam",
-  "hcmcOffice": "8th floor, 2Bis Nguyen Thi Minh Khai, Ho Chi Minh City",
-  "hanoiOffice": "Hanoi Representative Office, Hanoi Technology Exchange (Hanotex), opened July 10, 2026",
+  "hcmcRegistered": "Số 424/11A, đường Lê Hồng Phong, Khu 4, Phường Phú Lợi, Thành phố Hồ Chí Minh, Việt Nam",
+  "hcmcOffice": "8th Floor, 2Bis Nguyen Thi Minh Khai Street, District 1, Ho Chi Minh City, Vietnam",
+  "hanoiOffice": "19th Floor, Heritage Tower, 677 Lac Long Quan Street, Tay Ho District, Hanoi, Vietnam",
   "skipLink": "Skip to main content",
   "menuLabel": "Menu",
   "contactBtn": "Contact",
@@ -20,53 +20,123 @@
   "updatedLabel": "Last updated",
   "reviewedByLabel": "Technical review",
   "nav": [
-    { "label": "Cybersecurity", "slug": "cybersecurity" },
-    { "label": "Post-Quantum", "slug": "post-quantum" },
-    { "label": "Unmanned Systems", "slug": "unmanned-systems" },
-    { "label": "Data Centers", "slug": "data-centers" },
-    { "label": "IT Products", "slug": "services" },
-    { "label": "Projects", "slug": "projects" },
-    { "label": "Company", "slug": "company" }
+    {
+      "label": "Cybersecurity",
+      "slug": "cybersecurity"
+    },
+    {
+      "label": "Post-Quantum",
+      "slug": "post-quantum"
+    },
+    {
+      "label": "Unmanned Systems",
+      "slug": "unmanned-systems"
+    },
+    {
+      "label": "Data Centers",
+      "slug": "data-centers"
+    },
+    {
+      "label": "IT Products",
+      "slug": "services"
+    },
+    {
+      "label": "Projects",
+      "slug": "projects"
+    },
+    {
+      "label": "Company",
+      "slug": "company"
+    }
   ],
   "footerCols": [
     {
       "heading": "Directions",
       "links": [
-        { "label": "Cybersecurity", "slug": "cybersecurity" },
-        { "label": "Security Services", "slug": "security-services" },
-        { "label": "SOAR Platform", "slug": "soc-platform" },
-        { "label": "Building a SOC", "slug": "soc" },
-        { "label": "National SOC", "slug": "national-soc" },
-        { "label": "Post-Quantum", "slug": "post-quantum" },
-        { "label": "Unmanned Systems", "slug": "unmanned-systems" },
-        { "label": "Data Centers", "slug": "data-centers" }
+        {
+          "label": "Cybersecurity",
+          "slug": "cybersecurity"
+        },
+        {
+          "label": "Security Services",
+          "slug": "security-services"
+        },
+        {
+          "label": "SOAR Platform",
+          "slug": "soc-platform"
+        },
+        {
+          "label": "Building a SOC",
+          "slug": "soc"
+        },
+        {
+          "label": "National SOC",
+          "slug": "national-soc"
+        },
+        {
+          "label": "Post-Quantum",
+          "slug": "post-quantum"
+        },
+        {
+          "label": "Unmanned Systems",
+          "slug": "unmanned-systems"
+        },
+        {
+          "label": "Data Centers",
+          "slug": "data-centers"
+        }
       ]
     },
     {
       "heading": "IT Products",
       "links": [
-        { "label": "VISAKAI Virt", "slug": "services" },
-        { "label": "VISAKAI Storage", "slug": "services" },
-        { "label": "VISAKAI VDI", "slug": "services" },
-        { "label": "VISAKAI Mail & Link", "slug": "services" }
+        {
+          "label": "VISAKAI Virt",
+          "slug": "services"
+        },
+        {
+          "label": "VISAKAI Storage",
+          "slug": "services"
+        },
+        {
+          "label": "VISAKAI VDI",
+          "slug": "services"
+        },
+        {
+          "label": "VISAKAI Mail & Link",
+          "slug": "services"
+        }
       ]
     },
     {
       "heading": "Company & Trust",
       "links": [
-        { "label": "About VISAKAI", "slug": "company" },
-        { "label": "Projects", "slug": "projects" },
-        { "label": "Contact", "slug": "contact" },
-        { "label": "Legal & PDPL 2026", "slug": "legal" }
+        {
+          "label": "About VISAKAI",
+          "slug": "company"
+        },
+        {
+          "label": "Projects",
+          "slug": "projects"
+        },
+        {
+          "label": "Contact",
+          "slug": "contact"
+        },
+        {
+          "label": "LEGAL (THÔNG TIN PHÁP LÝ)",
+          "slug": "legal"
+        }
       ]
     }
   ],
   "prices": {
-    "virt": 250000,
-    "storage": 290000,
-    "vdi": 690000,
-    "mail": 150000,
-    "link": 290000
+    "virt": 650000000,
+    "commissioning": 100000000,
+    "storage": 3480000,
+    "vdi": 8280000,
+    "mail": 1600000,
+    "link": 3480000
   },
   "form": {
     "name": "Full name",
@@ -76,12 +146,30 @@
     "phone": "Phone (optional)",
     "topic": "Topic",
     "topics": [
-      { "value": "cybersecurity", "label": "Cybersecurity & SOC" },
-      { "value": "post-quantum", "label": "Post-quantum cryptography" },
-      { "value": "services", "label": "IT products (Virt, Storage, VDI, Mail, Link)" },
-      { "value": "unmanned-systems", "label": "Unmanned systems (UAV)" },
-      { "value": "data-centers", "label": "Data center engineering" },
-      { "value": "other", "label": "Other technical inquiry" }
+      {
+        "value": "cybersecurity",
+        "label": "Cybersecurity & SOC"
+      },
+      {
+        "value": "post-quantum",
+        "label": "Post-quantum cryptography"
+      },
+      {
+        "value": "services",
+        "label": "IT products (Virt, Storage, VDI, Mail, Link)"
+      },
+      {
+        "value": "unmanned-systems",
+        "label": "Unmanned systems (UAV)"
+      },
+      {
+        "value": "data-centers",
+        "label": "Data center engineering"
+      },
+      {
+        "value": "other",
+        "label": "Other technical inquiry"
+      }
     ],
     "message": "Project scope or question",
     "consentInquiry": "I consent to VISAKAI TECHNOLOGY JSC processing my contact details to respond to this inquiry under Vietnam Personal Data Protection Law No. 91/2025/QH15.",
@@ -101,20 +189,70 @@
     "copied": "Copied"
   },
   "quote": {
-    "heading": "Indicative monthly estimate (VND, excl. VAT, annual billing)",
-    "note": "Final licensing and hardware sizing depend on deployment model and SLA requirements.",
+    "heading": "Indicative annual estimate (VND, excl. VAT)",
+    "note": "VISAKAI Virt includes remote commissioning. Onsite commissioning by specialists is 100,000,000 VND. VISAKAI Mail volume rate (1,600,000 VND/user/year) applies to deployments over 50,000 mailboxes.",
     "deploymentLabel": "Deployment model",
     "deployments": [
-      { "value": "dc", "label": "Vietnam data center" },
-      { "value": "onprem", "label": "On-premises cluster" },
-      { "value": "unsure", "label": "To be determined during audit" }
+      {
+        "value": "dc",
+        "label": "Vietnam data center"
+      },
+      {
+        "value": "onprem",
+        "label": "On-premises cluster"
+      },
+      {
+        "value": "unsure",
+        "label": "To be determined during audit"
+      }
     ],
     "products": [
-      { "id": "virt", "name": "VISAKAI Virt", "unit": "physical cores", "price": 250000, "defaultQty": 32 },
-      { "id": "storage", "name": "VISAKAI Storage", "unit": "TB", "price": 290000, "defaultQty": 20 },
-      { "id": "vdi", "name": "VISAKAI VDI", "unit": "users", "price": 690000, "defaultQty": 50 },
-      { "id": "mail", "name": "VISAKAI Mail", "unit": "users", "price": 150000, "defaultQty": 100 },
-      { "id": "link", "name": "VISAKAI Link", "unit": "users", "price": 290000, "defaultQty": 100 }
+      {
+        "id": "virt",
+        "name": "VISAKAI Virt (remote commissioning incl.)",
+        "unit": "socket / year",
+        "price": 650000000,
+        "defaultQty": 2
+      },
+      {
+        "id": "commissioning",
+        "name": "Onsite specialist commissioning",
+        "unit": "deployment",
+        "price": 100000000,
+        "defaultQty": 1
+      },
+      {
+        "id": "mail",
+        "name": "VISAKAI Mail (> 50,000 mailboxes tier)",
+        "unit": "user / year",
+        "price": 1600000,
+        "defaultQty": 50000
+      },
+      {
+        "id": "storage",
+        "name": "VISAKAI Storage",
+        "unit": "TB / year",
+        "price": 3480000,
+        "defaultQty": 20
+      },
+      {
+        "id": "vdi",
+        "name": "VISAKAI VDI",
+        "unit": "user / year",
+        "price": 8280000,
+        "defaultQty": 50
+      },
+      {
+        "id": "link",
+        "name": "VISAKAI Link",
+        "unit": "user / year",
+        "price": 3480000,
+        "defaultQty": 100
+      }
     ]
-  }
+  },
+  "hqOffice": "424/11A Le Hong Phong Street, Phu Loi Ward, Ho Chi Minh City, Vietnam",
+  "southernOffice": "8th Floor, 2Bis Nguyen Thi Minh Khai Street, District 1, Ho Chi Minh City, Vietnam",
+  "northernOffice": "19th Floor, Heritage Tower, 677 Lac Long Quan Street, Tay Ho District, Hanoi, Vietnam",
+  "legalBtnLabel": "LEGAL (THÔNG TIN PHÁP LÝ)"
 }

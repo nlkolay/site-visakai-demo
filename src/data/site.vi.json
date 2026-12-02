@@ -11,9 +11,9 @@
   "emailSecurity": "security@visak.ai",
   "zaloUrl": "https://zalo.me/visakai",
   "zaloLabel": "Nhắn tin Zalo OA",
-  "hcmcRegistered": "Số 424/11A, đường Lê Hồng Phong, Khu 4, Phường Phú Lợi, TP. Hồ Chí Minh, Việt Nam",
-  "hcmcOffice": "Tầng 8, 2Bis Nguyễn Thị Minh Khai, TP. Hồ Chí Minh",
-  "hanoiOffice": "Văn phòng đại diện Hà Nội, Sàn Giao dịch Công nghệ Hà Nội (Hanotex), khai trương ngày 10/07/2026",
+  "hcmcRegistered": "Số 424/11A, đường Lê Hồng Phong, Khu 4, Phường Phú Lợi, Thành phố Hồ Chí Minh, Việt Nam",
+  "hcmcOffice": "Tầng 8, số 2Bis đường Nguyễn Thị Minh Khai, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+  "hanoiOffice": "Tầng 19, Tòa nhà Heritage Tower, số 677 đường Lạc Long Quân, Quận Tây Hồ, Hà Nội, Việt Nam",
   "skipLink": "Chuyển đến nội dung chính",
   "menuLabel": "Danh mục",
   "contactBtn": "Liên hệ",
@@ -21,53 +21,123 @@
   "updatedLabel": "Cập nhật lần cuối",
   "reviewedByLabel": "Rà soát kỹ thuật",
   "nav": [
-    { "label": "An ninh mạng", "slug": "cybersecurity" },
-    { "label": "Hậu lượng tử", "slug": "post-quantum" },
-    { "label": "UAV", "slug": "unmanned-systems" },
-    { "label": "Trung tâm dữ liệu", "slug": "data-centers" },
-    { "label": "Sản phẩm CNTT", "slug": "services" },
-    { "label": "Dự án", "slug": "projects" },
-    { "label": "Công ty", "slug": "company" }
+    {
+      "label": "An ninh mạng",
+      "slug": "cybersecurity"
+    },
+    {
+      "label": "Hậu lượng tử",
+      "slug": "post-quantum"
+    },
+    {
+      "label": "UAV",
+      "slug": "unmanned-systems"
+    },
+    {
+      "label": "Trung tâm dữ liệu",
+      "slug": "data-centers"
+    },
+    {
+      "label": "Sản phẩm CNTT",
+      "slug": "services"
+    },
+    {
+      "label": "Dự án",
+      "slug": "projects"
+    },
+    {
+      "label": "Công ty",
+      "slug": "company"
+    }
   ],
   "footerCols": [
     {
       "heading": "Lĩnh vực",
       "links": [
-        { "label": "An ninh mạng", "slug": "cybersecurity" },
-        { "label": "Dịch vụ ATTT", "slug": "security-services" },
-        { "label": "Nền tảng SOAR", "slug": "soc-platform" },
-        { "label": "Xây dựng SOC", "slug": "soc" },
-        { "label": "SOC quốc gia", "slug": "national-soc" },
-        { "label": "Hậu lượng tử", "slug": "post-quantum" },
-        { "label": "Hệ thống UAV", "slug": "unmanned-systems" },
-        { "label": "Trung tâm dữ liệu", "slug": "data-centers" }
+        {
+          "label": "An ninh mạng",
+          "slug": "cybersecurity"
+        },
+        {
+          "label": "Dịch vụ ATTT",
+          "slug": "security-services"
+        },
+        {
+          "label": "Nền tảng SOAR",
+          "slug": "soc-platform"
+        },
+        {
+          "label": "Xây dựng SOC",
+          "slug": "soc"
+        },
+        {
+          "label": "SOC quốc gia",
+          "slug": "national-soc"
+        },
+        {
+          "label": "Hậu lượng tử",
+          "slug": "post-quantum"
+        },
+        {
+          "label": "Hệ thống UAV",
+          "slug": "unmanned-systems"
+        },
+        {
+          "label": "Trung tâm dữ liệu",
+          "slug": "data-centers"
+        }
       ]
     },
     {
       "heading": "Sản phẩm CNTT",
       "links": [
-        { "label": "VISAKAI Virt", "slug": "services" },
-        { "label": "VISAKAI Storage", "slug": "services" },
-        { "label": "VISAKAI VDI", "slug": "services" },
-        { "label": "VISAKAI Mail & Link", "slug": "services" }
+        {
+          "label": "VISAKAI Virt",
+          "slug": "services"
+        },
+        {
+          "label": "VISAKAI Storage",
+          "slug": "services"
+        },
+        {
+          "label": "VISAKAI VDI",
+          "slug": "services"
+        },
+        {
+          "label": "VISAKAI Mail & Link",
+          "slug": "services"
+        }
       ]
     },
     {
       "heading": "Doanh nghiệp & Pháp lý",
       "links": [
-        { "label": "Về VISAKAI", "slug": "company" },
-        { "label": "Dự án tiêu biểu", "slug": "projects" },
-        { "label": "Liên hệ", "slug": "contact" },
-        { "label": "Pháp lý & PDPL 2026", "slug": "legal" }
+        {
+          "label": "Về VISAKAI",
+          "slug": "company"
+        },
+        {
+          "label": "Dự án tiêu biểu",
+          "slug": "projects"
+        },
+        {
+          "label": "Liên hệ",
+          "slug": "contact"
+        },
+        {
+          "label": "LEGAL (THÔNG TIN PHÁP LÝ)",
+          "slug": "legal"
+        }
       ]
     }
   ],
   "prices": {
-    "virt": 250000,
-    "storage": 290000,
-    "vdi": 690000,
-    "mail": 150000,
-    "link": 290000
+    "virt": 650000000,
+    "commissioning": 100000000,
+    "storage": 3480000,
+    "vdi": 8280000,
+    "mail": 1600000,
+    "link": 3480000
   },
   "form": {
     "name": "Họ và tên",
@@ -77,12 +147,30 @@
     "phone": "Số điện thoại (tùy chọn)",
     "topic": "Chủ đề trao đổi",
     "topics": [
-      { "value": "cybersecurity", "label": "An ninh mạng và SOC" },
-      { "value": "post-quantum", "label": "Mật mã hậu lượng tử" },
-      { "value": "services", "label": "Sản phẩm CNTT (Virt, Storage, VDI, Mail, Link)" },
-      { "value": "unmanned-systems", "label": "Hệ thống bay không người lái (UAV)" },
-      { "value": "data-centers", "label": "Thiết kế và xây dựng trung tâm dữ liệu" },
-      { "value": "other", "label": "Yêu cầu kỹ thuật khác" }
+      {
+        "value": "cybersecurity",
+        "label": "An ninh mạng và SOC"
+      },
+      {
+        "value": "post-quantum",
+        "label": "Mật mã hậu lượng tử"
+      },
+      {
+        "value": "services",
+        "label": "Sản phẩm CNTT (Virt, Storage, VDI, Mail, Link)"
+      },
+      {
+        "value": "unmanned-systems",
+        "label": "Hệ thống bay không người lái (UAV)"
+      },
+      {
+        "value": "data-centers",
+        "label": "Thiết kế và xây dựng trung tâm dữ liệu"
+      },
+      {
+        "value": "other",
+        "label": "Yêu cầu kỹ thuật khác"
+      }
     ],
     "message": "Phạm vi dự án hoặc câu hỏi",
     "consentInquiry": "Tôi đồng ý cho Công ty Cổ phần Công nghệ VISAKAI xử lý thông tin liên hệ để phản hồi yêu cầu này theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.",
@@ -102,20 +190,70 @@
     "copied": "Đã sao chép"
   },
   "quote": {
-    "heading": "Ước tính chi phí hàng tháng (VNĐ, chưa gồm VAT, thanh toán theo năm)",
-    "note": "Báo giá chính thức và cấu hình phần cứng phụ thuộc vào mô hình triển khai và cam kết SLA.",
+    "heading": "Ước tính chi phí hàng năm (VNĐ, chưa gồm VAT)",
+    "note": "VISAKAI Virt đã bao gồm triển khai & hiệu chỉnh từ xa. Chi phí triển khai trực tiếp có chuyên gia tại chỗ là 100.000.000 VNĐ. Đơn giá VISAKAI Mail (1.600.000 VNĐ/người dùng/năm) áp dụng cho quy mô trên 50.000 hộp thư.",
     "deploymentLabel": "Mô hình triển khai",
     "deployments": [
-      { "value": "dc", "label": "Trung tâm dữ liệu tại Việt Nam" },
-      { "value": "onprem", "label": "Cụm máy chủ tại đơn vị (On-premises)" },
-      { "value": "unsure", "label": "Xác định sau khi khảo sát" }
+      {
+        "value": "dc",
+        "label": "Trung tâm dữ liệu tại Việt Nam"
+      },
+      {
+        "value": "onprem",
+        "label": "Cụm máy chủ tại đơn vị (On-premises)"
+      },
+      {
+        "value": "unsure",
+        "label": "Xác định sau khi khảo sát"
+      }
     ],
     "products": [
-      { "id": "virt", "name": "VISAKAI Virt", "unit": "lõi vật lý", "price": 250000, "defaultQty": 32 },
-      { "id": "storage", "name": "VISAKAI Storage", "unit": "TB", "price": 290000, "defaultQty": 20 },
-      { "id": "vdi", "name": "VISAKAI VDI", "unit": "người dùng", "price": 690000, "defaultQty": 50 },
-      { "id": "mail", "name": "VISAKAI Mail", "unit": "người dùng", "price": 150000, "defaultQty": 100 },
-      { "id": "link", "name": "VISAKAI Link", "unit": "người dùng", "price": 290000, "defaultQty": 100 }
+      {
+        "id": "virt",
+        "name": "VISAKAI Virt (đã gồm triển khai từ xa)",
+        "unit": "socket / năm",
+        "price": 650000000,
+        "defaultQty": 2
+      },
+      {
+        "id": "commissioning",
+        "name": "Triển khai & hiệu chỉnh trực tiếp tại chỗ",
+        "unit": "lần triển khai",
+        "price": 100000000,
+        "defaultQty": 1
+      },
+      {
+        "id": "mail",
+        "name": "VISAKAI Mail (quy mô > 50.000 hộp thư)",
+        "unit": "người dùng / năm",
+        "price": 1600000,
+        "defaultQty": 50000
+      },
+      {
+        "id": "storage",
+        "name": "VISAKAI Storage",
+        "unit": "TB / năm",
+        "price": 3480000,
+        "defaultQty": 20
+      },
+      {
+        "id": "vdi",
+        "name": "VISAKAI VDI",
+        "unit": "người dùng / năm",
+        "price": 8280000,
+        "defaultQty": 50
+      },
+      {
+        "id": "link",
+        "name": "VISAKAI Link",
+        "unit": "người dùng / năm",
+        "price": 3480000,
+        "defaultQty": 100
+      }
     ]
-  }
+  },
+  "hqOffice": "Số 424/11A, đường Lê Hồng Phong, Phường Phú Lợi, Thành phố Hồ Chí Minh, Việt Nam",
+  "southernOffice": "Tầng 8, số 2Bis đường Nguyễn Thị Minh Khai, Quận 1, Thành phố Hồ Chí Minh, Việt Nam",
+  "northernOffice": "Tầng 19, Tòa nhà Heritage Tower, số 677 đường Lạc Long Quân, Quận Tây Hồ, Hà Nội, Việt Nam",
+  "legalBtnLabel": "LEGAL (THÔNG TIN PHÁP LÝ)"
 }

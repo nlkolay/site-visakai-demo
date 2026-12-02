@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Công ty",
   "schemaType": "AboutPage",
   "author": "Ban Điều hành VISAKAI",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Liên hệ đội ngũ kỹ sư",
     "href": "contact"
@@ -25,7 +25,36 @@
         "Tháng 07/2026, VISAKAI phối hợp cùng Hội Hàng không Vũ trụ Việt Nam (VASA) hoàn thành diễn tập thực địa ba mẫu UAV đánh chặn tích hợp AI (X1, X2, X3).",
         "Các giải pháp do doanh nghiệp Việt Nam phát triển, Việt hóa, cung cấp và hỗ trợ vận hành theo Luật An ninh mạng số 116/2025/QH15 và Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15."
       ],
-      "assetNote": "Bổ sung ảnh lễ khai trương Văn phòng Hà Nội tại Hanotex (10/07/2026) và ảnh đội ngũ kỹ sư chủ chốt (xem MISSING_ASSETS.md)."
+      "gallery": [
+        {
+          "src": "media/visakai-executive-briefing-room.webp",
+          "alt": "Phòng họp điều hành VISAKAI với biểu trưng phát sáng",
+          "caption": "Phòng họp điều hành VISAKAI",
+          "width": 1360,
+          "height": 759
+        },
+        {
+          "src": "media/visakai-main-conference-hall.webp",
+          "alt": "Phòng hội nghị chính VISAKAI",
+          "caption": "Phòng hội nghị chính",
+          "width": 1264,
+          "height": 848
+        },
+        {
+          "src": "media/visakai-l1-support-openspace.webp",
+          "alt": "Không gian làm việc kỹ sư hỗ trợ L1",
+          "caption": "Không gian làm việc kỹ sư hỗ trợ L1",
+          "width": 1200,
+          "height": 896
+        },
+        {
+          "src": "media/visakai-partner-briefing-2026.webp",
+          "alt": "Giới thiệu sản phẩm mới cho đối tác",
+          "caption": "Giới thiệu sản phẩm mới cho đối tác",
+          "width": 1264,
+          "height": 848
+        }
+      ]
     },
     {
       "id": "expertise",

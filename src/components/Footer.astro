@@ -51,19 +51,33 @@ const link = (l: 'en' | 'vi', s: string) => `${base}${l}/${s === 'home' ? '' : `
       ))}
     </div>
 
+    <div class="footer-offices">
+      <div>
+        <strong class="fs-13">{locale === 'vi' ? 'Trụ sở chính Visakai' : 'Visakai Headquarters'}</strong>
+        <p class="fs-12 mt-4 mb-0">{site.hqOffice}</p>
+      </div>
+      <div>
+        <strong class="fs-13">{locale === 'vi' ? 'Văn phòng Chi nhánh phía Nam' : 'Southern Branch Office'}</strong>
+        <p class="fs-12 mt-4 mb-0">{site.southernOffice}</p>
+      </div>
+      <div>
+        <strong class="fs-13">{locale === 'vi' ? 'Văn phòng Chi nhánh phía Bắc' : 'Northern Branch Office'}</strong>
+        <p class="fs-12 mt-4 mb-0">{site.northernOffice}</p>
+      </div>
+    </div>
+
     <div class="footer-legal">
       <div>
-        <strong>{site.legalName}</strong> &middot; <span lang="vi">{site.hcmcRegistered}</span>
+        <strong>{site.legalName}</strong> &middot; <span class="mono">MST {site.taxId}</span> &middot; <span lang="vi">{site.hcmcRegistered}</span>
       </div>
       <div class="theme-pills" role="group" aria-label={locale === 'vi' ? 'Chế độ hiển thị' : 'Color theme'}>
         <button type="button" class="theme-pill" data-theme-set="auto" aria-pressed="true">{locale === 'vi' ? 'Tự động' : 'Auto'}</button>
         <button type="button" class="theme-pill" data-theme-set="light" aria-pressed="false">{locale === 'vi' ? 'Sáng' : 'Light'}</button>
         <button type="button" class="theme-pill" data-theme-set="dark" aria-pressed="false">{locale === 'vi' ? 'Tối' : 'Dark'}</button>
       </div>
-      <div class="mono">
-        <a href={link(locale, 'legal')}>{locale === 'vi' ? 'Chính sách bảo mật (PDPL 2026)' : 'Privacy & PDPL 2026'}</a>
-        &nbsp;&middot;&nbsp;
-        <a href={`${base}.well-known/security.txt`}>security.txt</a>
+      <div class="footer-legal-links">
+        <a class="legal-btn" href={link(locale, 'legal')}>{site.legalBtnLabel}</a>
+        <a class="mono fs-12" href={`${base}.well-known/security.txt`}>security.txt</a>
       </div>
     </div>
 

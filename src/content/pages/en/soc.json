@@ -10,7 +10,7 @@
   "parentLabel": "Cybersecurity",
   "schemaType": "Service",
   "author": "VISAKAI SOC Architecture Group",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Plan your SOC",
     "href": "contact"
@@ -48,7 +48,23 @@
             "Organizations without dedicated L1–L3 staff"
           ]
         ]
-      }
+      },
+      "gallery": [
+        {
+          "src": "media/visakai-soc-wall-dashboard.webp",
+          "alt": "VISAKAI SOC 4K analytical telemetry wall in operations room",
+          "caption": "SOC analytical telemetry wall",
+          "width": 1360,
+          "height": 763
+        },
+        {
+          "src": "media/visakai-soc-wall-threatmap.webp",
+          "alt": "VISAKAI SOC live threat map wall for Ho Chi Minh City node",
+          "caption": "Ho Chi Minh City live threat monitoring wall",
+          "width": 1360,
+          "height": 764
+        }
+      ]
     },
     {
       "id": "stages",

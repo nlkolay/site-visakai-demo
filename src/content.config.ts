@@ -24,6 +24,13 @@ const sectionSchema = z.object({
   }).optional(),
   diagram: z.enum(['soc-pipeline', 'pqc-hybrid', 'uav-loop', 'dc-tiers', 'national-soc']).optional(),
   diagramCaption: z.string().optional(),
+  gallery: z.array(z.object({
+    src: z.string(),
+    alt: z.string(),
+    caption: z.string(),
+    width: z.number().optional(),
+    height: z.number().optional()
+  })).optional(),
   assetNote: z.string().optional()
 });
 

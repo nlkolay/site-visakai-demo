@@ -30,7 +30,7 @@ const contactUrl = `${base}${locale}/contact/`;
     {q.products.map((p) => (
       <div class="entry-item quote-row">
         <label class="check-row flex-1">
-          <input type="checkbox" name="q-svc" value={p.id} data-price={p.price} checked={p.id === 'virt' || p.id === 'storage'} />
+          <input type="checkbox" name="q-svc" value={p.id} data-price={p.price} checked={p.id === 'virt'} />
           <span><strong>{p.name}</strong><br /><span class="mono fs-12">{p.price.toLocaleString('en-US')} VND / {p.unit}</span></span>
         </label>
         <div class="qty-box">
@@ -43,7 +43,7 @@ const contactUrl = `${base}${locale}/contact/`;
 
   <div class="quote-box">
     <p class="mono fs-12 mb-4">{q.heading}</p>
-    <div class="quote-total" data-quote-total>13,800,000 VND</div>
+    <div class="quote-total" data-quote-total>1,300,000,000 VND</div>
     <p class="fs-14">{q.note}</p>
     <div class="actions">
       <a class="btn" href={contactUrl}>{locale === 'vi' ? 'Yêu cầu báo giá chi tiết' : 'Request detailed proposal'}</a>

@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Company",
   "schemaType": "AboutPage",
   "author": "VISAKAI Management",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Contact our team",
     "href": "contact"
@@ -25,7 +25,36 @@
         "In July 2026, VISAKAI and the Vietnam Aerospace Association (VASA) completed joint field exercises demonstrating three AI-guided interceptor UAV models (X1, X2, X3).",
         "All systems are developed, localized, supplied, and supported in Vietnam under Cybersecurity Law No. 116/2025/QH15 and Personal Data Protection Law No. 91/2025/QH15."
       ],
-      "assetNote": "Upload real photography of the July 10, 2026 Hanotex Hanoi office opening and key engineering leads (see MISSING_ASSETS.md)."
+      "gallery": [
+        {
+          "src": "media/visakai-executive-briefing-room.webp",
+          "alt": "VISAKAI executive briefing room with illuminated logo",
+          "caption": "VISAKAI executive briefing room",
+          "width": 1360,
+          "height": 759
+        },
+        {
+          "src": "media/visakai-main-conference-hall.webp",
+          "alt": "VISAKAI main conference hall",
+          "caption": "Main conference hall",
+          "width": 1264,
+          "height": 848
+        },
+        {
+          "src": "media/visakai-l1-support-openspace.webp",
+          "alt": "VISAKAI L1 support engineering workspace",
+          "caption": "L1 support engineering workspace",
+          "width": 1200,
+          "height": 896
+        },
+        {
+          "src": "media/visakai-partner-briefing-2026.webp",
+          "alt": "New product briefing for partners",
+          "caption": "New product briefing for partners",
+          "width": 1264,
+          "height": 848
+        }
+      ]
     },
     {
       "id": "expertise",

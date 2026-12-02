@@ -10,7 +10,7 @@
   "parentLabel": "An ninh mạng",
   "schemaType": "TechArticle",
   "author": "Nhóm Phát triển Nền tảng VISAKAI",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Trao đổi triển khai thí điểm",
     "href": "contact"
@@ -50,7 +50,37 @@
             "Nhật ký kiểm toán và biểu mẫu báo cáo theo quy định"
           ]
         ]
-      }
+      },
+      "gallery": [
+        {
+          "src": "media/visakai-soar-incident-screen.webp",
+          "alt": "Đồ thị đường tấn công sự cố #10631 và dòng thời gian ứng phó trên VISAKAI SOAR",
+          "caption": "VISAKAI SOAR — Đường tấn công sự cố #10631 và cô lập tự động",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "src": "media/visakai-soc-analytical-screen.webp",
+          "alt": "Bảng điều khiển phân tích dữ liệu giám sát VISAKAI SOC",
+          "caption": "VISAKAI SOC — Bảng điều khiển phân tích dữ liệu giám sát",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "src": "media/visakai-soc-operational-screen.webp",
+          "alt": "Bảng điều khiển vận hành VISAKAI SOC với hàng đợi SLA và tỷ lệ xử lý tự động",
+          "caption": "VISAKAI SOC — Hàng đợi SLA vận hành và xử lý tự động",
+          "width": 1024,
+          "height": 576
+        },
+        {
+          "src": "media/visakai-soc-globe-screen.webp",
+          "alt": "Bản đồ mối đe dọa an ninh mạng khu vực Việt Nam và Đông Nam Á trên VISAKAI SOC",
+          "caption": "VISAKAI SOC — Bản đồ mối đe dọa an ninh mạng khu vực",
+          "width": 1024,
+          "height": 576
+        }
+      ]
     },
     {
       "id": "integrations",
@@ -70,8 +100,7 @@
       "paragraphs": [
         "Giai đoạn thí điểm kết nối 2 đến 4 nguồn sự kiện ưu tiên (như NGFW, EDR, Active Directory), chuẩn hóa nhật ký và kiểm thử kịch bản cô lập dưới quy trình phê duyệt của đơn vị.",
         "Toàn bộ nhật ký và hồ sơ sự cố lưu trữ tại trung tâm dữ liệu của khách hàng ở Việt Nam."
-      ],
-      "assetNote": "Bổ sung ảnh giao diện thẻ sự cố và trình soạn thảo playbook đã ẩn danh (xem MISSING_ASSETS.md)."
+      ]
     }
   ]
 }

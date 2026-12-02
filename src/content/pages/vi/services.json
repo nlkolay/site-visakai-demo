@@ -8,7 +8,7 @@
   "breadcrumbLabel": "Sản phẩm CNTT",
   "schemaType": "Service",
   "author": "Nhóm Sản phẩm CNTT VISAKAI",
-  "lastUpdated": "2026-12-01",
+  "lastUpdated": "2026-12-02",
   "ctaPrimary": {
     "label": "Tính chi phí tham khảo",
     "href": "#quote"
@@ -19,44 +19,50 @@
       "heading": "Thông số kỹ thuật và đơn giá tham khảo",
       "surface": "surface",
       "layout": "table",
-      "lead": "Đơn giá tính bằng VNĐ/tháng (chưa bao gồm VAT, áp dụng thanh toán theo năm).",
+      "lead": "Đơn giá tham khảo tính bằng VNĐ (chưa gồm VAT). VISAKAI Virt đã bao gồm triển khai và hiệu chỉnh từ xa; chi phí triển khai trực tiếp có chuyên gia tại chỗ là 100.000.000 VNĐ.",
       "table": {
         "headers": [
-          "Sản phẩm",
+          "Sản phẩm / Dịch vụ",
           "Tính năng chính",
-          "Quy mô kiểm chứng",
-          "Đơn giá (VNĐ/tháng)"
+          "Quy mô & Điều kiện",
+          "Đơn giá (VNĐ)"
         ],
         "rows": [
           [
             "VISAKAI Virt",
             "Hypervisor loại 1, HA, di chuyển nóng, triển khai nút 5–10 phút",
-            "Tối đa 255 vCPU/VM, cụm 256 máy chủ",
-            "250.000 / lõi vật lý"
+            "Tối đa 255 vCPU/VM, cụm 256 máy chủ; đã gồm triển khai từ xa",
+            "650.000.000 / socket / năm"
+          ],
+          [
+            "Triển khai tại chỗ",
+            "Lắp đặt, cấu hình cụm và bàn giao trực tiếp bởi kỹ sư VISAKAI",
+            "Tùy chọn cử chuyên gia triển khai trực tiếp tại đơn vị",
+            "100.000.000"
+          ],
+          [
+            "VISAKAI Mail",
+            "Thư, lịch, công việc, danh bạ, mã hóa PKI và chống thất thoát",
+            "Cụm tới 1.000.000 người dùng (áp dụng cho quy mô > 50.000 hộp thư)",
+            "1.600.000 / người dùng / năm"
           ],
           [
             "VISAKAI Storage",
             "Khối (iSCSI), tệp (NFS/SMB), đối tượng (S3), mở rộng không gián đoạn",
             "Mở rộng tới 1 exabyte, nhân bản 3 bản",
-            "290.000 / TB"
+            "290.000 / TB / tháng"
           ],
           [
             "VISAKAI VDI",
             "Giao thức hiển thị riêng, tăng tốc đồ họa 3D/GPU, đa nền tảng",
             "Hơn 9.000 người dùng VDI y tế quản lý tập trung",
-            "690.000 / người dùng"
-          ],
-          [
-            "VISAKAI Mail",
-            "Thư, lịch, công việc, danh bạ, mã hóa PKI và chống thất thoát",
-            "Cụm tới 1.000.000 người dùng hoạt động",
-            "150.000 / người dùng"
+            "690.000 / người dùng / tháng"
           ],
           [
             "VISAKAI Link",
             "Nhắn tin nội bộ, gọi thoại, họp video HD, chia sẻ màn hình",
             "Triển khai tại chỗ kèm nhật ký kiểm toán",
-            "290.000 / người dùng"
+            "290.000 / người dùng / tháng"
           ]
         ]
       }
@@ -66,7 +72,7 @@
       "heading": "Công cụ ước tính ngân sách",
       "surface": "canvas",
       "layout": "quote",
-      "lead": "Chọn sản phẩm và số lượng dự kiến để tính chi phí bản quyền tham khảo hàng tháng."
+      "lead": "Chọn sản phẩm và số lượng dự kiến để tính chi phí bản quyền tham khảo hàng năm bằng VNĐ."
     }
   ]
 }
