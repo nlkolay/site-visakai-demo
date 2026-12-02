@@ -190,7 +190,7 @@
   },
   "quote": {
     "heading": "Indicative annual estimate (VND, excl. VAT)",
-    "note": "VISAKAI Virt includes remote commissioning. Onsite commissioning by specialists is 100,000,000 VND. VISAKAI Mail volume rate (1,600,000 VND/user/year) applies to deployments over 50,000 mailboxes.",
+    "note": "VISAKAI Virt includes remote commissioning. Onsite specialist commissioning is 100,000,000 VND. VISAKAI Mail volume rate (1,600,000 VND/user/year) applies to deployments over 50,000 mailboxes. VISAKAI Storage, VDI, and Link are priced on request.",
     "deploymentLabel": "Deployment model",
     "deployments": [
       {
@@ -227,27 +227,6 @@
         "unit": "user / year",
         "price": 1600000,
         "defaultQty": 50000
-      },
-      {
-        "id": "storage",
-        "name": "VISAKAI Storage",
-        "unit": "TB / year",
-        "price": 3480000,
-        "defaultQty": 20
-      },
-      {
-        "id": "vdi",
-        "name": "VISAKAI VDI",
-        "unit": "user / year",
-        "price": 8280000,
-        "defaultQty": 50
-      },
-      {
-        "id": "link",
-        "name": "VISAKAI Link",
-        "unit": "user / year",
-        "price": 3480000,
-        "defaultQty": 100
       }
     ]
   },

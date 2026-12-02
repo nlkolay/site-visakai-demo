@@ -50,19 +50,19 @@
             "VISAKAI Storage",
             "Khối (iSCSI), tệp (NFS/SMB), đối tượng (S3), mở rộng không gián đoạn",
             "Mở rộng tới 1 exabyte, nhân bản 3 bản",
-            "290.000 / TB / tháng"
+            "Theo yêu cầu"
           ],
           [
             "VISAKAI VDI",
             "Giao thức hiển thị riêng, tăng tốc đồ họa 3D/GPU, đa nền tảng",
             "Hơn 9.000 người dùng VDI y tế quản lý tập trung",
-            "690.000 / người dùng / tháng"
+            "Theo yêu cầu"
           ],
           [
             "VISAKAI Link",
             "Nhắn tin nội bộ, gọi thoại, họp video HD, chia sẻ màn hình",
             "Triển khai tại chỗ kèm nhật ký kiểm toán",
-            "290.000 / người dùng / tháng"
+            "Theo yêu cầu"
           ]
         ]
       }

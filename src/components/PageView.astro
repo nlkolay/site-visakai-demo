@@ -146,7 +146,7 @@ const hrefOf = (s: string) => {
                   </thead>
                   <tbody>
                     {sec.table.rows.map((row) => (
-                      <tr>{row.map((cell, ci) => <td class={ci > 0 && /^\d/.test(cell) ? 'num' : undefined}>{cell}</td>)}</tr>
+                      <tr>{row.map((cell, ci) => <td class={ci > 0 && /^\d/.test(cell) ? 'num' : undefined}>{(cell === 'On request' || cell === 'Theo yêu cầu') ? <a href={hrefOf('contact')}>{cell}</a> : cell}</td>)}</tr>
                     ))}
                   </tbody>
                 </table>

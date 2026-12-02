@@ -119,19 +119,19 @@
             "VISAKAI Storage",
             "Block (iSCSI), file (NFS/SMB), object (S3)",
             "Up to 1 exabyte, 3x replication",
-            "290,000 / TB / mo"
+            "On request"
           ],
           [
             "VISAKAI VDI",
             "Virtual desktops with 3D/GPU acceleration",
             "9,000+ concurrent VDI users",
-            "690,000 / user / mo"
+            "On request"
           ],
           [
             "VISAKAI Link",
             "On-premises chat, voice, HD video",
             "Full audit logging",
-            "290,000 / user / mo"
+            "On request"
           ]
         ]
       },

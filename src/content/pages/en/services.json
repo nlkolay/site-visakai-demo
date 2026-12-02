@@ -50,19 +50,19 @@
             "VISAKAI Storage",
             "Block (iSCSI), file (NFS/SMB), object (S3), online expansion",
             "Scales up to 1 exabyte, 3x replication",
-            "290,000 / TB / mo"
+            "On request"
           ],
           [
             "VISAKAI VDI",
             "Proprietary desktop protocol, 3D/GPU acceleration, web & OS clients",
             "9,000+ healthcare VDI users under single control",
-            "690,000 / user / mo"
+            "On request"
           ],
           [
             "VISAKAI Link",
             "Enterprise chat, voice, HD video meetings, screen sharing",
             "On-premises cluster with full audit log",
-            "290,000 / user / mo"
+            "On request"
           ]
         ]
       }

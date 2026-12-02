@@ -191,7 +191,7 @@
   },
   "quote": {
     "heading": "Ước tính chi phí hàng năm (VNĐ, chưa gồm VAT)",
-    "note": "VISAKAI Virt đã bao gồm triển khai & hiệu chỉnh từ xa. Chi phí triển khai trực tiếp có chuyên gia tại chỗ là 100.000.000 VNĐ. Đơn giá VISAKAI Mail (1.600.000 VNĐ/người dùng/năm) áp dụng cho quy mô trên 50.000 hộp thư.",
+    "note": "VISAKAI Virt đã bao gồm triển khai & hiệu chỉnh từ xa. Chi phí triển khai trực tiếp có chuyên gia tại chỗ là 100.000.000 VNĐ. Đơn giá VISAKAI Mail (1.600.000 VNĐ/người dùng/năm) áp dụng cho quy mô trên 50.000 hộp thư. VISAKAI Storage, VDI và Link báo giá theo yêu cầu.",
     "deploymentLabel": "Mô hình triển khai",
     "deployments": [
       {
@@ -228,27 +228,6 @@
         "unit": "người dùng / năm",
         "price": 1600000,
         "defaultQty": 50000
-      },
-      {
-        "id": "storage",
-        "name": "VISAKAI Storage",
-        "unit": "TB / năm",
-        "price": 3480000,
-        "defaultQty": 20
-      },
-      {
-        "id": "vdi",
-        "name": "VISAKAI VDI",
-        "unit": "người dùng / năm",
-        "price": 8280000,
-        "defaultQty": 50
-      },
-      {
-        "id": "link",
-        "name": "VISAKAI Link",
-        "unit": "người dùng / năm",
-        "price": 3480000,
-        "defaultQty": 100
       }
     ]
   },
