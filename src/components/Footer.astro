@@ -68,7 +68,7 @@ const link = (l: 'en' | 'vi', s: string) => `${base}${l}/${s === 'home' ? '' : `
 
     <div class="footer-legal">
       <div>
-        <strong>{site.legalName}</strong> &middot; <span class="mono">MST {site.taxId}</span> &middot; <span lang="vi">{site.hcmcRegistered}</span>
+        <strong>{site.legalName}</strong> &middot; <span class="mono">{locale === 'vi' ? 'MST' : 'Enterprise Registration No.'} {site.taxId}</span>
       </div>
       <div class="theme-pills" role="group" aria-label={locale === 'vi' ? 'Chế độ hiển thị' : 'Color theme'}>
         <button type="button" class="theme-pill" data-theme-set="auto" aria-pressed="true">{locale === 'vi' ? 'Tự động' : 'Auto'}</button>
